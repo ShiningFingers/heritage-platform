@@ -1,0 +1,86 @@
+<mxfile host="Electron">
+  <diagram name="第 1 页" id="JWSp48M5hu4lwO0CLWgv">
+    <mxGraphModel dx="488" dy="732" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="6T1ygnbfZP0pp-wSzR2W-14" edge="1" parent="1" source="6T1ygnbfZP0pp-wSzR2W-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="6T1ygnbfZP0pp-wSzR2W-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6T1ygnbfZP0pp-wSzR2W-15" connectable="0" parent="6T1ygnbfZP0pp-wSzR2W-14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default;" value="热度排行结果" vertex="1">
+          <mxGeometry relative="1" x="0.6252" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6T1ygnbfZP0pp-wSzR2W-1" parent="1" style="shape=ellipse;html=1;dashed=0;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="&lt;div&gt;3.1&lt;/div&gt;收藏热度分析" vertex="1">
+          <mxGeometry height="100" width="100" x="100" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="6T1ygnbfZP0pp-wSzR2W-22" edge="1" parent="1" source="6T1ygnbfZP0pp-wSzR2W-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="6T1ygnbfZP0pp-wSzR2W-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6T1ygnbfZP0pp-wSzR2W-23" connectable="0" parent="6T1ygnbfZP0pp-wSzR2W-22" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default;" value="CUBE/ROLLUP分析结果" vertex="1">
+          <mxGeometry relative="1" x="0.1072" y="-2" as="geometry">
+            <mxPoint x="19" y="-25" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6T1ygnbfZP0pp-wSzR2W-6" parent="1" style="shape=ellipse;html=1;dashed=0;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="&lt;div&gt;3.2&lt;/div&gt;多维度交叉分析" vertex="1">
+          <mxGeometry height="100" width="100" x="340" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="6T1ygnbfZP0pp-wSzR2W-10" edge="1" parent="1" source="6T1ygnbfZP0pp-wSzR2W-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="6T1ygnbfZP0pp-wSzR2W-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6T1ygnbfZP0pp-wSzR2W-11" connectable="0" parent="6T1ygnbfZP0pp-wSzR2W-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default;" value="热度排行请求&lt;div&gt;TOP N&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0664" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6T1ygnbfZP0pp-wSzR2W-16" edge="1" parent="1" source="6T1ygnbfZP0pp-wSzR2W-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="6T1ygnbfZP0pp-wSzR2W-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6T1ygnbfZP0pp-wSzR2W-17" connectable="0" parent="6T1ygnbfZP0pp-wSzR2W-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default;" value="交叉分析请求&lt;div&gt;维度参数&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.5625" as="geometry">
+            <mxPoint x="24" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6T1ygnbfZP0pp-wSzR2W-7" parent="1" style="html=1;dashed=0;whiteSpace=wrap;" value="管理员" vertex="1">
+          <mxGeometry height="50" width="100" x="214" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="6T1ygnbfZP0pp-wSzR2W-12" edge="1" parent="1" source="6T1ygnbfZP0pp-wSzR2W-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="6T1ygnbfZP0pp-wSzR2W-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6T1ygnbfZP0pp-wSzR2W-13" connectable="0" parent="6T1ygnbfZP0pp-wSzR2W-12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default;" value="事实表数据（读）" vertex="1">
+          <mxGeometry relative="1" x="-0.0417" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6T1ygnbfZP0pp-wSzR2W-18" edge="1" parent="1" source="6T1ygnbfZP0pp-wSzR2W-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="6T1ygnbfZP0pp-wSzR2W-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6T1ygnbfZP0pp-wSzR2W-19" connectable="0" parent="6T1ygnbfZP0pp-wSzR2W-18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default;" value="事实表数据（读）" vertex="1">
+          <mxGeometry relative="1" x="-0.2382" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6T1ygnbfZP0pp-wSzR2W-8" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="D8事实表" vertex="1">
+          <mxGeometry height="30" width="100" x="140" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="6T1ygnbfZP0pp-wSzR2W-20" edge="1" parent="1" source="6T1ygnbfZP0pp-wSzR2W-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=1;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="6T1ygnbfZP0pp-wSzR2W-6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="364" y="510" />
+              <mxPoint x="425.41" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6T1ygnbfZP0pp-wSzR2W-21" connectable="0" parent="6T1ygnbfZP0pp-wSzR2W-20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default;" value="维度表数据（读）" vertex="1">
+          <mxGeometry relative="1" x="-0.2751" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6T1ygnbfZP0pp-wSzR2W-9" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="D9维度表" vertex="1">
+          <mxGeometry height="30" width="100" x="314" y="530" as="geometry" />
+        </mxCell>
+      <mxCell id="browse-P33" parent="1" style="shape=ellipse;html=1;dashed=0;whiteSpace=wrap;perimeter=ellipsePerimeter;fontFamily=Helvetica;fontSize=12;fontColor=default;" value="&lt;div&gt;3.3&lt;/div&gt;浏览热度分析" vertex="1"><mxGeometry height="100" width="100" x="560" y="360" as="geometry" /></mxCell><mxCell id="browse-D12-3" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;fontFamily=Helvetica;fontSize=12;fontColor=default" value="D12浏览事实表" vertex="1"><mxGeometry height="30" width="100" x="470" y="530" as="geometry" /></mxCell><mxCell id="browse-3e1" edge="1" parent="1" source="6T1ygnbfZP0pp-wSzR2W-7" target="browse-P33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="380" y="245" /><mxPoint x="380" y="300" /><mxPoint x="610" y="300" /></Array></mxGeometry></mxCell><mxCell id="browse-3l1" connectable="0" parent="browse-3e1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default" value="浏览热度请求&lt;div&gt;TOP N&lt;/div&gt;" vertex="1"><mxGeometry relative="1" x="0.5" y="-1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell><mxCell id="browse-3e2" edge="1" parent="1" source="browse-D12-3" target="browse-P33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;"><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="browse-3l2" connectable="0" parent="browse-3e2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default" value="浏览事实数据（读）" vertex="1"><mxGeometry relative="1" x="-0.05" y="-2" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell><mxCell id="browse-3e3" edge="1" parent="1" source="browse-P33" target="6T1ygnbfZP0pp-wSzR2W-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="585" y="460" /><mxPoint x="350" y="460" /><mxPoint x="350" y="245" /></Array></mxGeometry></mxCell><mxCell id="browse-3l3" connectable="0" parent="browse-3e3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default" value="浏览热度结果" vertex="1"><mxGeometry relative="1" x="0.85" y="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell><mxCell id="browse-3e4" edge="1" parent="1" source="browse-D12-3" target="6T1ygnbfZP0pp-wSzR2W-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="495" y="500" /><mxPoint x="420" y="500" /><mxPoint x="420" y="460" /></Array></mxGeometry></mxCell><mxCell id="browse-3l4" connectable="0" parent="browse-3e4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default" value="浏览事实数据（读）" vertex="1"><mxGeometry relative="1" x="0.3" y="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

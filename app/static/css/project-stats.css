@@ -1,0 +1,55 @@
+/* 项目卡片统一数据标签：👁 浏览 X · ❤️ 收藏 Y */
+.project-stats {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 18px;
+    color: #6c757d;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.project-stats > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.project-stats .stat-sep {
+    flex: 0 0 auto;
+    color: #adb5bd;
+    overflow: visible;
+}
+.project-stats strong {
+    color: #495057;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 详情信息框：沿用上面同一套字号/颜色/数字样式，六行等距排列 */
+.info-card .info-row {
+    display: grid;
+    grid-template-columns: 6.8em minmax(0, 1fr);
+    column-gap: 6px;
+    align-items: baseline;
+    padding: 5px 0;
+    font-size: 16px;
+    line-height: 24px;
+}
+.info-card .info-label {
+    color: #6c757d;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.info-card .info-value {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.info-card .info-value strong {
+    color: #495057;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}

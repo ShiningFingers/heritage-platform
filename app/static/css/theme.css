@@ -1,0 +1,411 @@
+/* ============================================================
+   全站基座主题（第 4 步 · 视觉统一 · 第一条：配色）
+   ------------------------------------------------------------
+   加载顺序：bootstrap.min.css 之后、各页业务样式之前。
+   本文件只做两件事：
+     1) 定义设计变量（纸色、墨色、朱红、圆角、间距、衬线字体）
+     2) 用变量覆盖 Bootstrap 默认的蓝紫主色
+   不改布局结构，不覆盖页面业务样式；整体删除本文件即可回退到 Bootstrap 默认。
+   ============================================================ */
+
+:root {
+    /* —— 底色 / 边界 / 文字 —— */
+    --paper:        #fffaf0;   /* 米色纸底 */
+    --paper-2:      #fdf3e3;   /* 稍深一档纸色（区块底） */
+    --paper-3:      #f6e9d3;   /* 再深一档（hover / 选中） */
+    --line:         #e8d5b5;   /* 米褐边界 */
+    --line-strong:  #dcc5a1;   /* 需要更清楚的分隔线 */
+    --ink:          #4a3a26;   /* 正文墨褐 */
+    --ink-soft:     #8a6f4d;   /* 辅助信息 */
+
+    /* —— 品牌朱红 —— */
+    --brand:        #b22222;   /* 品牌主色 */
+    --brand-dark:   #8f1b1b;   /* 主色深一档（hover / 渐变末端） */
+    --brand-soft:   #fbeceb;   /* 主色极浅底（选中行、浅色块） */
+
+    /* —— 卡片与节奏（本轮只定义，下一轮应用到卡片与区块间距） —— */
+    --radius-card:  10px;
+    --card-img-h:   180px;    /* 各页卡片图片统一高度，首页维持原 180px */
+    --space-1:      8px;
+    --space-2:      12px;
+    --space-3:      16px;
+    --space-4:      24px;
+    --space-5:      32px;
+    --space-6:      48px;
+
+    /* —— 中文字体（本轮只定义，标题层级下一轮应用） —— */
+    --font-serif:   "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+
+    /* —— 覆盖 Bootstrap 主题变量 —— */
+    --bs-primary:          #b22222;
+    --bs-primary-rgb:      178, 34, 34;
+    --bs-primary-text-emphasis: #7d1818;
+    --bs-primary-bg-subtle:     #fbeceb;
+    --bs-primary-border-subtle: #edc9c6;
+
+    --bs-link-color:       #a01e1e;
+    --bs-link-color-rgb:   160, 30, 30;
+    --bs-link-hover-color: #8f1b1b;
+    --bs-link-hover-color-rgb: 143, 27, 27;
+
+    --bs-body-color:       #4a3a26;
+    --bs-secondary-color:  #8a6f4d;
+    --bs-border-color:     #e6d9c2;
+
+    /* info 由 Bootstrap 青改为墨青，避免分析页等位置残留青蓝块 */
+    --bs-info:             #3f6157;
+    --bs-info-rgb:         63, 97, 87;
+}
+
+/* ---------- 按钮：实心主按钮 ---------- */
+.btn-primary {
+    --bs-btn-bg: #b22222;
+    --bs-btn-border-color: #b22222;
+    --bs-btn-hover-bg: #8f1b1b;
+    --bs-btn-hover-border-color: #8f1b1b;
+    --bs-btn-active-bg: #7d1818;
+    --bs-btn-active-border-color: #7d1818;
+    --bs-btn-disabled-bg: #c98b8b;
+    --bs-btn-disabled-border-color: #c98b8b;
+    --bs-btn-focus-shadow-rgb: 178, 34, 34;
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-color: #fff;
+    --bs-btn-disabled-color: #fff;
+}
+
+/* ---------- 按钮：描边主按钮 ---------- */
+.btn-outline-primary {
+    --bs-btn-color: #b22222;
+    --bs-btn-border-color: #b22222;
+    --bs-btn-hover-bg: #b22222;
+    --bs-btn-hover-border-color: #b22222;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: #8f1b1b;
+    --bs-btn-active-border-color: #8f1b1b;
+    --bs-btn-active-color: #fff;
+    --bs-btn-disabled-color: #c98b8b;
+    --bs-btn-disabled-border-color: #e2bcbc;
+    --bs-btn-focus-shadow-rgb: 178, 34, 34;
+}
+
+/* ---------- 链接与文字主色 ---------- */
+.link-primary,
+.link-primary:hover,
+a.link-primary:focus {
+    color: var(--brand) !important;
+}
+.link-primary:hover {
+    color: var(--brand-dark) !important;
+}
+
+/* ---------- 分页 ---------- */
+.pagination {
+    --bs-pagination-color: #a01e1e;
+    --bs-pagination-hover-color: #8f1b1b;
+    --bs-pagination-focus-color: #8f1b1b;
+    --bs-pagination-focus-box-shadow: 0 0 0 0.2rem rgba(178, 34, 34, 0.15);
+    --bs-pagination-active-bg: #b22222;
+    --bs-pagination-active-border-color: #b22222;
+}
+
+/* ---------- 表单：聚焦态 / 勾选态 ---------- */
+.form-control:focus,
+.form-select:focus {
+    border-color: #d9a9a9;
+    box-shadow: 0 0 0 0.2rem rgba(178, 34, 34, 0.12);
+}
+.form-check-input:focus {
+    border-color: #d9a9a9;
+    box-shadow: 0 0 0 0.2rem rgba(178, 34, 34, 0.12);
+}
+.form-check-input:checked {
+    background-color: var(--brand);
+    border-color: var(--brand);
+}
+.form-check-input[type="checkbox"]:indeterminate {
+    background-color: var(--brand);
+    border-color: var(--brand);
+}
+
+/* ---------- 导航胶囊（登录页角色切换等） ---------- */
+.nav-pills {
+    --bs-nav-pills-link-active-bg: #b22222;
+    --bs-nav-pills-link-active-color: #fff;
+}
+
+/* ---------- 表格：合计行等浅主色底 ---------- */
+.table-primary {
+    --bs-table-color: #6f1a1a;
+    --bs-table-bg: #fbeceb;
+    --bs-table-border-color: #edc9c6;
+    --bs-table-striped-bg: #f7e3e2;
+    --bs-table-hover-bg: #f4dbda;
+}
+
+/* ---------- 进度条 ---------- */
+.progress {
+    --bs-progress-bar-bg: #b22222;
+}
+
+/* ---------- 提示条 ---------- */
+.alert-primary {
+    --bs-alert-color: #6f1a1a;
+    --bs-alert-bg: #fbeceb;
+    --bs-alert-border-color: #edc9c6;
+}
+
+/* ============================================================
+   卡片统一
+   暖色淡边 + 极浅暖阴影 + 10px 圆角；内边距走间距刻度。
+   各页只保留自己的悬停位移，阴影统一引用下面的数值。
+   ============================================================ */
+.card {
+    --bs-card-spacer-y: var(--space-3);
+    --bs-card-spacer-x: var(--space-3);
+    --bs-card-border-width: 1px;
+    --bs-card-border-color: rgba(120, 80, 30, 0.10);
+    --bs-card-border-radius: var(--radius-card);
+    --bs-card-inner-border-radius: calc(var(--radius-card) - 1px);
+    box-shadow: 0 2px 6px rgba(120, 80, 30, 0.06);
+}
+
+/* ============================================================
+   徽标统一：分类=米褐 / 地区=墨青 / 级别=朱红 / 计数=中性米
+   三种业务徽标统一 12px、全圆角；替代原来的 bg-info / bg-warning / bg-danger。
+   ============================================================ */
+.badge {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    padding: 0.34em 0.68em;
+    border-radius: 999px;
+}
+.badge-cat {
+    background-color: #f4e8d4;
+    border: 1px solid #e6d2b0;
+    color: #7a5a30;
+}
+.badge-region {
+    background-color: #e6efeb;
+    border: 1px solid #cfdfd8;
+    color: #3f6157;
+}
+.badge-level {
+    background-color: #fbeceb;
+    border: 1px solid #edc9c6;
+    color: #96201f;
+}
+.badge-count {
+    background-color: #f3efe6;
+    border: 1px solid #e5dccb;
+    color: #7a6a4f;
+}
+
+/* 后台图标圈里的青蓝（bg-info）替换为与「地区徽标」同源的墨青 */
+.icon-teal {
+    background-color: #e6efeb;
+    color: #3f6157;
+}
+
+/* ============================================================
+   标题层级与字体系统（第 4 步 · 第三条）
+   ------------------------------------------------------------
+   页面大标题  H1 / .page-title   32px / 600 / 衬线
+   区块标题    .section-title     22px / 600 / 衬线 + 4px 朱红竖线，上 40 下 16
+   卡片标题    .card-title        16px / 600 / 无衬线
+   正文        body               16px / 1.7 / 无衬线
+   辅助信息    .text-helper       13px / 无衬线
+   衬线只用于 18px 以上的标题，正文与小字一律无衬线，避免 Windows 上落到宋体发虚。
+   ============================================================ */
+:root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei",
+                 "PingFang SC", "Hiragino Sans GB", "Noto Sans", Arial, sans-serif;
+    --fs-h1: 32px;
+    --lh-h1: 1.3;
+    --fs-section: 22px;
+    --lh-section: 1.4;
+    --fs-card-title: 16px;
+    --fs-body: 16px;
+    --lh-body: 1.7;
+    --fs-helper: 13px;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+}
+
+/* 卡片内保持紧凑行高，避免上一轮定好的卡片高度被正文行高顶高 */
+.card,
+.navbar,
+.table {
+    line-height: 1.5;
+}
+
+h1,
+.page-title {
+    font-family: var(--font-serif);
+    font-size: var(--fs-h1);
+    font-weight: 600;
+    line-height: var(--lh-h1);
+    letter-spacing: 1px;
+}
+
+/* 内页大标题统一正文色；首页 Hero 的 H1 仍沿用横幅自身的反白色 */
+.page-title {
+    color: var(--ink);
+}
+
+/* 标题内的功能元素（按钮、小字）不继承衬线 */
+.btn,
+small,
+.small {
+    font-family: var(--font-sans);
+}
+
+.section-title {
+    font-family: var(--font-serif);
+    font-size: var(--fs-section);
+    font-weight: 600;
+    line-height: var(--lh-section);
+    color: var(--ink);
+    border-left: 4px solid var(--brand);
+    padding-left: 12px;
+    margin: 40px 0 16px;
+}
+
+/* 与按钮同排（flex 行内）或外层已留白时，去掉上边距 */
+.section-title.is-flush {
+    margin-top: 0;
+}
+
+.card-title {
+    font-family: var(--font-sans);
+    font-size: var(--fs-card-title);
+    font-weight: 600;
+    color: var(--ink);
+}
+
+/* h5 卡片标题行盒维持 24px，保证卡片高度与上一轮持平 */
+h5.card-title {
+    line-height: 1.5;
+}
+
+.text-helper {
+    font-size: var(--fs-helper);
+    line-height: 1.6;
+    color: var(--ink-soft);
+}
+
+/* 详情页面包屑：默认浅灰蓝 → 米褐 */
+.breadcrumb {
+    --bs-breadcrumb-divider-color: #c3ab8c;
+    --bs-breadcrumb-item-active-color: var(--ink-soft);
+    font-size: var(--fs-helper);
+}
+.breadcrumb a {
+    color: var(--ink-soft);
+    text-decoration: none;
+}
+.breadcrumb a:hover {
+    color: var(--brand);
+    text-decoration: underline;
+}
+
+/* KPI 色块并入朱红系（替代 Bootstrap bg-danger 的 #dc3545） */
+.bg-brand-dark {
+    background-color: var(--brand-dark) !important;
+}
+
+/* ============================================================
+   空状态（全站统一）
+   米色虚线框 + 一句说明 + 一个出口按钮
+   ============================================================ */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    padding: 40px 24px;
+    background: #fffaf0;
+    border: 1px dashed #e0c9a8;
+    border-radius: var(--radius-card);
+    color: var(--ink-soft);
+}
+.empty-state__icon {
+    font-size: 34px;
+    line-height: 1;
+    opacity: 0.85;
+}
+.empty-state__title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink);
+}
+.empty-state__desc {
+    margin: 0;
+    max-width: 460px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+}
+.empty-state__desc a {
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.empty-state__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+.empty-state__actions .btn {
+    font-size: 13px;
+    padding: 0.34rem 0.95rem;
+}
+/* 表格内的精简版：去掉图标、收窄留白，仍保留米色虚线框 */
+.empty-state--compact {
+    gap: 6px;
+    padding: 24px 16px;
+    border-radius: 8px;
+}
+.empty-state--compact .empty-state__icon {
+    display: none;
+}
+.empty-state--compact .empty-state__title {
+    font-size: 15px;
+}
+
+/* ============================================================
+   加载骨架（卡片图 / 文本行 / 徽标胶囊）
+   ============================================================ */
+.ghost-img {
+    height: var(--card-img-h);
+    background: linear-gradient(100deg, #f4efe6 20%, #fbf8f1 40%, #f4efe6 60%);
+    background-size: 200% 100%;
+    animation: ghostShimmer 1.3s linear infinite;
+}
+.ghost-line {
+    height: 10px;
+    border-radius: 5px;
+    background: #f0ebe1;
+}
+.ghost-pill {
+    display: inline-block;
+    width: 54px;
+    height: 20px;
+    border-radius: 999px;
+    background: #f0ebe1;
+}
+@keyframes ghostShimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}

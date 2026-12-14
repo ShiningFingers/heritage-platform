@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>非遗保护平台 - 首页</title>
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/theme.css" rel="stylesheet">
+    <link href="/static/css/project-stats.css" rel="stylesheet">
+    <style>
+        .project-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            height: 100%;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 24px rgba(120, 80, 30, 0.14);
+        }
+        /* 加载骨架：按真实卡片逐块等高（图 180 + 正文 139 + 页脚 28 + 边框 2 = 349） */
+        .project-ghost { pointer-events: none; }
+        .project-ghost .card-body { min-height: 139px; }
+        .project-ghost .ghost-title {
+            height: 24px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        .project-ghost .ghost-title .ghost-line {
+            width: 62%;
+            height: 12px;
+            border-radius: 6px;
+        }
+        .project-ghost .ghost-badges {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 25px;
+            margin-bottom: 8px;
+        }
+        .project-ghost .ghost-desc { height: 42px; }
+        .project-ghost .ghost-desc .ghost-line { margin-bottom: 9px; }
+        .project-ghost .ghost-desc .ghost-line:last-child {
+            width: 84%;
+            margin-bottom: 0;
+        }
+        .project-ghost .card-footer {
+            height: 28px;
+            display: flex;
+            align-items: center;
+        }
+        .project-ghost .ghost-stat { width: 62%; height: 10px; }
+        .filter-bar {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .hero-banner {
+            background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+            color: white;
+            padding: 50px 0;
+            margin-bottom: 30px;
+        }
+        .hero-banner h1 {
+            font-size: var(--fs-h1);
+            font-weight: 600;
+            overflow-wrap: break-word;
+        }
+        /* 窄屏：缩小标题与副标题，保证两个入口堆叠且不挤压文字 */
+        @media (max-width: 575.98px) {
+            .hero-banner {
+                padding: 34px 0;
+            }
+            .hero-banner h1 {
+                font-size: 1.6rem;
+                line-height: 1.45;
+                padding: 0 6px;
+            }
+            .hero-banner .lead {
+                font-size: 1rem;
+                line-height: 1.6;
+                white-space: normal;
+                padding: 0 8px;
+            }
+            .hero-secondary {
+                font-size: 0.9rem;
+            }
+        }
+        .card-img-top {
+            height: var(--card-img-h);
+            object-fit: cover;
+        }
+        /* v-cloak：Vue 挂载前隐藏模板，防止模板语法闪现 */
+        [v-cloak] { display: none !important; }
+        /* 站内锚点平滑滚动，并为固定导航预留偏移 */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+        }
+        #projects {
+            scroll-margin-top: 84px;
+        }
+        /* Hero 次要入口：低对比文字链接 */
+        .hero-secondary {
+            color: rgba(255, 255, 255, 0.72);
+            font-weight: 400;
+            font-size: 0.95rem;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            padding: 0.35rem 0.6rem;
+        }
+        .hero-secondary:hover,
+        .hero-secondary:focus {
+            color: #fff;
+            text-decoration-color: #fff;
+        }
+        /* 最新守护寄语展示带 */
+        .guardian-section {
+            margin: 10px auto 40px;
+        }
+        .guardian-strip {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            padding: 6px 2px 14px;
+            scrollbar-width: thin;
+        }
+        .guardian-strip::-webkit-scrollbar { height: 6px; }
+        .guardian-strip::-webkit-scrollbar-thumb {
+            background: #d9c4a5;
+            border-radius: 3px;
+        }
+        .guardian-note {
+            flex: 0 0 280px;
+            position: relative;
+            background:
+                repeating-linear-gradient(0deg, rgba(120, 80, 30, 0.035) 0 1px, transparent 1px 18px),
+                linear-gradient(135deg, #fffaf0 0%, #fdf1d8 100%);
+            border: 1px solid #e8d5b5;
+            border-radius: 8px;
+            padding: 14px 16px 34px;
+            box-shadow: 0 2px 6px rgba(120, 80, 30, 0.06);
+            animation: stripRise 0.5s ease both;
+            animation-delay: calc(var(--i, 0) * 0.06s);
+        }
+        .guardian-note::after {
+            content: "寄";
+            position: absolute;
+            right: 12px;
+            bottom: 6px;
+            width: 30px;
+            height: 30px;
+            border: 2px solid rgba(178, 34, 34, 0.45);
+            border-radius: 4px;
+            color: rgba(178, 34, 34, 0.6);
+            font-size: 16px;
+            line-height: 26px;
+            text-align: center;
+            transform: rotate(-8deg);
+            font-family: "STKaiti", "KaiTi", serif;
+        }
+        .guardian-note p { padding-right: 26px; }
+        @keyframes stripRise {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* ===== 按地区发现 ===== */
+        .region-section { margin: 10px auto 40px; }
+        #regions { scroll-margin-top: 84px; }
+        /* 右上角"全省合计"小卡 */
+        .province-card {
+            background: linear-gradient(135deg, #fffaf0 0%, #fdf1d8 100%);
+            border: 1px solid #e8d5b5;
+            border-radius: 8px;
+            padding: 8px 14px;
+            cursor: pointer;
+            text-align: right;
+            min-width: 150px;
+            transition: box-shadow 0.2s, border-color 0.2s;
+            outline: none;
+        }
+        .province-card:hover,
+        .province-card:focus {
+            box-shadow: 0 6px 14px rgba(120, 80, 30, 0.12);
+        }
+        .province-card.active {
+            border-color: #b22222;
+            box-shadow: 0 0 0 2px rgba(178, 34, 34, 0.12);
+        }
+        .province-card .province-label {
+            display: block;
+            font-size: 0.78rem;
+            color: #8a6f4d;
+        }
+        .province-card .province-heat {
+            display: block;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #b22222;
+            line-height: 1.15;
+        }
+        .province-card .province-heat-unit {
+            font-size: 0.72rem;
+            font-weight: 400;
+            color: #8a6f4d;
+            margin-left: 2px;
+        }
+        .province-card small {
+            display: block;
+            line-height: 1.5;
+            color: #8a6f4d;
+        }
+        .province-card .province-note {
+            font-size: 0.68rem;
+            color: #b22222;
+        }
+        /* 地图容器 */
+        .region-map-wrap {
+            position: relative;
+            height: 100%;
+            min-height: 440px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 6px;
+        }
+        #regionMap { width: 100%; height: 440px; }
+        .region-map-overlay {
+            position: absolute;
+            left: 6px;
+            right: 6px;
+            top: 6px;
+            bottom: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #8a6f4d;
+            gap: 8px;
+            text-align: center;
+            padding: 12px;
+            background: #fff;
+            border-radius: 8px;
+            z-index: 2;
+        }
+        .region-map-hint .btn {
+            border: 1px solid #e8d5b5;
+            background: #fffaf0;
+            color: #b22222;
+            border-radius: 8px;
+        }
+        /* 懒加载骨架：地图未就绪时的灰色占位，避免跳转落点出现白块 */
+        .map-skeleton {
+            width: min(320px, 76%);
+            height: 170px;
+            position: relative;
+            overflow: hidden;
+            border: 2px dashed #e3d5c0;
+            border-radius: 10px;
+            background:
+                repeating-linear-gradient(135deg, #f7f4ee 0 14px, #f0ebe1 14px 28px);
+        }
+        .map-skeleton::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 30%, rgba(255,255,255,0.65) 50%, transparent 70%);
+            animation: skeletonSweep 1.4s ease-in-out infinite;
+        }
+        @keyframes skeletonSweep {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(100%); }
+        }
+        /* Hero 跳转落地的一次性提示：地图左上角小胶囊，几秒后淡出 */
+        .region-landing-hint {
+            position: absolute;
+            left: 18px;
+            top: 16px;
+            z-index: 3;
+            pointer-events: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            max-width: calc(100% - 36px);
+            padding: 4px 12px;
+            font-size: 0.78rem;
+            color: #b22222;
+            background: #fffaf0;
+            border: 1px solid #e8d5b5;
+            border-radius: 999px;
+            box-shadow: 0 4px 10px rgba(120, 80, 30, 0.12);
+            animation: hintIn 0.4s ease both;
+            transition: opacity 0.8s ease;
+        }
+        .region-landing-hint::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            flex: 0 0 6px;
+            border-radius: 50%;
+            background: #b22222;
+            animation: hintDot 1.2s ease-in-out infinite;
+        }
+        .region-landing-hint.fading { opacity: 0; }
+        @keyframes hintIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes hintDot {
+            0%, 100% { transform: scale(0.8); opacity: 0.55; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+        /* 落地时给地图容器一次性描边呼吸，指引用"这里可点" */
+        .region-section.region-landing .region-map-wrap {
+            animation: mapFocus 1.6s ease 1;
+        }
+        @keyframes mapFocus {
+            0% { box-shadow: 0 0 0 0 rgba(178, 34, 34, 0); }
+            35% { box-shadow: 0 0 0 4px rgba(178, 34, 34, 0.16); }
+            100% { box-shadow: 0 0 0 0 rgba(178, 34, 34, 0); }
+        }
+        /* 降级：城市卡片 + 热度条 */
+        .region-fallback-grid {
+            min-height: 410px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            padding: 8px;
+            align-content: start;
+        }
+        .region-fallback-card {
+            background: linear-gradient(135deg, #fffaf0 0%, #fdf1d8 100%);
+            border: 1px solid #e8d5b5;
+            border-radius: 8px;
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .region-fallback-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(120, 80, 30, 0.1);
+        }
+        .region-fallback-card h6 {
+            font-size: 0.92rem;
+            margin-bottom: 2px;
+        }
+        .region-fallback-card .small { color: #8a6f4d; }
+        .heat-bar {
+            height: 6px;
+            background: #eee;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+        .heat-bar span {
+            display: block;
+            height: 100%;
+            background: #b22222;
+            border-radius: 3px;
+        }
+        /* 图例 */
+        .region-legend {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 6px 4px 2px;
+            font-size: 0.75rem;
+            color: #8a6f4d;
+        }
+        .legend-gradient {
+            width: 90px;
+            height: 6px;
+            border-radius: 3px;
+            border: 1px solid #e8d5b5;
+            background: linear-gradient(90deg, #fdf1d8, #b22222);
+        }
+        .legend-gray {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            border: 1px solid #dee2e6;
+            background: #eef0f2;
+        }
+        /* 右侧联动列表 */
+        .region-panel {
+            height: 100%;
+            min-height: 440px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 14px;
+        }
+        .region-project-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .region-project-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+        }
+        .region-project-item img {
+            width: 56px;
+            height: 56px;
+            flex: 0 0 56px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .region-project-item .name {
+            font-size: 0.92rem;
+            font-weight: 600;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .region-project-item .meta {
+            font-size: 0.75rem;
+            color: #777;
+        }
+        .region-project-list {
+            max-height: 420px;
+            overflow-y: auto;
+        }
+        .region-empty {
+            text-align: center;
+            color: #888;
+            padding: 26px 0;
+        }
+        @media (max-width: 991.98px) {
+            .region-project-list { max-height: none; }
+        }
+        @media (max-width: 991.98px) {
+            #regionMap { height: 360px; }
+            .region-fallback-grid { min-height: 330px; }
+            .region-map-wrap { min-height: 0; }
+            .region-panel { min-height: 0; }
+        }
+        @media (max-width: 575.98px) {
+            .region-section { margin-bottom: 28px; }
+            #regionMap { height: 320px; }
+            .region-fallback-grid { min-height: 0; }
+            .region-fallback-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+        <noscript>
+        <div style="padding:40px;text-align:center;background:#fff3cd;color:#856404;">
+            <h2>⚠️ JavaScript 未启用</h2>
+            <p>本平台需要启用 JavaScript 才能正常运行。</p>
+            <p>如果您使用360浏览器，请切换到「极速模式」（点击地址栏右侧闪电图标）。</p>
+            <p>如果使用IE浏览器，请改用Chrome、Edge、Firefox等现代浏览器。</p>
+        </div>
+    </noscript>
+    <div id="app" v-cloak>
+{% raw %}
+        <!-- 顶部导航 -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="/">🏮 非遗保护平台</a>
+                <div class="ms-auto d-flex align-items-center">
+                    <!-- 管理员专属入口 -->
+                    <template v-if="isAdmin">
+                        <a href="/admin" class="btn btn-outline-light me-2">⚙️ 后台管理</a>
+                    </template>
+
+                    <!-- 传承人专属入口 -->
+                    <template v-else-if="isInheritor">
+                        <a href="/inheritor" class="btn btn-outline-light me-2">👨‍🎨 工作台</a>
+                        <a href="/dashboard" target="_blank" rel="noopener" class="btn btn-outline-light me-2">📊 数据大屏</a>
+                    </template>
+
+                    <!-- 普通用户专属入口 -->
+                    <template v-else-if="isUser">
+                        <a href="/profile" class="btn btn-outline-light me-2">👤 个人中心</a>
+                        <a href="/favorites" class="btn btn-outline-light me-2">❤️ 我的收藏</a>
+                        <a href="/dashboard" target="_blank" rel="noopener" class="btn btn-outline-light me-2">📊 数据大屏</a>
+                    </template>
+
+                    <!-- 未登录 -->
+                    <template v-if="!isLogin">
+                        <a href="/login" class="btn btn-outline-light">登录</a>
+                    </template>
+
+                    <!-- 已登录：用户名 + 退出 -->
+                    <template v-else>
+                        <span class="text-white me-3 ms-2">
+                            👤 {{ user.username }}
+                            <span class="badge bg-secondary ms-1">{{ user.role_label }}</span>
+                        </span>
+                        <button class="btn btn-outline-light" @click="logout">退出</button>
+                    </template>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Banner 区域 -->
+        <div class="hero-banner">
+            <div class="container text-center">
+                <h1>黑龙江省非物质文化遗产保护平台</h1>
+                <p class="lead mt-3">传承千年文化 · 守护非遗瑰宝 · 共筑精神家园</p>
+                <div class="mt-4 d-flex flex-column flex-sm-row justify-content-center align-items-center gap-3">
+                    <button type="button" class="btn btn-light btn-lg"
+                            :disabled="exploring" :aria-busy="exploring ? 'true' : 'false'"
+                            @click="exploreRandom">
+                        {{ exploring ? '正在挑选…' : '🎲 随机探访一项非遗' }}
+                    </button>
+                    <a href="#regions" class="hero-secondary" @click.prevent="browseByRegion">在地图上找非遗 →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 最新守护寄语展示带 -->
+        <div class="container guardian-section" v-if="latestMessages.length > 0">
+            <div class="d-flex justify-content-between align-items-end mb-2">
+                <h4 class="section-title is-flush mb-0">🕯 最新守护寄语</h4>
+                <small class="text-helper">最近 {{ latestMessages.length }} 条</small>
+            </div>
+            <div class="guardian-strip">
+                <div class="guardian-note" v-for="(m, idx) in latestMessages" :key="idx"
+                     :style="{ '--i': idx }">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <strong>👤 {{ m.账号名 }}</strong>
+                        <small class="text-muted">{{ timeAgo(m.寄语时间 || m.收藏时间) }}</small>
+                    </div>
+                    <p class="mb-1" style="line-height: 1.6;">{{ m.守护寄语 }}</p>
+                    <small class="text-muted">— 致 {{ m.非遗名称 }}</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- 按地区发现：地图选点 + 联动项目列表 -->
+        <div class="container region-section" id="regions" ref="regionSection"
+             :class="{ 'region-landing': regionLanding }">
+            <div class="d-flex justify-content-between align-items-end mb-3 flex-wrap gap-2">
+                <div>
+                    <h3 class="section-title is-flush mb-1">按地区发现</h3>
+                    <small class="text-muted">点选地图上的城市，看看那里守护着哪些非遗</small>
+                </div>
+                <div class="province-card" :class="{ active: selectedRegionId === 0 }"
+                     role="button" tabindex="0"
+                     @click="selectRegion(0, '全省')"
+                     @keyup.enter="selectRegion(0, '全省')">
+                    <span class="province-label">全省合计</span>
+                    <span class="province-heat">{{ province ? province.热度分 : '—' }}<em v-if="province" class="province-heat-unit fst-normal">热度</em></span>
+                    <small v-if="province">
+                        {{ province.项目数 }} 个项目 · 收藏 {{ province.收藏数 }} · 浏览 {{ province.浏览量 }}
+                    </small>
+                    <small v-if="province && province.省本级项目数" class="province-note">
+                        含省本级 {{ province.省本级项目数 }} 项 · 不参与地图着色
+                    </small>
+                    <small v-else-if="!province">数据暂不可用</small>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="region-map-wrap">
+                        <div id="regionMap" v-show="!regionMapFallback"></div>
+
+                        <!-- Hero 跳转落地提示：几秒后淡出，不遮挡地图点击 -->
+                        <div v-if="regionShowHint" class="region-landing-hint"
+                             :class="{ fading: regionHintFading }" role="status">
+                            点地图上的城市，看当地非遗
+                        </div>
+
+                        <div v-if="regionMapLoading" class="region-map-overlay">
+                            <div class="map-skeleton" aria-hidden="true"></div>
+                            <span>地图加载中…</span>
+                        </div>
+                        <div v-else-if="!regionMapReady && !regionMapFallback" class="region-map-overlay">
+                            <div class="map-skeleton" aria-hidden="true"></div>
+                            <span>滚动到此处时自动加载地图</span>
+                            <button type="button" class="btn btn-sm" @click="loadRegionMap">立即加载</button>
+                        </div>
+
+                        <!-- 降级：城市卡片 + 热度条 -->
+                        <div v-if="regionMapFallback" class="region-fallback-grid">
+                            <div class="region-fallback-card"
+                                 v-for="r in regionCards" :key="r.地区名称"
+                                 @click="selectRegionByName(r.地区名称)">
+                                <h6 class="mb-0">{{ r.地区名称 }}</h6>
+                                <span class="small">{{ r.项目数 || 0 }} 个项目</span>
+                                <div class="heat-bar">
+                                    <span :style="{ width: heatBarWidth(r) }"></span>
+                                </div>
+                                <span class="small">热度 {{ r.热度分 || 0 }}</span>
+                            </div>
+                        </div>
+
+                        <div class="region-legend" v-if="!regionMapFallback">
+                            <span class="legend-gradient"></span>
+                            <span>有数据：颜色越深热度越高</span>
+                            <span class="legend-gray"></span>
+                            <span>暂无项目</span>
+                            <span>· 热度 = 收藏数×2 + 浏览量</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="region-panel">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <strong>{{ selectedRegionId === 0 ? '全省 TOP' : selectedRegionName }}</strong>
+                            <small class="text-muted">按热度排序</small>
+                        </div>
+
+                        <div v-if="regionProjectsLoading" class="region-empty">加载中…</div>
+                        <div v-else-if="regionListError" class="region-empty">项目列表暂时不可用</div>
+                        <div v-else-if="regionProjects.length === 0" class="region-empty">该地区暂无项目</div>
+                        <div v-else class="region-project-list">
+                            <div class="region-project-item"
+                                 v-for="p in regionProjects" :key="p.非遗编号"
+                                 :title="'浏览 ' + formatCount(p.浏览量) + ' · 收藏 ' + formatCount(p.收藏数)"
+                                 @click="goDetail(p.非遗编号)">
+                                <img :src="p.图片 || ''" :alt="p.非遗名称" loading="lazy" decoding="async"
+                                     onerror="this.src='/static/images/placeholder.svg'">
+                                <div class="flex-grow-1" style="min-width:0;">
+                                    <div class="name">{{ p.非遗名称 }}</div>
+                                    <div class="meta">{{ p.分类名称 }} · {{ p.非遗级别 }}</div>
+                                    <div class="project-stats">
+                                        <span>👁 浏览 <strong>{{ formatCount(p.浏览量) }}</strong></span>
+                                        <span class="stat-sep">·</span>
+                                        <span>❤️ 收藏 <strong>{{ formatCount(p.收藏数) }}</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container" id="projects">
+            <h3 class="section-title">非遗项目展示</h3>
+
+            <!-- 筛选栏 -->
+            <div class="filter-bar">
+                <div class="row g-3">
+                    <div class="col-md-2">
+                        <select class="form-select" v-model="filter.category_id" @change="loadProjects(1)">
+                            <option value="">全部分类</option>
+                            <option v-for="c in categories" :key="c.分类编号" :value="c.分类编号">
+                                {{ c.分类名称 }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select" ref="regionSelect" v-model="filter.region_id" @change="loadProjects(1)">
+                            <option value="">全部地区</option>
+                            <option v-for="r in regions" :key="r.地区编号" :value="r.地区编号">
+                                {{ r.地区名称 }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select" v-model="filter.level" @change="loadProjects(1)">
+                            <option value="">全部级别</option>
+                            <option value="国家级">国家级</option>
+                            <option value="省级">省级</option>
+                            <option value="市级">市级</option>
+                            <option value="县级">县级</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" v-model="filter.keyword"
+                                   placeholder="搜索非遗项目名称..." @keyup.enter="loadProjects(1)">
+                            <button class="btn btn-primary" @click="loadProjects(1)">搜索</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 加载骨架：8 张，与真实卡片逐块等高，避免加载时整块闪空 -->
+            <div v-if="loading" class="row g-4" aria-hidden="true">
+                <div class="col-md-4 col-lg-3" v-for="n in 8" :key="'p-skel-' + n">
+                    <div class="card project-card project-ghost">
+                        <div class="ghost-img"></div>
+                        <div class="card-body">
+                            <div class="ghost-title">
+                                <div class="ghost-line"></div>
+                            </div>
+                            <div class="ghost-badges">
+                                <span class="ghost-pill"></span>
+                                <span class="ghost-pill"></span>
+                                <span class="ghost-pill"></span>
+                            </div>
+                            <div class="ghost-desc">
+                                <div class="ghost-line"></div>
+                                <div class="ghost-line"></div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0 pt-0">
+                            <div class="ghost-line ghost-stat"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目卡片列表 -->
+            <div v-else class="row g-4">
+                <div class="col-md-4 col-lg-3" v-for="p in projects" :key="p.非遗编号">
+                    <div class="card project-card" @click="goDetail(p.非遗编号)">
+                        <img :src="p.图片 || ''" class="card-img-top" :alt="p.非遗名称"
+                             loading="lazy" decoding="async"
+                             onerror="this.src='/static/images/placeholder.svg'">
+                        <div class="card-body">
+                            <h5 class="card-title text-truncate">{{ p.非遗名称 }}</h5>
+                            <p class="card-text mb-2">
+                                <span class="badge badge-cat me-1">{{ p.分类名称 }}</span>
+                                <span class="badge badge-region me-1">{{ p.地区名称 }}</span>
+                                <span class="badge badge-level">{{ p.非遗级别 }}</span>
+                            </p>
+                            <p class="card-text small text-muted"
+                               style="display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height: 40px;">
+                                {{ p.简介 || '暂无简介' }}
+                            </p>
+                        </div>
+                        <div class="card-footer bg-white border-0 pt-0">
+                            <div class="project-stats">
+                                <span>👁 浏览 <strong>{{ formatCount(p.浏览量) }}</strong></span>
+                                <span class="stat-sep">·</span>
+                                <span>❤️ 收藏 <strong>{{ formatCount(p.收藏数) }}</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 空状态 -->
+            <div v-if="projects.length === 0 && !loading" class="empty-state">
+                <div class="empty-state__icon">🔍</div>
+                <h4 class="empty-state__title">暂无匹配的项目</h4>
+                <p class="empty-state__desc">
+                    换个关键词，或放宽分类、地区、级别条件试试。
+                </p>
+                <div class="empty-state__actions">
+                    <button class="btn btn-primary" @click="clearFilters">清除筛选条件</button>
+                </div>
+            </div>
+
+            <!-- 分页 -->
+            <nav class="mt-4" v-if="total > pageSize">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item" :class="{disabled: page <= 1}">
+                        <a class="page-link" href="#" @click.prevent="loadProjects(page - 1)">上一页</a>
+                    </li>
+                    <li class="page-item" :class="{active: page == p}"
+                        v-for="p in totalPages" :key="p">
+                        <a class="page-link" href="#" @click.prevent="loadProjects(p)">{{ p }}</a>
+                    </li>
+                    <li class="page-item" :class="{disabled: page >= totalPages}">
+                        <a class="page-link" href="#" @click.prevent="loadProjects(page + 1)">下一页</a>
+                    </li>
+                </ul>
+                <p class="text-center text-muted small">共 {{ total }} 条记录，第 {{ page }} / {{ totalPages }} 页</p>
+            </nav>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="bg-dark text-white text-center py-4 mt-5">
+            <p class="mb-1">© 2026 非遗保护平台</p>
+            <p class="mb-0 text-muted small">基于数据仓库与多维数据分析的非遗保护与传承数字化平台</p>
+        </footer>
+{% endraw %}
+    </div>
+
+    <script src="/static/js/vue.global.prod.js"></script>
+    <script>
+        const API_BASE = '/api';
+        const { createApp } = Vue;
+        let regionChartInstance = null;  // 地图实例放在组件外，避免被 Vue 深度响应式包装
+
+        createApp({
+            data() {
+                return {
+                    categories: [],
+                    regions: [],
+                    projects: [],
+                    filter: {
+                        category_id: '',
+                        region_id: '',
+                        level: '',
+                        keyword: ''
+                    },
+                    page: 1,
+                    pageSize: 12,
+                    total: 0,
+                    loading: false,
+                    latestMessages: [],
+                    exploring: false,
+                    lastRandomId: (() => {
+                        try {
+                            return sessionStorage.getItem('last_random_project') || null;
+                        } catch (e) {
+                            return null;
+                        }
+                    })(),
+                    isLogin: false,
+                    user: null,
+                    // 按地区发现
+                    regionOverview: [],
+                    province: null,
+                    selectedRegionId: 0,
+                    selectedRegionName: '全省',
+                    regionProjects: [],
+                    regionProjectsLoading: false,
+                    regionListError: false,
+                    regionMapReady: false,
+                    regionMapLoading: false,
+                    regionMapFallback: false,
+                    // Hero 跳转落地提示（一次性，几秒后淡出）
+                    regionLanding: false,
+                    regionShowHint: false,
+                    regionHintFading: false
+                }
+            },
+            computed: {
+                totalPages() {
+                    if (this.total === 0) return 0;
+                    return Math.ceil(this.total / this.pageSize);
+                },
+                isUser() {
+                    return this.isLogin && this.user && this.user.role === 'user';
+                },
+                isAdmin() {
+                    return this.isLogin && this.user && this.user.role === 'admin';
+                },
+                isInheritor() {
+                    return this.isLogin && this.user && this.user.role === 'inheritor';
+                },
+                regionCards() {
+                    if (this.regionOverview.length > 0) return this.regionOverview;
+                    return this.regions
+                        .filter(r => r.地区名称 !== '黑龙江省')
+                        .map(r => ({ ...r, 项目数: 0, 收藏数: 0, 浏览量: 0, 热度分: 0 }));
+                },
+                maxRegionHeat() {
+                    return Math.max(1, ...this.regionCards.map(r => Number(r.热度分 || 0)));
+                }
+            },
+            mounted() {
+                this.checkLogin();
+                this.loadCategories();
+                this.loadRegions();
+                this.loadProjects(1);
+                this.loadLatestMessages();
+                // 地区总览是小请求，立即取；echarts 大文件等滚动接近区块再懒加载
+                this._regionOverviewPromise = this.loadRegionOverview();
+                this.loadRegionProjects(0);
+                this.setupRegionLazy();
+            },
+            methods: {
+                formatCount(value) {
+                    const num = Number(value) || 0;
+                    if (num >= 1000) {
+                        const k = num / 1000;
+                        return (k >= 10 ? Math.round(k) : k.toFixed(1).replace(/\.0$/, '')) + 'k';
+                    }
+                    return String(num);
+                },
+                scrollToProjects() {
+                    const el = document.getElementById('projects');
+                    if (!el) return;
+                    const top = el.getBoundingClientRect().top + window.pageYOffset - 76;
+                    try {
+                        window.scrollTo({ top: top, behavior: 'smooth' });
+                    } catch (e) {
+                        window.scrollTo(0, top);
+                    }
+                    // 兜底：个别环境不支持平滑滚动时，确保最终仍落到项目列表
+                    setTimeout(() => {
+                        if (Math.abs(window.pageYOffset - top) > 4) {
+                            window.scrollTo(0, top);
+                        }
+                    }, 800);
+                },
+                scrollToRegions() {
+                    const el = document.getElementById('regions');
+                    if (!el) return;
+                    const top = el.getBoundingClientRect().top + window.pageYOffset - 76;
+                    try {
+                        window.scrollTo({ top: top, behavior: 'smooth' });
+                    } catch (e) {
+                        window.scrollTo(0, top);
+                    }
+                    setTimeout(() => {
+                        if (Math.abs(window.pageYOffset - top) > 4) {
+                            window.scrollTo(0, top);
+                        }
+                    }, 800);
+                },
+                browseByRegion() {
+                    // "在地图上找非遗"：跳到地图区块，并给一次落地提示
+                    this.playRegionLandingHint();
+                    this.scrollToRegions();
+                },
+                playRegionLandingHint() {
+                    if (this._regionHintTimers) {
+                        this._regionHintTimers.forEach(clearTimeout);
+                    }
+                    this._regionHintTimers = [];
+                    this.regionLanding = false;
+                    this.regionShowHint = false;
+                    this.regionHintFading = false;
+                    // 等滚动启动后再出现，避免提示留在旧视口里
+                    this._regionHintTimers.push(setTimeout(() => {
+                        this.regionShowHint = true;
+                        this.regionLanding = true;
+                    }, 80));
+                    // 先淡出，再移除，避免突然消失
+                    this._regionHintTimers.push(setTimeout(() => {
+                        this.regionHintFading = true;
+                    }, 3400));
+                    this._regionHintTimers.push(setTimeout(() => {
+                        this.regionShowHint = false;
+                        this.regionHintFading = false;
+                    }, 4300));
+                    this._regionHintTimers.push(setTimeout(() => {
+                        this.regionLanding = false;
+                    }, 2400));
+                },
+                async exploreRandom() {
+                    if (this.exploring) return;
+                    this.exploring = true;
+                    let timer = null;
+                    try {
+                        const exclude = this.lastRandomId || '';
+                        const controller = new AbortController();
+                        timer = setTimeout(() => controller.abort(), 6000);
+                        const res = await fetch(
+                            API_BASE + '/projects/random?exclude=' + encodeURIComponent(exclude),
+                            { signal: controller.signal, cache: 'no-store' }
+                        );
+                        if (!res.ok) throw new Error('random api http ' + res.status);
+                        const data = await res.json();
+                        if (!data.success || !data.data || !data.data.非遗编号) {
+                            throw new Error(data.error || 'no project');
+                        }
+                        const pid = data.data.非遗编号;
+                        this.lastRandomId = pid;
+                        try {
+                            sessionStorage.setItem('last_random_project', String(pid));
+                        } catch (e) {}
+                        window.location.href = '/detail?id=' + pid;
+                    } catch (e) {
+                        // 接口失败/超时：降级为平滑滚动到项目列表，保证按钮有响应
+                        console.warn('随机探访失败，降级到项目列表:', e);
+                        this.scrollToProjects();
+                    } finally {
+                        if (timer) clearTimeout(timer);
+                        this.exploring = false;
+                    }
+                },
+                checkLogin() {
+                    const token = localStorage.getItem('token');
+                    const userStr = localStorage.getItem('user');
+                    this.isLogin = !!token;
+                    if (userStr) {
+                        try {
+                            this.user = JSON.parse(userStr);
+                            // 角色中文名
+                            const roleMap = { user: '普通用户', admin: '管理员', inheritor: '传承人' };
+                            if (this.user) this.user.role_label = roleMap[this.user.role] || '';
+                        } catch(e) {}
+                    }
+                },
+                logout() {
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('user');
+                    this.isLogin = false;
+                    this.user = null;
+                },
+                async loadLatestMessages() {
+                    // 首页寄语带失败时静默隐藏，不影响项目列表
+                    try {
+                        const res = await fetch(API_BASE + '/messages/latest?size=8');
+                        const data = await res.json();
+                        if (data.success) {
+                            this.latestMessages = (data.data && data.data.items) || [];
+                        }
+                    } catch (e) {
+                        console.warn('加载最新守护寄语失败:', e);
+                        this.latestMessages = [];
+                    }
+                },
+                timeAgo(dateStr) {
+                    if (!dateStr) return '';
+                    const t = new Date(dateStr).getTime();
+                    if (isNaN(t)) return dateStr.slice(0, 10);
+                    const diff = Math.max(0, Date.now() - t) / 1000;
+                    if (diff < 60) return '刚刚';
+                    if (diff < 3600) return Math.floor(diff / 60) + ' 分钟前';
+                    if (diff < 86400) return Math.floor(diff / 3600) + ' 小时前';
+                    if (diff < 86400 * 30) return Math.floor(diff / 86400) + ' 天前';
+                    return dateStr.slice(0, 10);
+                },
+                async loadCategories() {
+                    try {
+                        const res = await fetch(API_BASE + '/categories');
+                        const data = await res.json();
+                        if (data.success) this.categories = data.data;
+                    } catch (e) { console.error(e); }
+                },
+                async loadRegions() {
+                    try {
+                        const res = await fetch(API_BASE + '/regions');
+                        const data = await res.json();
+                        if (data.success) this.regions = data.data;
+                    } catch (e) { console.error(e); }
+                },
+                /* 纯前端重置筛选状态，再走原有查询（不新增接口） */
+                clearFilters() {
+                    this.filter.category_id = '';
+                    this.filter.region_id = '';
+                    this.filter.level = '';
+                    this.filter.keyword = '';
+                    this.loadProjects(1);
+                },
+                async loadProjects(pageNum) {
+                    this.page = pageNum || 1;
+                    this.loading = true;
+                    try {
+                        const params = new URLSearchParams({
+                            page: this.page,
+                            page_size: this.pageSize
+                        });
+                        if (this.filter.category_id) params.append('category_id', this.filter.category_id);
+                        if (this.filter.region_id) params.append('region_id', this.filter.region_id);
+                        if (this.filter.level) params.append('level', this.filter.level);
+                        if (this.filter.keyword) params.append('keyword', this.filter.keyword);
+
+                        const res = await fetch(API_BASE + '/projects?' + params.toString());
+                        const data = await res.json();
+                        if (data.success) {
+                            this.projects = data.data;
+                            this.total = data.total;
+                        }
+                    } catch (e) {
+                        console.error('加载项目失败:', e);
+                    } finally {
+                        this.loading = false;
+                    }
+                },
+                async loadRegionOverview() {
+                    try {
+                        const res = await fetch(API_BASE + '/regions/overview');
+                        const data = await res.json();
+                        if (!data.success) throw new Error(data.error || 'overview failed');
+                        this.regionOverview = data.data.regions || [];
+                        this.province = data.data.province || null;
+                        return true;
+                    } catch (e) {
+                        console.warn('地区总览加载失败，降级为城市卡片:', e);
+                        this.regionOverview = [];
+                        this.province = null;
+                        this.regionMapFallback = true;
+                        return false;
+                    }
+                },
+                setupRegionLazy() {
+                    const el = this.$refs.regionSection;
+                    if (!el) return;
+                    const tryLoad = () => {
+                        if (this.regionMapReady || this.regionMapLoading || this.regionMapFallback) return;
+                        const rect = el.getBoundingClientRect();
+                        if (rect.top > window.innerHeight + 120 || rect.bottom < 0) return;
+                        // 首屏一律不加载 echarts：必须发生滚动/滚轮/触摸意图后才加载
+                        if (!this._regionIntent && window.pageYOffset < 40) return;
+                        this.loadRegionMap();
+                    };
+                    const markIntent = () => {
+                        this._regionIntent = true;
+                        tryLoad();
+                    };
+                    window.addEventListener('scroll', markIntent, { passive: true });
+                    window.addEventListener('wheel', markIntent, { passive: true });
+                    window.addEventListener('touchmove', markIntent, { passive: true });
+                    window.addEventListener('resize', tryLoad, { passive: true });
+                    // 页面本身很短（无需滚动）时，等布局稳定后再加载
+                    setTimeout(() => {
+                        if (document.documentElement.scrollHeight <= window.innerHeight + 200) {
+                            this.loadRegionMap();
+                        }
+                    }, 1500);
+                },
+                loadEcharts() {
+                    if (window.echarts) return Promise.resolve();
+                    if (this._echartsPromise) return this._echartsPromise;
+                    this._echartsPromise = new Promise((resolve, reject) => {
+                        const script = document.createElement('script');
+                        script.src = '/static/js/echarts.min.js';
+                        script.onload = () => resolve();
+                        script.onerror = () => reject(new Error('echarts load failed'));
+                        document.head.appendChild(script);
+                    });
+                    return this._echartsPromise;
+                },
+                async loadMapJson() {
+                    if (this._mapJson) return this._mapJson;
+                    const res = await fetch('/static/js/map/heilongjiang.json');
+                    if (!res.ok) throw new Error('map json http ' + res.status);
+                    this._mapJson = await res.json();
+                    return this._mapJson;
+                },
+                async loadRegionMap() {
+                    if (this.regionMapReady || this.regionMapLoading || this.regionMapFallback) return;
+                    this.regionMapLoading = true;
+                    try {
+                        const overviewOk = await (this._regionOverviewPromise || Promise.resolve(true));
+                        if (!overviewOk) throw new Error('overview unavailable');
+                        await this.loadEcharts();
+                        const geoJson = await this.loadMapJson();
+                        echarts.registerMap('heilongjiang', geoJson);
+                        this.renderRegionMap();
+                        this.regionMapReady = true;
+                    } catch (e) {
+                        console.warn('地图不可用，降级为城市卡片:', e);
+                        this.regionMapFallback = true;
+                    } finally {
+                        this.regionMapLoading = false;
+                    }
+                },
+                renderRegionMap() {
+                    const el = document.getElementById('regionMap');
+                    if (!el || !window.echarts) throw new Error('map container or echarts missing');
+                    const maxHeat = this.maxRegionHeat;
+                    const mapData = this.regionOverview.map(r => ({
+                        name: r.地区名称,
+                        value: r.热度分,
+                        raw: r,
+                        itemStyle: { areaColor: this.heatColor(r.热度分, maxHeat) }
+                    }));
+                    if (regionChartInstance) {
+                        regionChartInstance.dispose();
+                        regionChartInstance = null;
+                    }
+                    const chart = echarts.init(el);
+                    regionChartInstance = chart;
+                    chart.setOption({
+                        tooltip: {
+                            trigger: 'item',
+                            formatter(params) {
+                                const raw = params.data && params.data.raw;
+                                if (!raw) return params.name + '<br/>该地区暂无项目';
+                                return params.name +
+                                    '<br/>' + raw.项目数 + ' 个项目 · 收藏 ' + raw.收藏数 +
+                                    ' · 浏览 ' + raw.浏览量 +
+                                    '<br/>热度 ' + raw.热度分 + '（收藏×2+浏览）';
+                            }
+                        },
+                        series: [{
+                            name: '地区热度',
+                            type: 'map',
+                            map: 'heilongjiang',
+                            roam: true,
+                            zoom: 1.05,
+                            scaleLimit: { min: 0.8, max: 8 },
+                            label: { show: false },
+                            itemStyle: {
+                                areaColor: '#eef0f2',
+                                borderColor: '#d9c4a5',
+                                borderWidth: 1
+                            },
+                            emphasis: {
+                                label: { show: true, fontSize: 11, color: '#b22222' },
+                                itemStyle: { areaColor: '#ffe9c8', borderColor: '#b22222' }
+                            },
+                            data: mapData
+                        }]
+                    });
+                    chart.on('click', params => {
+                        if (params && params.name) this.selectRegionByName(params.name);
+                    });
+                    if (this._regionResizeHandler) {
+                        window.removeEventListener('resize', this._regionResizeHandler);
+                    }
+                    this._regionResizeHandler = () => {
+                        if (regionChartInstance) regionChartInstance.resize();
+                    };
+                    window.addEventListener('resize', this._regionResizeHandler);
+                },
+                selectRegion(rid, name) {
+                    this.selectedRegionId = rid;
+                    this.selectedRegionName = name || '全省';
+                    this.loadRegionProjects(rid);
+                    if (regionChartInstance) {
+                        regionChartInstance.dispatchAction({ type: 'downplay', seriesIndex: 0 });
+                        if (rid) {
+                            regionChartInstance.dispatchAction({
+                                type: 'highlight', seriesIndex: 0, name: this.selectedRegionName
+                            });
+                        }
+                    }
+                },
+                selectRegionByName(name) {
+                    const region = this.regionOverview.find(r => r.地区名称 === name) ||
+                                   this.regions.find(r => r.地区名称 === name);
+                    if (!region) {
+                        // 地图上画出但数据库没有该地区：显示空态，不发请求
+                        this.selectedRegionId = null;
+                        this.selectedRegionName = name;
+                        this.regionProjects = [];
+                        this.regionListError = false;
+                        return;
+                    }
+                    this.selectRegion(region.地区编号, region.地区名称);
+                },
+                async loadRegionProjects(rid) {
+                    this.regionProjectsLoading = true;
+                    this.regionListError = false;
+                    try {
+                        const params = new URLSearchParams({
+                            page: 1,
+                            // 全省视图要覆盖省本级项目（东北二人转热度排在第 9），
+                            // 取 6 条会把它截掉，这里放宽到 12 条；单市最多 3 条，仍取 6。
+                            page_size: rid ? 6 : 12,
+                            sort: 'heat'
+                        });
+                        if (rid) params.append('region_id', rid);
+                        const res = await fetch(API_BASE + '/projects?' + params.toString());
+                        const data = await res.json();
+                        if (!data.success) throw new Error(data.error || 'projects failed');
+                        this.regionProjects = data.data || [];
+                    } catch (e) {
+                        console.warn('地区项目列表加载失败:', e);
+                        this.regionProjects = [];
+                        this.regionListError = true;
+                    } finally {
+                        this.regionProjectsLoading = false;
+                    }
+                },
+                heatColor(heat, maxHeat) {
+                    if (!heat) return '#eef0f2';
+                    const ratio = Math.max(0.18, Math.min(1, heat / (maxHeat || 1)));
+                    const from = [253, 241, 216];
+                    const to = [178, 34, 34];
+                    const rgb = from.map((v, i) => Math.round(v + (to[i] - v) * ratio));
+                    return 'rgb(' + rgb.join(',') + ')';
+                },
+                heatBarWidth(region) {
+                    const heat = Number(region.热度分 || 0);
+                    if (!heat) return '0%';
+                    return Math.max(8, Math.round(heat / (this.maxRegionHeat || 1) * 100)) + '%';
+                },
+                goDetail(pid) {
+                    // 浏览记录在详情页加载时统一上报，避免重复计数
+                    window.location.href = '/detail?id=' + pid;
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

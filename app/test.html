@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">   <!-- 加这一行 -->
+    <title>Vue 入门</title>
+    <!-- 引入 Vue 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- {{ 变量名 }} 叫"插值表达式"，数据变了页面自动变 -->
+        <h1>{{ message }}</h1>
+        <button @click="changeMessage">点我改文字</button>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            // data：页面上要用的数据
+            data() {
+                return {
+                    message: "Hello Vue!"
+                }
+            },
+            // methods：页面上要用的函数
+            methods: {
+                changeMessage() {
+                    this.message = "你点了按钮！" + new Date().toLocaleTimeString();
+                }
+            }
+        }).mount('#app'); // 挂载到 id="app" 的 div 上
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+# ===== 依赖与虚拟环境 =====
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+
+# ===== 大体积压缩包 / 安装包 =====
+*.7z
+*.zip
+*.rar
+*.iso
+*.exe
+*.msi
+
+# ===== 文档与课件（体积大，保留 Markdown 源文件即可）=====
+*.docx
+*.doc
+*.pptx
+*.ppt
+*.xlsx
+*.pdf
+~$*
+
+# ===== 备份与临时产物 =====
+*.bak
+*.bkp
+*.bak_browse
+*backup*.py
+_bak_*/
+figures_backup_*/
+旧的内容/
+备份文件勿动/
+_docx_gen/
+_ppt_unpacked/
+.workbuddy/
+2026-11-18/
+
+# ===== 抓取的网页资料（正文另有 Markdown 版）=====
+*_files/
+*中国非物质文化遗产数字博物馆*.html
+
+# ===== 编辑器 / 工具目录 =====
+.idea/
+.trae/
+.screenshots/
+.vscode/
+
+# ===== 截图素材 =====
+演示截图/
+环境搭建截图/
+
+# ===== 本地环境配置 =====
+.env

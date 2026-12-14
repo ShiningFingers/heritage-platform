@@ -1,0 +1,148 @@
+<mxfile host="Electron">
+  <diagram name="第 1 页" id="mXRzvh7fQ2s2cmV5GUiH">
+    <mxGraphModel dx="593" dy="889" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-15" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.25;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;exitX=0;exitY=0;exitDx=0;exitDy=0;" target="O1mrZikc4xzWf0WSXi6v-6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="148" y="124.57" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-18" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="O1mrZikc4xzWf0WSXi6v-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-21" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="O1mrZikc4xzWf0WSXi6v-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-1" parent="1" style="shape=ellipse;html=1;dashed=0;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="&lt;div&gt;4.1&lt;/div&gt;非遗项目与目录管理" vertex="1">
+          <mxGeometry height="100" width="100" x="293" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-23" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="O1mrZikc4xzWf0WSXi6v-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-25" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="O1mrZikc4xzWf0WSXi6v-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-27" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="O1mrZikc4xzWf0WSXi6v-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-2" parent="1" style="shape=ellipse;html=1;dashed=0;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="4.2&lt;div&gt;用户与账号管理&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="100" x="303" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-31" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="O1mrZikc4xzWf0WSXi6v-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-32" connectable="0" parent="O1mrZikc4xzWf0WSXi6v-31" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default;" value="收藏数据列表" vertex="1">
+          <mxGeometry relative="1" x="-0.2128" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-3" parent="1" style="shape=ellipse;html=1;dashed=0;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="4.3&lt;div&gt;互动数据查看&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="100" x="293" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-35" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="O1mrZikc4xzWf0WSXi6v-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-36" connectable="0" parent="O1mrZikc4xzWf0WSXi6v-35" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default;" value="审核结果&lt;div&gt;（写审核状态/驳回原因）&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.4878" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-37" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="O1mrZikc4xzWf0WSXi6v-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-38" connectable="0" parent="O1mrZikc4xzWf0WSXi6v-37" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default;" value="审核通过后写入正式项目&lt;div&gt;（含传承人ID）&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.4774" y="-1" as="geometry">
+            <mxPoint y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-4" parent="1" style="shape=ellipse;html=1;dashed=0;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="4.4&lt;div&gt;申报草稿审核&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="100" x="133" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-41" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="O1mrZikc4xzWf0WSXi6v-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-42" connectable="0" parent="O1mrZikc4xzWf0WSXi6v-41" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default;" value="操作结果" vertex="1">
+          <mxGeometry relative="1" x="-0.292" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-5" parent="1" style="shape=ellipse;html=1;dashed=0;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="4.5&lt;div&gt;数据备份与恢复&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="100" x="293" y="534" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-17" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="O1mrZikc4xzWf0WSXi6v-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-6" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="D1非遗项目数据" vertex="1">
+          <mxGeometry height="30" width="100" x="123" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-7" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="D2分类信息" vertex="1">
+          <mxGeometry height="30" width="100" x="293" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-22" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="O1mrZikc4xzWf0WSXi6v-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-8" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="D3地区信息" vertex="1">
+          <mxGeometry height="30" width="100" x="443" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-24" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="O1mrZikc4xzWf0WSXi6v-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-9" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="D4用户数据" vertex="1">
+          <mxGeometry height="30" width="100" x="153" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-10" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="D5传承人信息" vertex="1">
+          <mxGeometry height="30" width="100" x="303" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-28" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="O1mrZikc4xzWf0WSXi6v-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-11" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="D6管理员信息" vertex="1">
+          <mxGeometry height="30" width="100" x="437" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-29" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="O1mrZikc4xzWf0WSXi6v-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-30" connectable="0" parent="O1mrZikc4xzWf0WSXi6v-29" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default;" value="收藏数据（只读）" vertex="1">
+          <mxGeometry relative="1" x="-0.3936" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-12" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="D7收藏数据" vertex="1">
+          <mxGeometry height="30" width="100" x="373" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-33" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="O1mrZikc4xzWf0WSXi6v-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-34" connectable="0" parent="O1mrZikc4xzWf0WSXi6v-33" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default;" value="草稿数据（读待审核列表）" vertex="1">
+          <mxGeometry relative="1" x="-0.7729" as="geometry">
+            <mxPoint y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-13" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="D10非遗申报草稿" vertex="1">
+          <mxGeometry height="30" width="100" x="223" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-39" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=1;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="O1mrZikc4xzWf0WSXi6v-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-40" connectable="0" parent="O1mrZikc4xzWf0WSXi6v-39" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default;" value="&nbsp;备份/恢复操作请求" vertex="1">
+          <mxGeometry relative="1" x="0.4783" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-14" parent="1" style="html=1;dashed=0;whiteSpace=wrap;" value="管理员" vertex="1">
+          <mxGeometry height="50" width="100" x="463" y="484" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-20" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.249;entryY=0.9;entryDx=0;entryDy=0;entryPerimeter=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="O1mrZikc4xzWf0WSXi6v-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O1mrZikc4xzWf0WSXi6v-26" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.248;entryY=0.904;entryDx=0;entryDy=0;entryPerimeter=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="O1mrZikc4xzWf0WSXi6v-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      <mxCell id="browse-D11-4" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;fontFamily=Helvetica;fontSize=12;fontColor=default" value="D11浏览记录数据" vertex="1"><mxGeometry height="30" width="100" x="500" y="318" as="geometry" /></mxCell><mxCell id="browse-4e1" edge="1" parent="1" source="browse-D11-4" target="O1mrZikc4xzWf0WSXi6v-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="550" y="370" /><mxPoint x="420" y="370" /><mxPoint x="420" y="435" /></Array></mxGeometry></mxCell><mxCell id="browse-4l1" connectable="0" parent="browse-4e1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default" value="浏览记录数据（只读）" vertex="1"><mxGeometry relative="1" x="0.5" y="-1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell><mxCell id="browse-4e2" edge="1" parent="1" source="O1mrZikc4xzWf0WSXi6v-3" target="O1mrZikc4xzWf0WSXi6v-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="450" y="445" /><mxPoint x="500" y="445" /><mxPoint x="500" y="504" /></Array></mxGeometry></mxCell><mxCell id="browse-4l2" connectable="0" parent="browse-4e2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default" value="浏览记录列表" vertex="1"><mxGeometry relative="1" x="0.4" y="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

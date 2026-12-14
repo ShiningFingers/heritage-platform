@@ -1,0 +1,131 @@
+<mxfile host="Electron">
+  <diagram name="第 1 页" id="B5dDGQIzX5-OHoaVYP9j">
+    <mxGraphModel dx="1331" dy="629" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="d8TDx7KWvwHmpJLR6JVA-9" edge="1" parent="1" source="YQ0lYBOaRulLWGFgIRkc-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="YQ0lYBOaRulLWGFgIRkc-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d8TDx7KWvwHmpJLR6JVA-13" connectable="0" parent="d8TDx7KWvwHmpJLR6JVA-9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default;" value="抽取的原始数据" vertex="1">
+          <mxGeometry relative="1" x="-0.0907" y="-3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YQ0lYBOaRulLWGFgIRkc-1" parent="1" style="shape=ellipse;html=1;dashed=0;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="5.1&lt;div&gt;数据抽取&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="100" x="320" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="d8TDx7KWvwHmpJLR6JVA-10" edge="1" parent="1" source="YQ0lYBOaRulLWGFgIRkc-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="YQ0lYBOaRulLWGFgIRkc-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d8TDx7KWvwHmpJLR6JVA-14" connectable="0" parent="d8TDx7KWvwHmpJLR6JVA-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default;" value="清洗后的维度数据&lt;div&gt;转换后的事实数据&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0827" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YQ0lYBOaRulLWGFgIRkc-2" parent="1" style="shape=ellipse;html=1;dashed=0;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="5.2&lt;div&gt;数据清洗与转换&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="100" x="110" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="d8TDx7KWvwHmpJLR6JVA-11" edge="1" parent="1" source="YQ0lYBOaRulLWGFgIRkc-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="LqJC_t-KnGsIBQW54hTz-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d8TDx7KWvwHmpJLR6JVA-15" connectable="0" parent="d8TDx7KWvwHmpJLR6JVA-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default;" value="事实表数据（写）" vertex="1">
+          <mxGeometry relative="1" x="0.1055" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d8TDx7KWvwHmpJLR6JVA-12" edge="1" parent="1" source="YQ0lYBOaRulLWGFgIRkc-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="LqJC_t-KnGsIBQW54hTz-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d8TDx7KWvwHmpJLR6JVA-16" connectable="0" parent="d8TDx7KWvwHmpJLR6JVA-12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default;" value="维度表数据（写）" vertex="1">
+          <mxGeometry relative="1" x="-0.0749" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YQ0lYBOaRulLWGFgIRkc-3" parent="1" style="shape=ellipse;html=1;dashed=0;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="5.3&lt;div&gt;数据加载&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="100" x="110" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="d8TDx7KWvwHmpJLR6JVA-1" edge="1" parent="1" source="YQ0lYBOaRulLWGFgIRkc-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="YQ0lYBOaRulLWGFgIRkc-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YQ0lYBOaRulLWGFgIRkc-4" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="D1非遗项目数据" vertex="1">
+          <mxGeometry height="30" width="100" x="480" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="YQ0lYBOaRulLWGFgIRkc-5" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="D2分类信息" vertex="1">
+          <mxGeometry height="30" width="100" x="414" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="d8TDx7KWvwHmpJLR6JVA-4" edge="1" parent="1" source="YQ0lYBOaRulLWGFgIRkc-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="YQ0lYBOaRulLWGFgIRkc-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YQ0lYBOaRulLWGFgIRkc-6" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="D3地区信息" vertex="1">
+          <mxGeometry height="30" width="100" x="280" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="d8TDx7KWvwHmpJLR6JVA-5" edge="1" parent="1" source="YQ0lYBOaRulLWGFgIRkc-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="YQ0lYBOaRulLWGFgIRkc-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YQ0lYBOaRulLWGFgIRkc-7" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="D4用户数据" vertex="1">
+          <mxGeometry height="30" width="100" x="170" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="YQ0lYBOaRulLWGFgIRkc-8" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="D5传承人信息" vertex="1">
+          <mxGeometry height="30" width="100" x="50" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="d8TDx7KWvwHmpJLR6JVA-7" edge="1" parent="1" source="YQ0lYBOaRulLWGFgIRkc-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="YQ0lYBOaRulLWGFgIRkc-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YQ0lYBOaRulLWGFgIRkc-9" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="D6管理员信息" vertex="1">
+          <mxGeometry height="30" width="100" x="270" y="443" as="geometry" />
+        </mxCell>
+        <mxCell id="d8TDx7KWvwHmpJLR6JVA-8" edge="1" parent="1" source="YQ0lYBOaRulLWGFgIRkc-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="YQ0lYBOaRulLWGFgIRkc-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YQ0lYBOaRulLWGFgIRkc-10" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="D7收藏数据" vertex="1">
+          <mxGeometry height="30" width="100" x="420" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="LqJC_t-KnGsIBQW54hTz-1" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="D8事实表" vertex="1">
+          <mxGeometry height="30" width="100" x="340" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="LqJC_t-KnGsIBQW54hTz-2" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="D9维度表" vertex="1">
+          <mxGeometry height="30" width="100" x="340" y="595" as="geometry" />
+        </mxCell>
+        <mxCell id="d8TDx7KWvwHmpJLR6JVA-3" edge="1" parent="1" source="YQ0lYBOaRulLWGFgIRkc-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0.06;entryDx=0;entryDy=0;entryPerimeter=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="YQ0lYBOaRulLWGFgIRkc-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d8TDx7KWvwHmpJLR6JVA-6" edge="1" parent="1" source="YQ0lYBOaRulLWGFgIRkc-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.041;entryY=0.263;entryDx=0;entryDy=0;entryPerimeter=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="YQ0lYBOaRulLWGFgIRkc-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="browse-D11-5" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;fontFamily=Helvetica;fontSize=12;fontColor=default" value="D11浏览记录数据" vertex="1">
+          <mxGeometry height="30" width="100" x="620" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="browse-D12-5" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;fontFamily=Helvetica;fontSize=12;fontColor=default" value="D12浏览事实表" vertex="1">
+          <mxGeometry height="30" width="100" x="340" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="browse-5e1" edge="1" parent="1" source="browse-D11-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.6;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="YQ0lYBOaRulLWGFgIRkc-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="395" />
+              <mxPoint x="440" y="379.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="browse-5l1" connectable="0" parent="browse-5e1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default" value="浏览记录（抽取）" vertex="1">
+          <mxGeometry relative="1" x="0.3" y="2" as="geometry">
+            <mxPoint x="71" y="-2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="browse-5e2" edge="1" parent="1" source="YQ0lYBOaRulLWGFgIRkc-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Helvetica;fontSize=12;fontColor=default;" target="browse-D12-5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="645.4" />
+              <mxPoint x="210" y="665" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="browse-5l2" connectable="0" parent="browse-5e2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=12;fontColor=default" value="浏览事实表（写）" vertex="1">
+          <mxGeometry relative="1" x="0.3" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

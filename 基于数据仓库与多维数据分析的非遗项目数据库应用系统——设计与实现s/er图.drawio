@@ -1,0 +1,241 @@
+<mxfile host="app.diagrams.net" modified="2026-09-18T00:00:00.000Z" agent="draw.io" version="22.0.0" type="device">
+  <diagram id="er_diagram_page1" name="E-R图">
+    <mxGraphModel dx="1426" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ==================== 实体 ==================== -->
+
+        <!-- 实体1: 非遗项目 (中心偏上) -->
+        <mxCell id="entity_heritage" value="&lt;div style=&quot;text-align:center;font-size:14px&quot;&gt;&lt;b&gt;非遗项目&lt;/b&gt;&lt;/div&gt;&lt;hr style=&quot;margin:2px 0&quot;&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;&lt;u&gt;非遗编号&lt;/u&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;非遗名称&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;分类编号&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;地区编号&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;非遗级别&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;项目状态&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;简介&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;图片&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;创建时间&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;传承人账号ID&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="700" y="140" width="250" height="330" as="geometry" />
+        </mxCell>
+
+        <!-- 实体2: 分类 (左上) -->
+        <mxCell id="entity_category" value="&lt;div style=&quot;text-align:center;font-size:14px&quot;&gt;&lt;b&gt;分类&lt;/b&gt;&lt;/div&gt;&lt;hr style=&quot;margin:2px 0&quot;&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;&lt;u&gt;分类编号&lt;/u&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;分类名称&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="80" y="180" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- 实体3: 地区 (右上) -->
+        <mxCell id="entity_region" value="&lt;div style=&quot;text-align:center;font-size:14px&quot;&gt;&lt;b&gt;地区&lt;/b&gt;&lt;/div&gt;&lt;hr style=&quot;margin:2px 0&quot;&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;&lt;u&gt;地区编号&lt;/u&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;地区名称&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="180" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- 实体4: 普通用户 (左下) -->
+        <mxCell id="entity_user" value="&lt;div style=&quot;text-align:center;font-size:14px&quot;&gt;&lt;b&gt;普通用户&lt;/b&gt;&lt;/div&gt;&lt;hr style=&quot;margin:2px 0&quot;&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;&lt;u&gt;用户ID&lt;/u&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;账号名&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;密码&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;用户状态&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;注册时间&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="60" y="580" width="200" height="170" as="geometry" />
+        </mxCell>
+
+        <!-- 实体5: 传承人 (右下) -->
+        <mxCell id="entity_inheritor" value="&lt;div style=&quot;text-align:center;font-size:14px&quot;&gt;&lt;b&gt;传承人&lt;/b&gt;&lt;/div&gt;&lt;hr style=&quot;margin:2px 0&quot;&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;&lt;u&gt;传承人账号ID&lt;/u&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;姓名&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;密码&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;认证状态&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;头像&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;认证单位&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;认证级别&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;个人简介&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;联系方式&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="500" width="230" height="270" as="geometry" />
+        </mxCell>
+
+        <!-- 实体6: 非遗申报草稿 (下方中间偏右) -->
+        <mxCell id="entity_draft" value="&lt;div style=&quot;text-align:center;font-size:14px&quot;&gt;&lt;b&gt;非遗申报草稿&lt;/b&gt;&lt;/div&gt;&lt;hr style=&quot;margin:2px 0&quot;&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;&lt;u&gt;草稿ID&lt;/u&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;传承人账号ID&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;非遗名称&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;描述&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;分类编号&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;地区编号&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;图片&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;审核状态&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;驳回原因&lt;/div&gt;&lt;div style=&quot;text-align:left;font-size:12px&quot;&gt;提交时间&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="850" width="250" height="290" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== 联系（菱形） ==================== -->
+
+        <!-- 联系1: 属于 (分类 - 属于 - 非遗项目) -->
+        <mxCell id="rel_belong" value="属于" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="190" width="130" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- 联系2: 坐落于 (地区 - 坐落于 - 非遗项目) -->
+        <mxCell id="rel_locate" value="坐落于" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="190" width="130" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- 联系3: 维护 (传承人 - 维护 - 非遗项目) -->
+        <mxCell id="rel_maintain" value="维护" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="380" width="130" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- 联系4: 提交 (传承人 - 提交 - 非遗申报草稿) -->
+        <mxCell id="rel_submit" value="提交" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="730" width="130" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- 联系5: 收藏 (普通用户 - 收藏 - 非遗项目) -->
+        <mxCell id="rel_favorite" value="收藏" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="500" width="130" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- 联系6: 浏览 (普通用户 - 浏览 - 非遗项目) -->
+        <mxCell id="rel_browse" value="浏览" style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="660" width="130" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== 联系属性（椭圆） ==================== -->
+
+        <!-- 收藏联系属性: 收藏时间 -->
+        <mxCell id="attr_fav_time" value="收藏时间" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="300" y="580" width="100" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 收藏联系属性: 守护寄语 -->
+        <mxCell id="attr_fav_msg" value="守护寄语" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="450" y="580" width="100" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 浏览联系属性: 浏览时间 -->
+        <mxCell id="attr_browse_time" value="浏览时间" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="300" y="740" width="100" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 浏览联系属性: IP地址 -->
+        <mxCell id="attr_browse_ip" value="IP地址" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="450" y="740" width="100" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== 连线 ==================== -->
+
+        <!-- 连线1: 分类 -> 属于 (标注 1) -->
+        <mxCell id="edge_cat_belong" value="1" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;fontSize=12;fontStyle=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;" edge="1" parent="1" source="entity_category" target="rel_belong">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="220" as="sourcePoint" />
+            <mxPoint x="420" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 连线2: 属于 -> 非遗项目 (标注 N) -->
+        <mxCell id="edge_belong_heritage" value="N" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;fontSize=14;fontStyle=1;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;" edge="1" parent="1" source="rel_belong" target="entity_heritage">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="220" as="sourcePoint" />
+            <mxPoint x="700" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 连线3: 地区 -> 坐落于 (标注 1) -->
+        <mxCell id="edge_reg_locate" value="1" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;fontSize=12;fontStyle=1;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;" edge="1" parent="1" source="entity_region" target="rel_locate">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1420" y="220" as="sourcePoint" />
+            <mxPoint x="1250" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 连线4: 坐落于 -> 非遗项目 (标注 N) -->
+        <mxCell id="edge_locate_heritage" value="N" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;fontSize=14;fontStyle=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;" edge="1" parent="1" source="rel_locate" target="entity_heritage">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1120" y="220" as="sourcePoint" />
+            <mxPoint x="950" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 连线5: 传承人 -> 维护 (标注 1) -->
+        <mxCell id="edge_inh_maintain" value="1" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;fontSize=12;fontStyle=1;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;orthogonal=1;" edge="1" parent="1" source="entity_inheritor" target="rel_maintain">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1170" y="580" />
+              <mxPoint x="1170" y="410" />
+            </Array>
+            <mxPoint x="1370" y="580" as="sourcePoint" />
+            <mxPoint x="1170" y="410" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 连线6: 维护 -> 非遗项目 (标注 0..N) -->
+        <mxCell id="edge_maintain_heritage" value="0..N" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;fontSize=12;fontStyle=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;" edge="1" parent="1" source="rel_maintain" target="entity_heritage">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1040" y="410" as="sourcePoint" />
+            <mxPoint x="950" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 连线7: 传承人 -> 提交 (标注 1) -->
+        <mxCell id="edge_inh_submit" value="1" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;fontSize=12;fontStyle=1;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;" edge="1" parent="1" source="entity_inheritor" target="rel_submit">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1485" y="770" as="sourcePoint" />
+            <mxPoint x="1465" y="730" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 连线8: 提交 -> 非遗申报草稿 (标注 N) -->
+        <mxCell id="edge_submit_draft" value="N" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;fontSize=14;fontStyle=1;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;" edge="1" parent="1" source="rel_submit" target="entity_draft">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1465" y="790" as="sourcePoint" />
+            <mxPoint x="1465" y="850" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 连线9: 普通用户 -> 收藏 (标注 M) -->
+        <mxCell id="edge_user_fav" value="M" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;fontSize=14;fontStyle=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;" edge="1" parent="1" source="entity_user" target="rel_favorite">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="260" y="665" as="sourcePoint" />
+            <mxPoint x="360" y="530" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 连线10: 收藏 -> 非遗项目 (标注 N) -->
+        <mxCell id="edge_fav_heritage" value="N" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;fontSize=14;fontStyle=1;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;orthogonal=1;" edge="1" parent="1" source="rel_favorite" target="entity_heritage">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="490" y="400" />
+              <mxPoint x="700" y="400" />
+            </Array>
+            <mxPoint x="490" y="530" as="sourcePoint" />
+            <mxPoint x="700" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 连线11: 收藏 -> 收藏时间 -->
+        <mxCell id="edge_fav_time" value="" style="endArrow=none;html=1;rounded=0;strokeWidth=1;" edge="1" parent="1" source="rel_favorite" target="attr_fav_time">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="425" y="560" as="sourcePoint" />
+            <mxPoint x="350" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 连线12: 收藏 -> 守护寄语 -->
+        <mxCell id="edge_fav_msg" value="" style="endArrow=none;html=1;rounded=0;strokeWidth=1;" edge="1" parent="1" source="rel_favorite" target="attr_fav_msg">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="425" y="560" as="sourcePoint" />
+            <mxPoint x="500" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 连线13: 普通用户 -> 浏览 (标注 0..M) -->
+        <mxCell id="edge_user_browse" value="0..M" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;fontSize=12;fontStyle=1;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;" edge="1" parent="1" source="entity_user" target="rel_browse">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="260" y="665" as="sourcePoint" />
+            <mxPoint x="360" y="690" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 连线14: 浏览 -> 非遗项目 (标注 N) -->
+        <mxCell id="edge_browse_heritage" value="N" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;fontSize=14;fontStyle=1;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;orthogonal=1;" edge="1" parent="1" source="rel_browse" target="entity_heritage">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="490" y="690" />
+              <mxPoint x="580" y="690" />
+              <mxPoint x="580" y="400" />
+              <mxPoint x="700" y="400" />
+            </Array>
+            <mxPoint x="490" y="690" as="sourcePoint" />
+            <mxPoint x="700" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 连线15: 浏览 -> 浏览时间 -->
+        <mxCell id="edge_browse_time" value="" style="endArrow=none;html=1;rounded=0;strokeWidth=1;" edge="1" parent="1" source="rel_browse" target="attr_browse_time">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="425" y="720" as="sourcePoint" />
+            <mxPoint x="350" y="740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 连线16: 浏览 -> IP地址 -->
+        <mxCell id="edge_browse_ip" value="" style="endArrow=none;html=1;rounded=0;strokeWidth=1;" edge="1" parent="1" source="rel_browse" target="attr_browse_ip">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="425" y="720" as="sourcePoint" />
+            <mxPoint x="500" y="740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

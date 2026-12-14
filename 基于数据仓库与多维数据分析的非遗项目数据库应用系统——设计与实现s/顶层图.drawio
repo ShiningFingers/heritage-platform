@@ -1,0 +1,80 @@
+<mxfile host="Electron">
+  <diagram name="第 1 页" id="wcvu6TEtuW8EihyNHl3o">
+    <mxGraphModel dx="491" dy="359" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="S0i_VJvsL-B8Ee2MzQuJ-5" edge="1" parent="1" source="2T2Ss7e3vvHRsNe6sj3V-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="S0i_VJvsL-B8Ee2MzQuJ-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="315" />
+              <mxPoint x="250" y="315" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="S0i_VJvsL-B8Ee2MzQuJ-6" connectable="0" parent="S0i_VJvsL-B8Ee2MzQuJ-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="浏览/收藏/搜索请求&lt;div&gt;浏览记录&lt;/div&gt;&lt;div&gt;登陆注册信息&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0011" y="3" as="geometry">
+            <mxPoint y="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2T2Ss7e3vvHRsNe6sj3V-1" parent="1" style="html=1;dashed=0;whiteSpace=wrap;" value="普通用户（含游客）" vertex="1">
+          <mxGeometry height="50" width="100" x="40" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="S0i_VJvsL-B8Ee2MzQuJ-10" edge="1" parent="1" source="2T2Ss7e3vvHRsNe6sj3V-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="S0i_VJvsL-B8Ee2MzQuJ-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="S0i_VJvsL-B8Ee2MzQuJ-11" connectable="0" parent="S0i_VJvsL-B8Ee2MzQuJ-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="管理请求操作&lt;div&gt;分析请求&lt;/div&gt;&lt;div&gt;登录信息&lt;/div&gt;&lt;div&gt;ETL触发&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0012" y="-2" as="geometry">
+            <mxPoint y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2T2Ss7e3vvHRsNe6sj3V-2" parent="1" style="html=1;dashed=0;whiteSpace=wrap;" value="管理员" vertex="1">
+          <mxGeometry height="50" width="100" x="620" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="S0i_VJvsL-B8Ee2MzQuJ-8" edge="1" parent="1" source="S0i_VJvsL-B8Ee2MzQuJ-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="2T2Ss7e3vvHRsNe6sj3V-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="365" y="200" />
+              <mxPoint x="90" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="S0i_VJvsL-B8Ee2MzQuJ-9" connectable="0" parent="S0i_VJvsL-B8Ee2MzQuJ-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="非遗列表/详情&lt;div&gt;搜索结果&lt;/div&gt;&lt;div&gt;收藏结果&lt;/div&gt;&lt;div&gt;浏览量&lt;/div&gt;&lt;div&gt;登录结果&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0716" y="-2" as="geometry">
+            <mxPoint y="2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pt7qH__J5yR1jHjrHhZ7-3" edge="1" parent="1" source="S0i_VJvsL-B8Ee2MzQuJ-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="2T2Ss7e3vvHRsNe6sj3V-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Pt7qH__J5yR1jHjrHhZ7-4" connectable="0" parent="Pt7qH__J5yR1jHjrHhZ7-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="管理结果&lt;div&gt;分析报表&lt;/div&gt;&lt;div&gt;登录结果&lt;/div&gt;&lt;div&gt;ETL结果&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.2689" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pt7qH__J5yR1jHjrHhZ7-9" edge="1" parent="1" source="S0i_VJvsL-B8Ee2MzQuJ-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="Pt7qH__J5yR1jHjrHhZ7-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Pt7qH__J5yR1jHjrHhZ7-10" connectable="0" parent="Pt7qH__J5yR1jHjrHhZ7-9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;div&gt;登录结果&lt;/div&gt;申报结果&lt;div&gt;操作结果&lt;/div&gt;&lt;div&gt;审核状态/项目列表&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.1186" y="-2" as="geometry">
+            <mxPoint y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="S0i_VJvsL-B8Ee2MzQuJ-2" parent="1" style="shape=ellipse;html=1;dashed=0;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="基于数据仓库与多维数据分析的非遗项目数据库应用系统" vertex="1">
+          <mxGeometry height="130" width="130" x="300" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="Pt7qH__J5yR1jHjrHhZ7-1" parent="1" style="html=1;dashed=0;whiteSpace=wrap;" value="传承人" vertex="1">
+          <mxGeometry height="50" width="100" x="315" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="Pt7qH__J5yR1jHjrHhZ7-5" edge="1" parent="1" source="Pt7qH__J5yR1jHjrHhZ7-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.308;entryY=0.948;entryDx=0;entryDy=0;entryPerimeter=0;" target="S0i_VJvsL-B8Ee2MzQuJ-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Pt7qH__J5yR1jHjrHhZ7-6" connectable="0" parent="Pt7qH__J5yR1jHjrHhZ7-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="登录信息&lt;div&gt;申报请求&lt;/div&gt;&lt;div&gt;个人信息管理&lt;/div&gt;&lt;div&gt;审核状态查询&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0322" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

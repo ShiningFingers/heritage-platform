@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目详情 - 非遗保护平台</title>
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/theme.css" rel="stylesheet">
+    <link href="/static/css/project-stats.css" rel="stylesheet">
+    <style>
+        .detail-img {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        /* 主图容器：承载图内弹幕层与推镜，裁掉溢出 */
+        .detail-hero {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .detail-hero .detail-img {
+            display: block;
+            border-radius: 0;
+            transform-origin: center center;
+            animation: dKenBurns 20s ease-in-out infinite alternate;
+        }
+        /* 极慢推镜：20s 内 1.00 → 1.05 往复，几乎察觉不到 */
+        @keyframes dKenBurns {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+        /* ===== 第 2 段：图内三层视差（覆盖主图下 60%，上 40% 不放词） ===== */
+        .danmaku-stage {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 60%;
+            overflow: hidden;
+            pointer-events: none;
+            container-type: inline-size;
+            /* 语义色：真词=朱砂，非真词（装饰/项目信息）=米白。
+               远近只由字号、位置、不透明度表现，不再用颜色区分层级。 */
+            --ink-true: #C8553D;
+            --ink-neutral: #fdf6e8;
+            background: linear-gradient(to top,
+                rgba(20, 15, 10, 0.55) 0%,
+                rgba(20, 15, 10, 0.40) 55%,
+                rgba(20, 15, 10, 0) 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+        }
+        .d-layer {
+            position: absolute;
+            left: 0;
+            right: 0;
+        }
+        /* 图内只保留中、近两层：远景层已删除（见下），中景上移补位 */
+        .d-stage-mid { top: 26%; }
+        .d-stage-near { top: 66%; }
+        .d-word {
+            position: absolute;
+            left: 100%;
+            font-family: "STKaiti", "KaiTi", serif;
+            white-space: nowrap;
+            color: var(--ink-neutral, #fdf6e8);
+            pointer-events: auto;
+            cursor: pointer;
+            transition: scale 0.18s ease;
+            will-change: transform, opacity;
+            /* 位移（transform）与呼吸（opacity）同帧完成。
+               入场不再做“逐字擦出”：mask 分步动画与呼吸曲线不同步时，
+               mask-size 会停在中间值（2 字词只露首字），故改为整词淡入（dDrift 前 9% 行程）。 */
+            animation: dDrift var(--dur, 28s) linear var(--delay, 0s) infinite both;
+        }
+        /* 远景层：已按方案 A 删除。
+           纵深改由“中景 16px / 近景 18px”的字号、位置与不透明度差承担，不再用“淡”实现。 */
+        /* ===== 真词（中景 / 近景）：一律朱砂 =====
+           浅底照片（剪纸、黑陶）用米白描边 + 白色柔光把朱砂从底上托起来；
+           深底照片走 is-dark 变体：提亮一档朱砂、描边收细并改浅色，避免啃笔画。 */
+        .d-stage-mid .d-word {
+            font-size: 16px;
+            line-height: 23px;
+            color: var(--ink-true);
+            -webkit-text-stroke: 0.5px rgba(255, 250, 240, 0.62);
+            text-shadow: 0 0 1px rgba(255, 250, 240, 0.8), 0 0 6px rgba(255, 250, 240, 0.38), 0 1px 2px rgba(0, 0, 0, 0.55);
+            --peak: 0.9;
+        }
+        .d-stage-near .d-word {
+            font-size: 18px;
+            line-height: 25px;
+            color: var(--ink-true);
+            -webkit-text-stroke: 0.5px rgba(255, 250, 240, 0.62);
+            text-shadow: 0 0 1px rgba(255, 250, 240, 0.85), 0 0 7px rgba(255, 250, 240, 0.42), 0 0 12px rgba(200, 85, 61, 0.55), 0 1px 2px rgba(0, 0, 0, 0.6);
+            --peak: 0.95;
+        }
+        /* 深底照片：朱砂整体提亮一档，保证在暗照片上依然认出“红” */
+        .danmaku-stage.is-dark {
+            --ink-true: #E2684C;
+        }
+        .danmaku-stage.is-dark .d-stage-mid .d-word {
+            color: var(--ink-true);
+            -webkit-text-stroke: 0.4px rgba(255, 250, 240, 0.42);
+            text-shadow: 0 0 1px rgba(255, 250, 240, 0.7), 0 0 8px rgba(255, 250, 240, 0.32), 0 1px 3px rgba(0, 0, 0, 0.75);
+            --peak: 0.95;
+        }
+        .danmaku-stage.is-dark .d-stage-near .d-word {
+            --peak: 1;
+        }
+        /* 悬停放大：用独立的 scale 属性，避免覆盖 dDrift 的 transform 导致词跳回右侧 */
+        .d-word:hover {
+            scale: 1.15;
+            z-index: 3;
+        }
+        /* 悬停任意弹幕词：整层暂停，移开恢复 */
+        .danmaku-stage.is-paused .d-word {
+            animation-play-state: paused;
+        }
+        /* ===== 非真词（装饰词）：一律米白中性色，只靠“小一号 + 低平台”退让 =====
+           颜色不再跟随所在层（近景也保持米白），与朱砂真词构成“真假”语义；
+           13px、无光晕，仅一层极轻暗影 + 细描边立住字形；悬停只显示“装饰词”。 */
+        .d-word--deco {
+            color: var(--ink-neutral);
+            text-shadow: none;
+            --peak: 0.6;
+        }
+        .d-stage-mid .d-word--deco,
+        .d-stage-near .d-word--deco {
+            color: var(--ink-neutral);
+            font-size: 13px;
+            line-height: 19px;
+            /* 米白压在浅底照片（鱼皮、红纸）上容易糊进底色：
+               描边加深加粗一档，补一层极轻暗影托底；仍不发光、不提亮，保持“退让”。 */
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+            -webkit-text-stroke: 0.55px rgba(10, 9, 7, 0.8);
+            --peak: 0.6;
+        }
+        .danmaku-stage.is-dark .d-stage-mid .d-word--deco,
+        .danmaku-stage.is-dark .d-stage-near .d-word--deco {
+            color: var(--ink-neutral);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+            -webkit-text-stroke: 0.3px rgba(0, 0, 0, 0.3);
+            /* 深底真词把 --peak 提到 0.95，这里必须显式压回 0.6，否则装饰词不再退让 */
+            --peak: 0.6;
+        }
+        /* 右往左飘：-100cqw 为弹幕层宽度。
+           透明度=首尾各 9% 行程淡入淡出 + 中间 82% 稳定平台，
+           中途不再掉到低谷，任意时刻词都处在“看得见”的不透明度上。 */
+        @keyframes dDrift {
+            0% {
+                transform: translate3d(0, 0, 0);
+                opacity: 0;
+            }
+            9% { opacity: var(--peak, 0.9); }
+            91% { opacity: var(--peak, 0.9); }
+            100% {
+                transform: translate3d(calc(-100cqw - 100%), 0, 0);
+                opacity: 0;
+            }
+        }
+        /* 弹幕层右下角小印章：放在 .danmaku-stage 之外，避开 stage 右缘 mask 的淡出与裁切 */
+        .danmaku-seal {
+            position: absolute;
+            right: 14px;
+            bottom: 12px;
+            z-index: 2;
+            width: 34px;
+            height: 34px;
+            border: 2px solid rgba(200, 85, 61, 0.78);
+            border-radius: 4px;
+            color: rgba(200, 85, 61, 0.9);
+            font-family: "STKaiti", "KaiTi", serif;
+            font-size: 14px;
+            line-height: 30px;
+            text-align: center;
+            letter-spacing: 0;
+            transform: rotate(-6deg);
+            /* 米色半透纸底：既压住深色暗角，也保证近景朱砂词掠过时印章依然清楚 */
+            background: rgba(255, 253, 247, 0.72);
+            box-shadow: 0 1px 4px rgba(20, 15, 10, 0.22);
+            pointer-events: none;
+        }
+        /* ===== 第 1 段：开场全屏（2.8s，纯覆盖层，不占布局） ===== */
+        .d-intro {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            overflow: hidden;
+            pointer-events: none;
+            /* 暗色幕：保证白/朱砂词在浅色页面与深色底图上都读得清 */
+            background: radial-gradient(circle at 50% 45%, rgba(20, 15, 10, 0.52) 0%, rgba(20, 15, 10, 0.74) 100%);
+            animation: dIntroFade 2.8s linear forwards;
+        }
+        @keyframes dIntroFade {
+            0%, 78% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        /* 点击 / ESC 立即结束：覆盖 2.8s 缓淡，120ms 内退场；层本身 pointer-events:none，点击继续穿透 */
+        .d-intro.is-out {
+            animation: dIntroOut 0.12s ease-out forwards;
+        }
+        @keyframes dIntroOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        .d-intro .d-layer { position: absolute; left: 0; right: 0; }
+        .d-intro .d-far { top: 12%; }
+        .d-intro .d-mid { top: 44%; }
+        .d-intro .d-near { top: 72%; }
+        .d-iword {
+            position: absolute;
+            left: 100%;
+            white-space: nowrap;
+            font-family: "STKaiti", "KaiTi", serif;
+            letter-spacing: 1px;
+            color: #fdf6e8;
+            animation-name: dIntroFly;
+            animation-timing-function: cubic-bezier(0.16, 0.84, 0.4, 1);
+            animation-fill-mode: both;
+            will-change: transform;
+        }
+        .d-intro .d-far .d-iword {
+            font-size: 30px;
+            opacity: 0.18;
+            filter: blur(1.5px);
+        }
+        /* 开场词可悬停看来源（真词 / 项目信息 / 装饰词），层本身仍不吃点击 */
+        .d-intro .d-iword {
+            pointer-events: auto;
+            cursor: help;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+        }
+        .d-intro .d-mid .d-iword {
+            font-size: 16px;
+            opacity: 0.88;
+        }
+        .d-intro .d-near .d-iword {
+            font-size: 20px;
+            opacity: 0.95;
+        }
+        /* 语义色：真词一律朱砂，项目信息词与装饰词一律米白。
+           远近只由字号、位置、不透明度表现，不再用颜色区分层级。 */
+        .d-intro .d-iword--real {
+            color: #D75D42;
+            -webkit-text-stroke: 0.4px rgba(255, 250, 240, 0.45);
+            text-shadow: 0 0 10px rgba(200, 85, 61, 0.45), 0 1px 3px rgba(0, 0, 0, 0.55);
+        }
+        .d-intro .d-iword--info,
+        .d-intro .d-iword--deco {
+            color: #fdf6e8;
+        }
+        @keyframes dIntroFly {
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(calc(-100vw - 100%), 0, 0); }
+        }
+        /* ===== 第 3 段：整页背景飘带（CSS 伪元素，0 个额外 DOM 节点） ===== */
+        /* 严格 z-index: 0，内容层 1/2，飘带永远压在文字之下，只透出在页边距与卡片间隙 */
+        body::before,
+        body::after {
+            content: "文脉绵长　匠心不改　薪火相传　黑土遗珍　一脉相承　守艺有我　老手艺新观众　民间底色　一剪千年　纸上生花";
+            position: fixed;
+            left: 100%;
+            white-space: nowrap;
+            font-family: "STKaiti", "KaiTi", serif;
+            font-size: 28px;
+            letter-spacing: 8px;
+            color: #495057;
+            opacity: 0.06;
+            pointer-events: none;
+            z-index: 0;
+            animation: dDriftSlow 150s linear infinite;
+        }
+        body::before { top: 16vh; }
+        body::after {
+            top: 76vh;
+            opacity: 0.05;
+            animation-duration: 190s;
+            animation-delay: -80s;
+        }
+        @keyframes dDriftSlow {
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(calc(-100vw - 100%), 0, 0); }
+        }
+        /* 内容层压住背景飘带；正文容器铺与页面同色的实底，飘带只留在左右页边距 */
+        #app > .navbar { position: relative; z-index: 2; }
+        #app > .container { position: relative; z-index: 1; background-color: #fff; }
+        #app > footer { position: relative; z-index: 1; }
+        /* 悬停小卡片：完整寄语 + 作者 + 项目名 */
+        .d-tip {
+            position: fixed;
+            z-index: 3200;
+            max-width: 280px;
+            padding: 10px 12px;
+            background: #fffdf7;
+            border: 1px solid #e8d5b5;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(60, 40, 20, 0.18);
+            pointer-events: auto;
+            font-size: 13px;
+            line-height: 1.65;
+            color: #495057;
+        }
+        .d-tip .d-tip-text {
+            margin: 0 0 6px;
+            color: #343a40;
+        }
+        /* 寄语墙：原句内部关键词高亮（淡朱砂底），不另贴标签、不改动原文
+           底色只覆盖文字宽度 + 1px 内边距，左右各 1px 外边距 → 相邻两个关键词之间留出 2px 断口，
+           避免"一针一线 / 赫哲人"这类相邻高亮在视觉上连成一条。 */
+        .message-card .msg-kw {
+            background: rgba(200, 85, 61, 0.16);
+            border-radius: 2px;
+            padding: 0 1px;
+            margin: 0 1px;
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+        }
+        /* 相关词 chips：只在悬停卡里出现，弹幕本体只飘主词 */
+        .d-tip .d-tip-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: 0 0 6px;
+        }
+        .d-tip .d-tip-chip {
+            padding: 1px 7px;
+            border: 1px solid #e8d5b5;
+            border-radius: 999px;
+            background: #fbf3e4;
+            color: #8a5a2b;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+        .d-tip .d-tip-deco {
+            margin: 0;
+            color: #868e96;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+        .d-tip .d-tip-meta {
+            color: #868e96;
+            font-size: 12px;
+        }
+        /* 点词定位后寄语卡高亮 2 秒 */
+        .message-card.is-target {
+            outline: 2px solid #C8553D;
+            outline-offset: 2px;
+            box-shadow: 0 8px 20px rgba(200, 85, 61, 0.22);
+        }
+        /* 375px：只用中、近两层，字号降一档 */
+        @media (max-width: 575.98px) {
+            .d-stage-mid .d-word { font-size: 13px; line-height: 20px; }
+            .d-stage-near .d-word { font-size: 16px; line-height: 22px; }
+            .d-stage-mid .d-word--deco,
+            .d-stage-near .d-word--deco { font-size: 12px; line-height: 18px; }
+            body::before, body::after { display: none; }
+        }
+        /* 减少动效：无开场、无飘动，退化为静态错落词云 */
+        @media (prefers-reduced-motion: reduce) {
+            .detail-hero .detail-img { animation: none; }
+            .danmaku-stage {
+                height: auto;
+                max-height: 62%;
+                padding: 10px 12px 12px;
+                background: linear-gradient(to top, rgba(20, 15, 10, 0.5), rgba(20, 15, 10, 0));
+                -webkit-mask-image: none;
+                mask-image: none;
+            }
+            .d-layer {
+                position: static;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: baseline;
+                gap: 2px 14px;
+                margin-bottom: 4px;
+            }
+            .d-word {
+                position: static;
+                animation: none !important;
+                transform: none !important;
+                opacity: var(--peak, 0.8);
+            }
+            body::before, body::after { display: none; }
+            .d-intro { display: none; }
+        }
+        .info-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .avatar-lg {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        /* 守护寄语墙 - 卡片流（纯 CSS 纹样 + 印章落款 + 渐入） */
+        .message-wall {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 14px;
+        }
+        .message-card {
+            position: relative;
+            background:
+                radial-gradient(circle at 18% 12%, rgba(178, 34, 34, 0.05) 0 2px, transparent 3px),
+                radial-gradient(circle at 82% 88%, rgba(178, 34, 34, 0.05) 0 2px, transparent 3px),
+                linear-gradient(135deg, #fffaf0 0%, #fdf1d8 100%);
+            border: 1px solid #e8d5b5;
+            border-radius: 8px;
+            padding: 16px 18px 38px;
+            box-shadow: 0 2px 6px rgba(120, 80, 30, 0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+            animation: noteRise 0.5s ease both;
+            animation-delay: calc(var(--i, 0) * 0.06s);
+        }
+        .message-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(120, 80, 30, 0.12);
+        }
+        .message-card::after {
+            content: "守";
+            position: absolute;
+            right: 12px;
+            bottom: 8px;
+            width: 32px;
+            height: 32px;
+            border: 2px solid rgba(178, 34, 34, 0.45);
+            border-radius: 4px;
+            color: rgba(178, 34, 34, 0.6);
+            font-size: 17px;
+            line-height: 28px;
+            text-align: center;
+            transform: rotate(-8deg);
+            pointer-events: none;
+            font-family: "STKaiti", "KaiTi", serif;
+        }
+        .message-card p {
+            padding-right: 28px;
+        }
+        @keyframes noteRise {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 你可能也喜欢 */
+        .similar-card {
+            cursor: pointer;
+            height: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .similar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 24px rgba(120, 80, 30, 0.14);
+        }
+        .similar-card .card-img-top {
+            height: var(--card-img-h);
+            object-fit: cover;
+        }
+        /* 推荐理由徽标：沿用首页米色系，不抢分类/级别徽标 */
+        .sim-reason {
+            background: #fffaf0;
+            border: 1px solid #e8d5b5;
+            color: #8a6f4d;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+        .sim-reason.is-hot {
+            background: #fff6f2;
+            border-color: #e3b7ac;
+            color: #b22222;
+        }
+        /* 推荐加载骨架：占位高度贴近真实卡片，避免下方内容被顶下去 */
+        .similar-ghost { pointer-events: none; }
+        .similar-ghost .ghost-img {
+            height: var(--card-img-h);
+            background: linear-gradient(100deg, #f4efe6 20%, #fbf8f1 40%, #f4efe6 60%);
+            background-size: 200% 100%;
+            animation: simShimmer 1.3s linear infinite;
+        }
+        /* 卡片正文按真实卡片高度（133px）占位，骨架换成卡片时下方内容不跳动 */
+        .similar-ghost .card-body {
+            min-height: 133px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .similar-ghost .ghost-line {
+            height: 10px;
+            border-radius: 5px;
+            margin-bottom: 9px;
+            background: #f0ebe1;
+        }
+        @keyframes simShimmer {
+            from { background-position: 200% 0; }
+            to { background-position: -200% 0; }
+        }
+        /* 无候选时的空状态：沿用全站 .empty-state，只固定一行卡片高度，避免下方内容上跳 */
+        .similar-empty {
+            min-height: 315px;
+        }
+        /* 寄语预设文案 */
+        .preset-chip {
+            border-radius: 16px;
+            font-size: 12px;
+            padding: 3px 10px;
+        }
+        /* 自定义弹窗 */
+        .modal-backdrop-custom {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-dialog-custom {
+            width: 90%;
+            max-width: 480px;
+        }
+        .modal-content-custom {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .modal-header-custom {
+            padding: 16px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-body-custom {
+            padding: 20px;
+        }
+        .modal-footer-custom {
+            padding: 12px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        .btn-close-custom {
+            background: none;
+            border: none;
+            font-size: 24px;
+            line-height: 1;
+            color: #999;
+            cursor: pointer;
+            padding: 0;
+        }
+        .btn-close-custom:hover { color: #333; }
+        /* v-cloak：Vue 挂载前隐藏模板，防止模板语法闪现 */
+        [v-cloak] { display: none !important; }
+    </style>
+</head>
+<body>
+        <noscript>
+        <div style="padding:40px;text-align:center;background:#fff3cd;color:#856404;">
+            <h2>⚠️ JavaScript 未启用</h2>
+            <p>本平台需要启用 JavaScript 才能正常运行。</p>
+            <p>如果您使用360浏览器，请切换到「极速模式」（点击地址栏右侧闪电图标）。</p>
+            <p>如果使用IE浏览器，请改用Chrome、Edge、Firefox等现代浏览器。</p>
+        </div>
+    </noscript>
+    <div id="app" v-cloak>
+{% raw %}
+        <!-- 第 1 段：开场全屏弹幕（2.8s / 18 词；同项目 20 秒内不重播，刷新可再播） -->
+        <div v-if="introPlaying" class="d-intro" :class="{ 'is-out': introClosing }" aria-hidden="true">
+            <div v-for="layer in introLayers" :key="'intro-' + layer.key"
+                 class="d-layer" :class="'d-' + layer.key">
+                <span v-for="(w, wi) in layer.words" :key="layer.key + wi" class="d-iword"
+                      :class="'d-iword--' + (w.kind || 'deco')"
+                      :style="{ top: w.top + 'px', animationDuration: w.duration, animationDelay: w.delay }"
+                      @mouseenter="showIntroTip(w, $event)" @mouseleave="hideTip">{{ w.text }}</span>
+            </div>
+        </div>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="/">🏮 非遗保护平台</a>
+                <div class="ms-auto d-flex align-items-center">
+                    <!-- 管理员专属 -->
+                    <template v-if="isAdmin">
+                        <a href="/admin" class="btn btn-outline-light me-2">⚙️ 后台</a>
+                    </template>
+                    <!-- 传承人专属 -->
+                    <template v-else-if="isInheritor">
+                        <a href="/inheritor" class="btn btn-outline-light me-2">👨‍🎨 工作台</a>
+                    </template>
+                    <!-- 普通用户专属 -->
+                    <template v-else-if="isUser">
+                        <a href="/profile" class="btn btn-outline-light me-2">👤 我的</a>
+                        <a href="/favorites" class="btn btn-outline-light me-2">❤️ 收藏</a>
+                    </template>
+                    <!-- 未登录 -->
+                    <template v-if="!isLogin">
+                        <a href="/login" class="btn btn-outline-light">登录</a>
+                    </template>
+                    <!-- 已登录 -->
+                    <template v-else>
+                        <span class="text-white me-3 ms-2 small">
+                            {{ user.username }}
+                            <span class="badge bg-secondary ms-1">{{ user.role_label }}</span>
+                        </span>
+                        <button class="btn btn-outline-light" @click="logout">退出</button>
+                    </template>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container mt-4">
+            <!-- 面包屑 -->
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">首页</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">{{ project ? project.非遗名称 : '加载中...' }}</li>
+                </ol>
+            </nav>
+
+            <!-- 加载中 -->
+            <div v-if="loading" class="text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">加载中...</span>
+                </div>
+                <p class="mt-2">加载中...</p>
+            </div>
+
+            <!-- 详情内容 -->
+            <div v-else-if="project">
+                <div class="row">
+                    <!-- 左侧：图片 + 图内三层视差弹幕 -->
+                    <div class="col-md-6">
+                        <div class="detail-hero">
+                            <img :src="project.图片 || ''" class="detail-img"
+                                 :alt="project.非遗名称"
+                                 onerror="this.src='/static/images/placeholder.svg'">
+                            <div v-if="stage" class="danmaku-stage" :class="{ 'is-paused': danmakuPaused, 'is-dark': imageDark }">
+                                <div v-for="layer in stageLayers" :key="layer.key"
+                                     class="d-layer" :class="'d-stage-' + layer.key">
+                                    <span v-for="(w, wi) in layer.words" :key="layer.key + wi"
+                                          class="d-word"
+                                          :class="{ 'd-word--near': layer.key === 'near', 'd-word--deco': w.decorative }"
+                                          :style="{ top: w.top + 'px', '--dur': w.duration, '--delay': w.delay }"
+                                          @mouseenter="showTip(w, $event)"
+                                          @mouseleave="hideTip"
+                                          @click="jumpToMessage(w.msgIndex)">{{ w.text }}</span>
+                                </div>
+                            </div>
+                            <!-- 印章与词层解耦：0 条寄语时词层整块不渲染，印章仍保留 -->
+                            <span v-if="project" class="danmaku-seal">守艺</span>
+                        </div>
+                    </div>
+                    <!-- 右侧：基本信息 -->
+                    <div class="col-md-6">
+                        <h2 class="page-title mb-3">{{ project.非遗名称 }}</h2>
+                        <div class="mb-3">
+                            <span class="badge badge-cat me-2">{{ project.分类名称 }}</span>
+                            <span class="badge badge-region me-2">{{ project.地区名称 }}</span>
+                            <span class="badge badge-level">{{ project.非遗级别 }}</span>
+                        </div>
+                        <div class="info-card mb-3">
+                            <div class="info-row">
+                                <span class="info-label">👁 浏览量：</span>
+                                <span class="info-value"><strong>{{ formatCount(project.浏览量) }}</strong> 次</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">❤️ 收藏量：</span>
+                                <span class="info-value"><strong>{{ formatCount(project.收藏数) }}</strong> 次</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">🏅 非遗级别：</span>
+                                <span class="info-value">{{ project.非遗级别 || '暂无' }}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">📍 所属地区：</span>
+                                <span class="info-value">{{ project.地区名称 || '暂无' }}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">📅 收录时间：</span>
+                                <span class="info-value">{{ formatDate(project.创建时间) }}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">👤 传承人：</span>
+                                <span class="info-value">{{ project.传承人姓名 || '暂无' }}</span>
+                            </div>
+                        </div>
+                        <!-- 收藏按钮 -->
+                        <button class="btn btn-lg"
+                                :class="isFavorite ? 'btn-outline-danger' : 'btn-danger'"
+                                @click="toggleFavorite">
+                            {{ isFavorite ? '❤️ 已收藏' : '🤍 收藏项目' }}
+                        </button>
+                        <p v-if="!isLogin" class="text-muted mt-2 small">
+                            登录后即可收藏，<a href="/login">点此登录</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 项目介绍 -->
+                <div>
+                    <h4 class="section-title">项目介绍</h4>
+                    <p style="white-space: pre-wrap; line-height: 1.8; font-size: 16px;">
+                        {{ project.简介 || '暂无详细介绍' }}
+                    </p>
+                </div>
+
+                <!-- 你可能也喜欢（同分类/同地区优先，不足补全省热门） -->
+                <div class="similar-section">
+                    <h4 class="section-title">你可能也喜欢</h4>
+                    <!-- 加载骨架：高度贴近真实卡片，避免下方内容被顶下去 -->
+                    <div v-if="!similarLoaded" class="row g-3" aria-hidden="true">
+                        <div v-for="n in 4" :key="'sim-skel-' + n" class="col-md-3 col-sm-6">
+                            <div class="card similar-card similar-ghost">
+                                <div class="ghost-img"></div>
+                                <div class="card-body pb-2">
+                                    <div class="ghost-line" style="width: 72%"></div>
+                                    <div class="ghost-line" style="width: 46%"></div>
+                                    <div class="ghost-line" style="width: 58%; margin-bottom: 0"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 推荐卡片：不足 4 张时整行居中 -->
+                    <div v-else-if="similarProjects.length" class="row g-3 justify-content-center">
+                        <div v-for="sp in similarProjects" :key="sp.非遗编号" class="col-md-3 col-sm-6">
+                            <div class="card similar-card" @click="goDetail(sp.非遗编号)">
+                                <img :src="sp.图片 || ''" class="card-img-top"
+                                     :alt="sp.非遗名称"
+                                     loading="lazy" decoding="async"
+                                     onerror="this.src='/static/images/placeholder.svg'">
+                                <div class="card-body">
+                                    <h6 class="card-title mb-2 text-truncate">{{ sp.非遗名称 }}</h6>
+                                    <div class="mb-2 d-flex flex-wrap gap-1">
+                                        <span class="badge badge-cat">{{ sp.分类名称 }}</span>
+                                        <span class="badge badge-level">{{ sp.非遗级别 }}</span>
+                                        <span class="badge sim-reason" :class="{ 'is-hot': Number(sp.匹配度) === 3 }">{{ reasonText(sp.匹配度) }}</span>
+                                    </div>
+                                    <small class="text-muted d-block">📍 {{ sp.地区名称 }}</small>
+                                    <div class="project-stats">
+                                        <span>👁 浏览 <strong>{{ formatCount(sp.浏览量) }}</strong></span>
+                                        <span class="stat-sep">·</span>
+                                        <span>❤️ 收藏 <strong>{{ formatCount(sp.收藏数) }}</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 空状态：没有候选时也保留区块，给出出口 -->
+                    <div v-else class="empty-state similar-empty">
+                        <div class="empty-state__icon">🎋</div>
+                        <h4 class="empty-state__title">暂时没有更多同类项目</h4>
+                        <p class="empty-state__desc">
+                            换个分类或地区看看，也可以直接浏览全部非遗项目。
+                        </p>
+                        <div class="empty-state__actions">
+                            <a href="/#projects" class="btn btn-outline-primary">查看全部项目</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 传承人介绍 -->
+                <div v-if="project.传承人姓名">
+                    <h4 class="section-title">传承人信息</h4>
+                    <div class="info-card">
+                        <div class="d-flex align-items-start">
+                            <img :src="project.传承人头像 || ''"
+                                 class="avatar-lg me-4"
+                                 :alt="project.传承人姓名"
+                                 onerror="this.src='/static/images/placeholder.svg'">
+                            <div class="flex-grow-1">
+                                <h5>{{ project.传承人姓名 }}</h5>
+                                <p v-if="project.认证级别" class="mb-2">
+                                    <span class="badge badge-level">{{ project.认证级别 }}</span>
+                                    <span v-if="project.认证单位" class="text-muted small ms-2">
+                                        {{ project.认证单位 }}
+                                    </span>
+                                </p>
+                                <p v-if="project.个人简介" style="white-space: pre-wrap; line-height: 1.7;">
+                                    {{ project.传承人简介 }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 守护寄语墙 -->
+                <div class="mt-5">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="section-title is-flush mb-0">💬 守护寄语墙</h4>
+                        <button v-if="isUser && isFavorite" class="btn btn-outline-danger btn-sm"
+                                @click="openWriteMessage">
+                            ✍️ 写寄语
+                        </button>
+                    </div>
+                    <p class="text-helper mb-3">
+                        共 {{ messages.length }} 条守护寄语
+                    </p>
+
+                    <div v-if="messages.length > 0" class="message-wall">
+                        <div v-for="(msg, index) in messages" :key="index" class="message-card"
+                             :data-msg-index="index"
+                             :class="{ 'is-target': highlightIndex === index }"
+                             :style="{ '--i': index }">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <strong>👤 {{ msg.账号名 }}</strong>
+                                <small class="text-muted">{{ timeAgo(msg.寄语时间 || msg.收藏时间) }}</small>
+                            </div>
+                            <!-- 关键词高亮：按词把原句切片段，span 逐个输出；禁止 v-html -->
+                            <p class="mb-1" style="line-height: 1.6;">
+                                <span v-for="(seg, si) in wallSegments(msg)" :key="si"
+                                      :class="{ 'msg-kw': seg.kw }">{{ seg.text }}</span>
+                            </p>
+                            <small class="text-muted">— 致 {{ msg.非遗名称 || project.非遗名称 }}</small>
+                        </div>
+                    </div>
+
+                    <div v-else class="text-center py-4 text-muted">
+                        <div style="font-size: 36px;">📝</div>
+                        <p class="mt-2 mb-0">还没有守护寄语，来写第一条吧</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 项目不可查看 / 不存在 -->
+            <div v-else class="text-center py-5">
+                <h3>{{ errorMsg || '项目不存在' }}</h3>
+                <p v-if="errorMsg" class="text-muted mb-0">{{ errorMsg }}</p>
+                <a href="/" class="btn btn-primary mt-3">返回首页</a>
+            </div>
+        </div>
+
+        <!-- 守护寄语弹窗 -->
+        <div v-if="showMessageModal" class="modal-backdrop-custom" @click.self="closeMessageModal">
+            <div class="modal-dialog-custom">
+                <div class="modal-content-custom">
+                    <div class="modal-header-custom">
+                        <h5 class="mb-0">{{ messageMode === 'edit' ? '✏️ 修改守护寄语' : '💌 写下你的守护寄语' }}</h5>
+                        <button class="btn-close-custom" @click="closeMessageModal">×</button>
+                    </div>
+                    <div class="modal-body-custom">
+                        <p class="text-muted small mb-2">
+                            {{ messageMode === 'edit' ? '修改你对该项目的守护寄语（可清空）' : '收藏非遗项目时，写下一句你想说的话吧（选填）' }}
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 mb-2">
+                            <button v-for="(preset, pi) in messagePresets" :key="pi" type="button"
+                                    class="btn btn-outline-secondary preset-chip"
+                                    @click="applyPreset(preset)">
+                                {{ preset }}
+                            </button>
+                        </div>
+                        <textarea class="form-control" rows="3"
+                                  v-model="messageInput"
+                                  maxlength="200"
+                                  placeholder="例如：愿非遗文化代代相传，守护经典，传承美好..."></textarea>
+                        <div class="text-end text-muted small mt-1">
+                            {{ messageInput.length }}/200
+                        </div>
+                    </div>
+                    <div class="modal-footer-custom">
+                        <template v-if="messageMode === 'favorite'">
+                            <button class="btn btn-outline-secondary" @click="skipMessage">
+                                跳过，直接收藏
+                            </button>
+                            <button class="btn btn-danger" :disabled="favoriting"
+                                    @click="confirmFavoriteWithMessage">
+                                {{ favoriting ? '收藏中...' : '❤️ 收藏并发布寄语' }}
+                            </button>
+                        </template>
+                        <template v-else>
+                            <button class="btn btn-outline-secondary" @click="closeMessageModal">
+                                取消
+                            </button>
+                            <button class="btn btn-danger" :disabled="favoriting"
+                                    @click="saveMessage">
+                                {{ favoriting ? '保存中...' : '💾 保存寄语' }}
+                            </button>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 悬停词的小卡片：原句 + 全部关键词 + 作者 + 项目名；
+             装饰词只显示“装饰词”，项目元数据词只显示“项目信息” -->
+        <div v-if="tip" class="d-tip" :style="tipStyle">
+            <template v-if="tip.decorative">
+                <p class="d-tip-deco">装饰词</p>
+            </template>
+            <template v-else-if="tip.info">
+                <p class="d-tip-deco">项目信息</p>
+                <div v-if="tip.label" class="d-tip-meta">{{ tip.label }}</div>
+            </template>
+            <template v-else>
+                <p class="d-tip-text">{{ tip.text }}</p>
+                <div v-if="tip.keywords && tip.keywords.length" class="d-tip-chips">
+                    <span v-for="(kw, ki) in tip.keywords" :key="ki" class="d-tip-chip">{{ kw }}</span>
+                </div>
+                <div class="d-tip-meta">👤 {{ tip.author }} · 致 {{ tip.project }}</div>
+            </template>
+        </div>
+
+        <footer class="bg-dark text-white text-center py-4 mt-5">
+            <p class="mb-0">© 2026 非遗保护平台</p>
+        </footer>
+{% endraw %}
+    </div>
+
+    <script src="/static/js/vue.global.prod.js"></script>
+    <script>
+        const API_BASE = '/api';
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    project: null,
+                    loading: true,
+                    isFavorite: false,
+                    isLogin: false,
+                    user: null,
+                    messages: [],
+                    messagesFromApi: false,   // 寄语接口是否成功返回（成功则以接口词为准，空数组=不上弹幕）
+                    similarProjects: [],
+                    similarLoaded: false,     // 推荐是否已返回（控制骨架/空状态）
+                    errorMsg: '',             // 详情接口的友好错误（如下架不可查看）
+                    // 三段式弹幕状态
+                    stage: false,            // 图内三层是否就绪
+                    stageLayers: [],         // [{ key: 'mid'|'near', words: [...] }]
+                    introPlaying: false,     // 开场全屏是否在播
+                    introClosing: false,     // 开场是否正在被点击/ESC 立即结束
+                    introLayers: [],         // 开场三层
+                    introLastAt: {},         // 内存时间戳：同一项目 20 秒内不重播
+                    reduceMotion: false,     // 系统“减少动效”
+                    tip: null,               // 悬停小卡片内容
+                    tipStyle: {},            // 小卡片定位
+                    danmakuPaused: false,    // 悬停任意弹幕词时整层暂停
+                    imageDark: false,        // 底图下 60% 平均亮度 < 110 → 深底配色
+                    highlightIndex: -1,      // 当前高亮的寄语卡下标
+                    highlightTimer: null,
+                    introTimer: null,
+                    kwMap: null,             // 词表：hash -> {keywords, primary, fallback}
+                    kwPromise: null,         // 词表单次 fetch 的复用句柄
+                    // 关键词词池：按项目分类分组，取不到分类时用“通用”兜底
+                    // 不接大模型、不加接口，纯前端静态词表
+                    danmakuPools: {
+                        '传统美术': [
+                            '纸上生花', '刀锋游走', '黑土记忆', '窗棂春秋', '纹样有灵',
+                            '指尖乾坤', '素纸藏韵', '镂空成诗', '一剪千年', '民间底色'
+                        ],
+                        '传统技艺': [
+                            '以手传心', '火与土', '江畔遗珍', '刀刻岁月', '淬火成器',
+                            '木石有言', '经纬之间', '手作有温', '时间的器', '烟火人间'
+                        ],
+                        '传统戏剧': [
+                            '光影百年', '一口道尽', '幕后春秋', '粉墨登场', '锣鼓未歇',
+                            '灯影摇曳', '腔调入云', '戏里乾坤', '台前幕后', '影动千年'
+                        ],
+                        '曲艺': [
+                            '说唱古今', '一板一眼', '弦索不断', '俚语成章',
+                            '鼓声传情', '书场旧事', '乡音入耳', '醒木一拍'
+                        ],
+                        '民俗': [
+                            '岁时有礼', '乡土成俗', '人间烟火', '年节余味',
+                            '礼俗相承', '祈福纳祥', '庙会灯火', '村口乡愁'
+                        ],
+                        '通用': [
+                            '物质文化瑰宝', '匠心不改', '薪火相传', '文脉绵长',
+                            '黑土遗珍', '守艺有我', '老手艺新观众', '一脉相承'
+                        ]
+                    },
+                    messagePresets: [
+                        '愿这门老手艺被更多人看见',
+                        '一剪一刻，皆是匠心',
+                        '守护非遗，从一次驻足开始',
+                        '老手艺值得新观众',
+                        '愿家乡的味道代代相传'
+                    ],
+                    showMessageModal: false,
+                    messageInput: '',
+                    favoriting: false,
+                    messageMode: 'favorite'  // 'favorite' = 收藏时写寄语, 'edit' = 已收藏后修改寄语
+                }
+            },
+            computed: {
+                isUser() {
+                    return this.isLogin && this.user && this.user.role === 'user';
+                },
+                isAdmin() {
+                    return this.isLogin && this.user && this.user.role === 'admin';
+                },
+                isInheritor() {
+                    return this.isLogin && this.user && this.user.role === 'inheritor';
+                }
+            },
+            mounted() {
+                this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                // 词表与详情并行预取，buildDanmaku 前若未就绪会 await 同一个 Promise
+                this.loadKeywordDict();
+                // 开场期间点击任意处 / ESC 立即收场；capture 监听不阻断底层点击（层本身 pointer-events:none）
+                document.addEventListener('click', () => this.endIntro(), true);
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' || e.key === 'Esc') this.endIntro();
+                }, true);
+                this.checkLogin();
+                const params = new URLSearchParams(window.location.search);
+                const pid = params.get('id');
+                if (pid) {
+                    this.loadDetail(pid);
+                } else {
+                    this.loading = false;
+                }
+            },
+            methods: {
+                // 稳定哈希：同一段文本永远得到同一个数，保证刷新后关键词不跳变
+                stableHash(text) {
+                    let hash = 7;
+                    for (let i = 0; i < text.length; i++) {
+                        hash = (hash * 31 + text.charCodeAt(i)) % 1000000007;
+                    }
+                    return hash;
+                },
+                // 按项目分类取词池；分类缺失或未收录时退回“通用”组
+                danmakuPool() {
+                    const pools = this.danmakuPools;
+                    const category = this.project ? String(this.project.分类名称 || '') : '';
+                    if (category && pools[category]) {
+                        return pools[category];
+                    }
+                    const hitKey = Object.keys(pools).find((key) => (
+                        key !== '通用' && category && (key.indexOf(category) >= 0 || category.indexOf(key) >= 0)
+                    ));
+                    return hitKey ? pools[hitKey] : pools['通用'];
+                },
+                formatCount(value) {
+                    const num = Number(value) || 0;
+                    if (num >= 1000) {
+                        const k = num / 1000;
+                        return (k >= 10 ? Math.round(k) : k.toFixed(1).replace(/\.0$/, '')) + 'k';
+                    }
+                    return String(num);
+                },
+                // 推荐理由：0=同分类同地区，1=同分类，2=同地区，3=全省热门补位
+                reasonText(match) {
+                    const map = { 0: '同分类·同地区', 1: '同分类', 2: '同地区', 3: '全省热门' };
+                    return map[Number(match)] || '为你推荐';
+                },
+                checkLogin() {
+                    const token = localStorage.getItem('token');
+                    const userStr = localStorage.getItem('user');
+                    this.isLogin = !!token;
+                    if (userStr) {
+                        try {
+                            this.user = JSON.parse(userStr);
+                            const roleMap = { user: '普通用户', admin: '管理员', inheritor: '传承人' };
+                            if (this.user) this.user.role_label = roleMap[this.user.role] || '';
+                        } catch(e) {}
+                    }
+                },
+                getToken() {
+                    return localStorage.getItem('token') || '';
+                },
+                logout() {
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('user');
+                    this.isLogin = false;
+                    this.user = null;
+                },
+                formatDate(dateStr) {
+                    if (!dateStr) return '-';
+                    const d = new Date(dateStr);
+                    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+                },
+                async loadDetail(pid) {
+                    this.errorMsg = '';
+                    this.similarProjects = [];
+                    this.similarLoaded = false;
+                    try {
+                        const res = await fetch(API_BASE + '/projects/' + pid);
+                        const data = await res.json();
+                        if (data.success) {
+                            this.project = data.data;
+                            document.title = data.data.非遗名称 + ' - 非遗保护平台';
+                            // 按底图下 60% 的平均亮度切换弹幕配色（深底去重描边、提不透明度）
+                            this.detectImageTone(data.data.图片);
+                            // 上报浏览记录（游客也上报，user_id由后端解析为NULL）
+                            this.reportView(pid);
+                            // 加载守护寄语；开场必须等寄语/词表就绪后再构建，
+                            // 否则 buildIntroLayers 取不到真词，开场只剩信息词与装饰词
+                            this.loadMessages(pid).then(() => this.maybePlayIntro(pid));
+                            // 加载"你可能也喜欢"（失败时显示空状态，不影响主体）
+                            this.loadSimilar(pid);
+                            // 如果已登录，顺便查一下收藏状态
+                            if (this.isLogin) {
+                                this.loadFavoriteStatus(pid);
+                            }
+                        } else {
+                            // 下架项目（非管理员）或项目不存在：展示后端给出的友好提示
+                            this.errorMsg = data.error || '该项目暂时无法查看';
+                        }
+                    } catch (e) {
+                        console.error('加载详情失败:', e);
+                        this.errorMsg = '网络异常，请稍后重试';
+                    } finally {
+                        this.loading = false;
+                    }
+                },
+                async reportView(pid) {
+                    try {
+                        await fetch(API_BASE + '/projects/' + pid + '/view', {
+                            method: 'POST',
+                            headers: { 'Authorization': 'Bearer ' + this.getToken() }
+                        });
+                    } catch (e) {
+                        // 浏览上报失败不影响页面展示
+                        console.warn('浏览记录上报失败:', e);
+                    }
+                },
+                // 采样底图下 60%（弹幕覆盖区）的平均亮度，深底切换一组配色。
+                // 只在本地 canvas 上取样，不新增接口、不引入外部资源；取不到就按浅底处理。
+                detectImageTone(url) {
+                    this.imageDark = false;
+                    if (!url) return;
+                    const img = new Image();
+                    img.onload = () => {
+                        try {
+                            const cv = document.createElement('canvas');
+                            cv.width = 48;
+                            cv.height = 48;
+                            const ctx = cv.getContext('2d');
+                            ctx.drawImage(img, 0, img.naturalHeight * 0.4,
+                                img.naturalWidth, img.naturalHeight * 0.6, 0, 0, 48, 48);
+                            const px = ctx.getImageData(0, 0, 48, 48).data;
+                            let sum = 0;
+                            for (let i = 0; i < px.length; i += 4) {
+                                sum += 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2];
+                            }
+                            this.imageDark = (sum / (px.length / 4)) < 110;
+                        } catch (e) {
+                            this.imageDark = false;
+                        }
+                    };
+                    img.onerror = () => { this.imageDark = false; };
+                    img.src = url;
+                },
+                async loadSimilar(pid) {
+                    // 推荐加载失败不影响详情页主体展示，失败时显示空状态
+                    try {
+                        const token = localStorage.getItem('token');
+                        const headers = token ? { 'Authorization': 'Bearer ' + token } : {};
+                        const res = await fetch(API_BASE + '/projects/' + pid + '/similar', { headers });
+                        const data = await res.json();
+                        this.similarProjects = data.success ? (data.data || []) : [];
+                    } catch (e) {
+                        console.warn('加载相似推荐失败，已显示空状态:', e);
+                        this.similarProjects = [];
+                    } finally {
+                        this.similarLoaded = true;
+                    }
+                },
+                applyPreset(text) {
+                    this.messageInput = String(text).slice(0, 200);
+                },
+                timeAgo(dateStr) {
+                    if (!dateStr) return '';
+                    const t = new Date(dateStr).getTime();
+                    if (isNaN(t)) return this.formatDate(dateStr);
+                    const diff = Math.max(0, Date.now() - t) / 1000;
+                    if (diff < 60) return '刚刚';
+                    if (diff < 3600) return Math.floor(diff / 60) + ' 分钟前';
+                    if (diff < 86400) return Math.floor(diff / 3600) + ' 小时前';
+                    if (diff < 86400 * 30) return Math.floor(diff / 86400) + ' 天前';
+                    return this.formatDate(dateStr);
+                },
+                goDetail(pid) {
+                    window.location.href = '/detail?id=' + pid;
+                },
+                // 查询当前用户是否已收藏
+                async loadFavoriteStatus(pid) {
+                    try {
+                        const res = await fetch(API_BASE + '/favorites/' + pid + '/status', {
+                            headers: { 'Authorization': 'Bearer ' + this.getToken() }
+                        });
+                        if (res.status === 401) {
+                            this.logout();
+                            return;
+                        }
+                        const data = await res.json();
+                        if (data.success) {
+                            this.isFavorite = data.is_favorite;
+                        }
+                    } catch (e) {
+                        console.error('查询收藏状态失败:', e);
+                    }
+                },
+                async toggleFavorite() {
+                    if (!this.isLogin) {
+                        if (confirm('请先登录后再收藏，是否前往登录？')) {
+                            window.location.href = '/login';
+                        }
+                        return;
+                    }
+                    // 已收藏 → 直接取消
+                    if (this.isFavorite) {
+                        this.doFavorite(null);
+                        return;
+                    }
+                    // 未收藏 → 弹出寄语框（收藏模式）
+                    this.messageMode = 'favorite';
+                    this.messageInput = '';
+                    this.showMessageModal = true;
+                },
+                openWriteMessage() {
+                    // 已收藏用户写/修改寄语
+                    this.messageMode = 'edit';
+                    // 预填当前用户的寄语（如果有的话）
+                    const myMsg = this.messages.find(m => m.账号名 === this.user.username);
+                    this.messageInput = myMsg ? myMsg.守护寄语 : '';
+                    this.showMessageModal = true;
+                },
+                async saveMessage() {
+                    // 已收藏用户保存寄语（新增或修改）
+                    const msg = this.messageInput.trim();
+                    this.favoriting = true;
+                    try {
+                        const res = await fetch(
+                            API_BASE + '/favorites/' + this.project.非遗编号 + '/message',
+                            {
+                                method: 'PUT',
+                                headers: {
+                                    'Authorization': 'Bearer ' + this.getToken(),
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify({ message: msg })
+                            }
+                        );
+                        const data = await res.json();
+                        if (data.success) {
+                            this.showMessageModal = false;
+                            // 重新加载寄语列表
+                            this.loadMessages(this.project.非遗编号);
+                        } else if (res.status === 401) {
+                            alert('登录已过期，请重新登录');
+                            this.logout();
+                        } else {
+                            alert(data.error || '保存失败');
+                        }
+                    } catch (e) {
+                        console.error('保存寄语失败:', e);
+                        alert('网络错误，请稍后重试');
+                    } finally {
+                        this.favoriting = false;
+                    }
+                },
+                closeMessageModal() {
+                    if (this.favoriting) return;
+                    this.showMessageModal = false;
+                },
+                skipMessage() {
+                    // 跳过寄语，直接收藏（不传 message）
+                    this.doFavorite(null);
+                },
+                confirmFavoriteWithMessage() {
+                    // 带寄语收藏（空的也可以，就是跟跳过一样）
+                    const msg = this.messageInput.trim();
+                    this.doFavorite(msg);
+                },
+                async doFavorite(message) {
+                    this.favoriting = true;
+                    try {
+                        const body = {};
+                        if (message !== null && message !== '') {
+                            body.message = message;
+                        }
+                        const res = await fetch(
+                            API_BASE + '/favorites/' + this.project.非遗编号 + '/toggle',
+                            {
+                                method: 'POST',
+                                headers: {
+                                    'Authorization': 'Bearer ' + this.getToken(),
+                                    'Content-Type': 'application/json'
+                                },
+                                body: Object.keys(body).length > 0 ? JSON.stringify(body) : undefined
+                            }
+                        );
+                        const data = await res.json();
+                        if (data.success) {
+                            this.isFavorite = data.is_favorite;
+                            this.showMessageModal = false;
+                            // 重新加载寄语列表
+                            this.loadMessages(this.project.非遗编号);
+                        } else if (res.status === 401) {
+                            alert('登录已过期，请重新登录');
+                            this.logout();
+                        } else {
+                            alert(data.error || '操作失败');
+                        }
+                    } catch (e) {
+                        console.error('收藏操作失败:', e);
+                    } finally {
+                        this.favoriting = false;
+                    }
+                },
+                async loadMessages(pid) {
+                    this.messagesFromApi = false;
+                    try {
+                        const res = await fetch(API_BASE + '/projects/' + pid + '/messages?size=20');
+                        const data = await res.json();
+                        if (res.ok && data.success) {
+                            const items = (data.data && data.data.items) || [];
+                            // 接口词优先：只保留仍能在原句找到的词，主词不在词数组时回退到第一个
+                            this.messages = items.map((msg) => {
+                                const text = String(msg.守护寄语 || '');
+                                const words = Array.isArray(msg.关键词)
+                                    ? msg.关键词.filter((w) => w && text.indexOf(w) >= 0)
+                                    : [];
+                                const primary = words.indexOf(msg.主关键词) >= 0 ? msg.主关键词 : (words[0] || '');
+                                return Object.assign({}, msg, { 关键词: words, 主关键词: primary });
+                            });
+                            this.messagesFromApi = true;
+                        }
+                    } catch (e) {
+                        console.error('加载寄语失败:', e);
+                    } finally {
+                        // 词表未就绪时先等同一个 Promise，再建图内三层视差
+                        await this.loadKeywordDict();
+                        this.buildDanmaku();
+                    }
+                },
+                // ============ 词表：fetch 一次、缓存复用 ============
+                loadKeywordDict() {
+                    if (this.kwMap) return Promise.resolve(this.kwMap);
+                    if (this.kwPromise) return this.kwPromise;
+                    this.kwPromise = fetch('/static/js/danmaku_keywords.json')
+                        .then((res) => (res.ok ? res.json() : null))
+                        .then((data) => {
+                            // 兼容 { words: {...} } 与纯 hash 映射两种结构
+                            this.kwMap = (data && data.words) ? data.words : (data || {});
+                            return this.kwMap;
+                        })
+                        .catch(() => {
+                            // 文件缺失/损坏：全部走原句截取 → 装饰词降级
+                            this.kwMap = {};
+                            return this.kwMap;
+                        });
+                    return this.kwPromise;
+                },
+                // ============ 第 1 段：开场全屏 2.8s ============
+                maybePlayIntro(pid) {
+                    if (this.reduceMotion) return;   // 减少动效：整段跳过
+                    // 时间戳按「项目 + 账号」隔离：换账号不受上一账号的冷却影响
+                    let who = 'guest';
+                    try {
+                        const u = JSON.parse(localStorage.getItem('user') || 'null');
+                        if (u && (u.username || u.账号名 || u.id)) who = String(u.username || u.账号名 || u.id);
+                    } catch (e) {}
+                    const key = 'danmaku_intro_ts_' + pid + '_' + who;
+                    const memKey = pid + '|' + who;
+                    const now = Date.now();
+                    let stored = 0;
+                    try {
+                        const nav = performance.getEntriesByType('navigation')[0];
+                        // 刷新 = 重新演示：丢掉上次时间戳，但不再写“永久已播”
+                        if (nav && nav.type === 'reload') sessionStorage.removeItem(key);
+                        stored = Number(sessionStorage.getItem(key)) || 0;
+                    } catch (e) {}
+                    // 内存时间戳 + 同标签页时间戳：同一项目 20 秒内不重复播放
+                    const last = Math.max(this.introLastAt[memKey] || 0, stored);
+                    if (last && now - last < 20000) return;
+                    this.introLastAt = Object.assign({}, this.introLastAt, { [memKey]: now });
+                    try { sessionStorage.setItem(key, String(now)); } catch (e) {}
+                    this.introLayers = this.buildIntroLayers();
+                    this.introClosing = false;
+                    this.introPlaying = true;
+                    clearTimeout(this.introTimer);
+                    // 2.8s 无条件结束，不等任何操作
+                    this.introTimer = setTimeout(() => {
+                        this.introPlaying = false;
+                        this.introClosing = false;
+                        this.tip = null;   // 开场退场时清掉悬停卡，避免卡片悬空留下
+                    }, 2800);
+                },
+                // 点击任意处 / ESC：120ms 淡出后移除，底层点击照常生效
+                endIntro() {
+                    if (!this.introPlaying || this.introClosing) return;
+                    this.introClosing = true;
+                    clearTimeout(this.introTimer);
+                    this.introTimer = setTimeout(() => {
+                        this.introPlaying = false;
+                        this.introClosing = false;
+                        this.tip = null;
+                    }, 130);
+                },
+                buildIntroLayers() {
+                    // 开场 18 词，三级取材（宁少勿滥同样适用：先真词，再项目信息，最后才补装饰词）：
+                    // ① 本项目寄语真词：与图内弹幕同一套双重去重，每条一颗
+                    // ② 本项目元数据词：级别 / 地区 / 分类 / 收录年份，不绑作者
+                    // ③ 通用装饰词补位；通用不够再用本分类词池兜底
+                    const items = [];
+                    const seen = new Set();
+                    const push = (text, kind, extra) => {
+                        const t = String(text === null || text === undefined ? '' : text).trim();
+                        if (!t || seen.has(t)) return;
+                        seen.add(t);
+                        items.push(Object.assign({ text: t, kind: kind }, extra || {}));
+                    };
+                    (this.buildWordList() || []).forEach((it) => {
+                        push(it.text, 'real', {
+                            msgIndex: it.msgIndex, msg: it.msg, keywords: it.keywords
+                        });
+                    });
+                    const p = this.project || {};
+                    const year = String(p.创建时间 || '').slice(0, 4);
+                    // 级别优先取“认证级别”（种子数据里 非遗级别 与 认证级别 可能不一致），没有再退回 非遗级别
+                    [['非遗级别', p.认证级别 || p.非遗级别], ['所属地区', p.地区名称],
+                     ['分类', p.分类名称], ['收录年份', year]].forEach((kv) => {
+                        if (kv[1]) push(kv[1], 'info', { label: kv[0] });
+                    });
+                    const pools = [this.danmakuPools['通用'], this.danmakuPool()]
+                        .concat(Object.keys(this.danmakuPools).map((k) => this.danmakuPools[k]));
+                    pools.forEach((list) => list.forEach((w) => push(w, 'deco')));
+                    // 近景最亮 → 先吃真词；中景次之；远景只做氛围
+                    const specs = [
+                        { key: 'near', count: 5, duration: 2.3, tops: [0, 34, 68, 102, 136], base: 0.24 },
+                        { key: 'mid', count: 9, duration: 2.9, tops: [0, 38, 76, 114, 152, 190, 228, 266, 304], base: 0.12 },
+                        { key: 'far', count: 4, duration: 3.6, tops: [0, 56, 112, 168], base: 0 }
+                    ];
+                    let cursor = 0;
+                    const layers = specs.map((spec) => {
+                        const words = [];
+                        for (let i = 0; i < spec.count; i++, cursor++) {
+                            const item = items[cursor % items.length] || { text: '', kind: 'deco' };
+                            words.push({
+                                text: item.text,
+                                kind: item.kind,
+                                msgIndex: item.msgIndex,
+                                msg: item.msg,
+                                keywords: item.keywords,
+                                label: item.label,
+                                top: spec.tops[i],
+                                duration: (spec.duration + (i % 3) * 0.12).toFixed(2) + 's',
+                                delay: (spec.base + i * 0.06).toFixed(2) + 's'
+                            });
+                        }
+                        return { key: spec.key, words: words };
+                    });
+                    // DOM 顺序远景→近景，保证近景叠在最上
+                    return layers.reverse();
+                },
+                // ============ 第 2 段：图内三层视差 ============
+                // 单条寄语关键词解析：词表命中 → 原句截取 → fallback（不挂作者）
+                resolveKeywords(msg) {
+                    const text = msg && msg.守护寄语 ? String(msg.守护寄语).trim() : '';
+                    if (!text) return null;
+                    // 第一层：接口成功返回就以接口为准（只接受仍能在原句找到的词）；
+                    // 接口明确给了空数组 = 这条判定不上弹幕，直接认空
+                    if (this.messagesFromApi) {
+                        const valid = (Array.isArray(msg.关键词) ? msg.关键词 : [])
+                            .filter((w) => w && text.indexOf(w) >= 0);
+                        if (!valid.length) {
+                            return { keywords: [], primary: '', fallback: true, source: 'none' };
+                        }
+                        const primary = valid.indexOf(msg.主关键词) >= 0 ? msg.主关键词 : valid[0];
+                        return { keywords: valid, primary, fallback: false, source: 'api' };
+                    }
+                    // 第二层：仅在接口请求失败（非 200 / 异常）时走静态词表兜底
+                    const hit = this.kwMap ? this.kwMap[String(this.stableHash(text))] : null;
+                    if (hit && Array.isArray(hit.keywords) && hit.keywords.length) {
+                        // 二次校验：只接受仍能在原句找到的词，防止词表与数据漂移
+                        const valid = hit.keywords.filter((w) => w && text.indexOf(w) >= 0);
+                        if (valid.length) {
+                            const primary = valid.indexOf(hit.primary) >= 0 ? hit.primary : valid[0];
+                            return { keywords: valid, primary, fallback: false, source: 'dict' };
+                        }
+                    }
+                    // 第三层：原句截取 → 再不行就交给装饰词
+                    const clip = this.extractFromText(text);
+                    if (clip.length) {
+                        return { keywords: clip, primary: clip[0], fallback: false, source: 'clip' };
+                    }
+                    return { keywords: [], primary: '', fallback: true, source: 'deco' };
+                },
+                // 寄语墙高亮：把原句按关键词切成片段数组，模板用 v-for 输出，绝不拼 HTML
+                // 位置法：先收集每个词在原句中的所有出现区间，按起点排序后合并重叠区间，
+                // 再按区间输出片段。不依赖“上一个匹配位置”，因此不会漏词、不会吞相邻字。
+                wallSegments(msg) {
+                    const text = (msg && msg.守护寄语) ? String(msg.守护寄语) : '';
+                    if (!text) return [];
+                    const words = (Array.isArray(msg.关键词) ? msg.关键词 : [])
+                        .filter((w) => w && text.indexOf(w) >= 0);
+                    if (!words.length) return [{ text, kw: false }];
+                    // 1) 收集全部出现位置（同一词可多次出现，逐个记录）
+                    const spans = [];
+                    words.forEach((w) => {
+                        let from = 0;
+                        let at = text.indexOf(w, from);
+                        while (at >= 0) {
+                            spans.push({ s: at, e: at + w.length });
+                            from = at + w.length;
+                            at = text.indexOf(w, from);
+                        }
+                    });
+                    if (!spans.length) return [{ text, kw: false }];
+                    // 2) 按起点升序、同起点长者优先；仅合并真正重叠的区间
+                    //    首尾相接（s === 上一个 e）保持为两段，渲染时才能看到词与词的分界
+                    spans.sort((a, b) => a.s - b.s || b.e - a.e);
+                    const merged = [];
+                    spans.forEach((sp) => {
+                        const last = merged[merged.length - 1];
+                        if (last && sp.s < last.e) {
+                            if (sp.e > last.e) last.e = sp.e;
+                        } else {
+                            merged.push({ s: sp.s, e: sp.e });
+                        }
+                    });
+                    // 3) 区间 → 片段，区间之外的原句字符原样保留
+                    const segs = [];
+                    let cur = 0;
+                    merged.forEach((m) => {
+                        if (m.s > cur) segs.push({ text: text.slice(cur, m.s), kw: false });
+                        segs.push({ text: text.slice(m.s, m.e), kw: true });
+                        cur = m.e;
+                    });
+                    if (cur < text.length) segs.push({ text: text.slice(cur), kw: false });
+                    return segs;
+                },
+                // 降级：按标点/虚词切出最长实义片段（2~4 字，必为原句子串）
+                extractFromText(text) {
+                    const STOP = '的了是啊在是我你他她它这那就都很也还和与及或而但不过着地得之其把被从到向为以于对将能会可要让吗呢吧啊呀哦嗯';
+                    // 纯夸赞/客套词不算实词：整句只有这些时按 fallback 处理
+                    const GENERIC = new Set([
+                        '真好', '支持', '不错', '加油', '厉害', '优秀', '喜欢', '点赞',
+                        '好看', '感动', '震撼', '佩服', '致敬', '感谢', '谢谢', '辛苦',
+                        '棒', '赞', '好', '美', '牛', '爱了', '绝了', '可以', '还行'
+                    ]);
+                    const stopSet = new Set(Array.from(STOP));
+                    const parts = String(text).split(/[，。、；：！？,.!?;:\s“”‘’"'（）()《》〈〉…—\-·/]+/);
+                    const out = [];
+                    parts.forEach((part) => {
+                        let seg = '';
+                        const flush = () => {
+                            if (seg.length >= 2) {
+                                const word = seg.length > 4 ? seg.slice(0, 4) : seg;
+                                if (word.length >= 2 && !GENERIC.has(word) &&
+                                    out.indexOf(word) < 0 && text.indexOf(word) >= 0) {
+                                    out.push(word);
+                                }
+                            }
+                            seg = '';
+                        };
+                        Array.from(part).forEach((ch) => {
+                            if (stopSet.has(ch)) flush();
+                            else seg += ch;
+                        });
+                        flush();
+                    });
+                    // 最长优先，最多 3 个
+                    return out.sort((a, b) => b.length - a.length).slice(0, 3);
+                },
+                buildWordList() {
+                    // 一条寄语只出一颗弹幕；先按作者去重，再按词去重
+                    const out = [];
+                    const usedAuthors = new Set();
+                    const usedWords = new Set();
+                    (this.messages || []).forEach((msg, mi) => {
+                        const info = this.resolveKeywords(msg);
+                        if (!info || info.fallback || !info.primary) return;   // fallback 不挂作者
+                        const author = msg.账号名 || '匿名用户';
+                        if (usedAuthors.has(author)) return;                  // 同一作者只保留首条
+                        let word = info.primary;
+                        if (usedWords.has(word)) {
+                            // 同词已被占用：改用该句关键词中的次选词；次选也占用则本条不出弹幕
+                            const alt = info.keywords.find((w) => w !== info.primary && !usedWords.has(w));
+                            if (!alt) return;
+                            word = alt;
+                        }
+                        usedAuthors.add(author);
+                        usedWords.add(word);
+                        out.push({
+                            text: word,
+                            msgIndex: mi,
+                            msg,
+                            keywords: info.keywords,
+                            decorative: false
+                        });
+                    });
+                    return out;
+                },
+                // 装饰词：不绑作者/寄语，仅补足同屏词数
+                decorateWords(need, used) {
+                    const out = [];
+                    if (need <= 0) return out;
+                    const lists = [this.danmakuPool(), this.danmakuPools['通用']].concat(
+                        Object.keys(this.danmakuPools).map((k) => this.danmakuPools[k])
+                    );
+                    lists.forEach((list) => list.forEach((word) => {
+                        if (out.length < need && !used.has(word)) {
+                            used.add(word);
+                            out.push({
+                                text: word,
+                                msgIndex: -1,
+                                msg: null,
+                                keywords: [],
+                                decorative: true
+                            });
+                        }
+                    }));
+                    return out;
+                },
+                buildDanmaku() {
+                    const mobile = window.matchMedia('(max-width: 575.98px)').matches;
+                    // 方案 A：图内只保留中、近两层；375px 再降到 5 个词位
+                    const cap = mobile
+                        ? { near: 1, mid: 4 }
+                        : { near: 2, mid: 6 };
+                    const real = this.buildWordList();
+                    // 宁少勿滥：该项目一条寄语都没有 → 整块词层不渲染，也不用装饰词撑场（印章另留）
+                    if (!real.length) {
+                        this.stageLayers = [];
+                        this.stage = false;
+                        return;
+                    }
+                    // 封顶：真词 ≥3 只飘真词；1~2 条时补到 5 个词位，最多补 3 颗装饰词
+                    const list = real.slice();
+                    if (real.length < 3) {
+                        const room = Math.min(5, cap.near + cap.mid) - real.length;
+                        const need = Math.min(room, 3);
+                        if (need > 0) {
+                            const used = new Set(list.map((item) => item.text));
+                            list.push.apply(list, this.decorateWords(need, used));
+                        }
+                    }
+                    // 近景只放真词，装饰词一律留在中景，不顶到最亮的朱砂层
+                    const nearCount = Math.min(cap.near, real.length);
+                    const specs = [];
+                    if (nearCount > 0) {
+                        specs.push({
+                            key: 'near',
+                            duration: 20,
+                            tops: nearCount > 1 ? [0, 22] : [0]
+                        });
+                    }
+                    const midCount = Math.min(cap.mid, list.length - nearCount);
+                    if (midCount > 0) {
+                        // 中景纵向 0〜46px 按词数均分，不再用固定 tops 数组
+                        const tops = [];
+                        for (let i = 0; i < midCount; i++) {
+                            tops.push(midCount === 1 ? 14 : Math.round(i * 46 / (midCount - 1)));
+                        }
+                        specs.push({ key: 'mid', duration: 28, tops });
+                    }
+                    let cursor = 0;
+                    const layers = [];
+                    specs.forEach((spec) => {
+                        const words = [];
+                        const count = spec.tops.length;
+                        for (let i = 0; i < count && cursor < list.length; i++, cursor++) {
+                            const item = list[cursor];
+                            const jitter = (cursor % 3) - 1;
+                            const durSec = spec.duration + jitter * 1.6;
+                            // 横向均匀分布：把一层的词按“已飞行比例”等分相位，
+                            // 每颗词错开 1/count 个周期（外加 ±0.6s 微扰），
+                            // 避免所有词挤在屏幕左侧三分之一。
+                            const phase = durSec * (i + 0.5) / count;
+                            const delaySec = -phase + jitter * 0.6;
+                            words.push({
+                                text: item.text,
+                                msgIndex: item.msgIndex,
+                                msg: item.msg,
+                                keywords: item.keywords || [],
+                                decorative: !!item.decorative,
+                                top: spec.tops[i] + (jitter + 1) * 2,
+                                duration: durSec.toFixed(1) + 's',
+                                delay: delaySec.toFixed(2) + 's'
+                            });
+                        }
+                        if (words.length) layers.push({ key: spec.key, words });
+                    });
+                    // DOM 顺序按中→近，保证近景叠在最上
+                    const depth = { mid: 0, near: 1 };
+                    layers.sort((a, b) => depth[a.key] - depth[b.key]);
+                    this.stageLayers = layers;
+                    this.stage = layers.length > 0;
+                },
+                // ============ 交互：悬停卡片 + 点词追回原句 ============
+                // 悬停卡定位：按最大 150px 估算，避免溢出视口
+                placeTip(ev) {
+                    const width = 290;
+                    const height = 150;
+                    let x = ev.clientX + 16;
+                    let y = ev.clientY + 18;
+                    if (x + width > window.innerWidth - 8) x = Math.max(8, ev.clientX - width);
+                    if (y + height > window.innerHeight - 8) y = Math.max(8, window.innerHeight - height - 8);
+                    this.tipStyle = { left: x + 'px', top: y + 'px' };
+                },
+                // 开场词悬停：真词给原句+作者，项目信息词只标注“项目信息”，装饰词只标“装饰词”
+                showIntroTip(word, ev) {
+                    if (!word || !word.text) return;
+                    if (word.kind === 'info') {
+                        this.tip = { info: true, label: word.label || '' };
+                    } else if (word.kind === 'deco') {
+                        this.tip = { decorative: true };
+                    } else {
+                        this.tip = {
+                            decorative: false,
+                            text: (word.msg && word.msg.守护寄语) || '',
+                            keywords: word.keywords || [],
+                            author: (word.msg && word.msg.账号名) || '匿名用户',
+                            project: this.project ? this.project.非遗名称 : ''
+                        };
+                    }
+                    this.placeTip(ev);
+                },
+                showTip(word, ev) {
+                    if (!word) return;
+                    // 悬停任意弹幕词：整层暂停，移开恢复
+                    this.danmakuPaused = true;
+                    if (word.decorative) {
+                        // 装饰词：不显示原句、不显示作者
+                        this.tip = { decorative: true };
+                    } else {
+                        if (word.msgIndex < 0 || !word.msg) return;
+                        this.tip = {
+                            decorative: false,
+                            text: word.msg.守护寄语 || '',
+                            keywords: word.keywords || [],
+                            author: word.msg.账号名 || '匿名用户',
+                            project: this.project ? this.project.非遗名称 : ''
+                        };
+                    }
+                    this.placeTip(ev);
+                },
+                hideTip() {
+                    this.tip = null;
+                    this.danmakuPaused = false;
+                },
+                jumpToMessage(index) {
+                    if (index === null || index === undefined || index < 0) return;
+                    this.hideTip();
+                    this.highlightIndex = index;
+                    const card = document.querySelector('.message-card[data-msg-index="' + index + '"]');
+                    if (card) {
+                        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                    clearTimeout(this.highlightTimer);
+                    this.highlightTimer = setTimeout(() => {
+                        this.highlightIndex = -1;
+                    }, 2000);
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

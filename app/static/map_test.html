@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黑龙江地图离线验证</title>
+    <style>
+        body { margin: 0; font-family: -apple-system, "Microsoft YaHei", sans-serif; background: #f7f7f7; }
+        #status { padding: 10px 14px; font-size: 14px; color: #333; background: #fff; border-bottom: 1px solid #eee; }
+        #map { width: 100vw; height: calc(100vh - 44px); background: #fff; }
+    </style>
+</head>
+<body>
+    <div id="status">正在加载本地 GeoJSON…</div>
+    <div id="map"></div>
+    <script src="/static/js/echarts.min.js"></script>
+    <script>
+        window.__mapReady = false;
+        window.__mapError = null;
+        window.__featureNames = [];
+
+        const statusEl = document.getElementById('status');
+        const chart = echarts.init(document.getElementById('map'));
+
+        fetch('/static/js/map/heilongjiang.json')
+            .then(r => r.json())
+            .then(geoJson => {
+                window.__featureNames = geoJson.features.map(f => f.properties.name);
+                echarts.registerMap('heilongjiang', geoJson);
+
+                // 数据库地区表中的 5 个城市，先用 GeoJSON properties.center 的近似经纬度
+                const cities = [
+                    { name: '哈尔滨市', value: [126.642464, 45.756967] },
+                    { name: '齐齐哈尔市', value: [123.957920, 47.342081] },
+                    { name: '佳木斯市', value: [130.361634, 46.809606] },
+                    { name: '黑河市', value: [127.499023, 50.249585] },
+                    { name: '绥化市', value: [126.992930, 46.637393] }
+                ];
+
+                chart.setOption({
+                    tooltip: { trigger: 'item' },
+                    geo: {
+                        map: 'heilongjiang',
+                        roam: true,
+                        zoom: 1.1,
+                        scaleLimit: { min: 0.8, max: 8 },
+                        label: { show: true, fontSize: 11, color: '#5a4632' },
+                        itemStyle: {
+                            areaColor: '#fdf6e3',
+                            borderColor: '#b22222',
+                            borderWidth: 1,
+                            shadowColor: 'rgba(120, 80, 30, 0.12)',
+                            shadowBlur: 8
+                        },
+                        emphasis: {
+                            label: { color: '#b22222' },
+                            itemStyle: { areaColor: '#ffe9c8' }
+                        }
+                    },
+                    series: [{
+                        name: '非遗项目所在地',
+                        type: 'scatter',
+                        coordinateSystem: 'geo',
+                        data: cities,
+                        symbolSize: 9,
+                        itemStyle: { color: '#b22222' },
+                        label: {
+                            show: true,
+                            formatter: p => p.name,
+                            position: 'right',
+                            fontSize: 11,
+                            color: '#333'
+                        }
+                    }]
+                });
+
+                window.__mapReady = true;
+                statusEl.textContent = '已注册地图：' + window.__featureNames.length +
+                    ' 个地区，已叠加 ' + cities.length + ' 个城市点位（本地加载，无外网请求）';
+            })
+            .catch(err => {
+                window.__mapError = String(err);
+                statusEl.textContent = '加载失败：' + err;
+            });
+
+        // 暴露拖拽/缩放状态，便于自动验证
+        chart.on('georoam', function () {
+            window.__roamed = (window.__roamed || 0) + 1;
+        });
+    </script>
+</body>
+</html>

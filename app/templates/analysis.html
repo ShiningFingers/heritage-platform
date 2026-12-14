@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多维分析 - 非遗保护平台</title>
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/theme.css" rel="stylesheet">
+    <style>
+        .chart-card {
+            background: white;
+            border-radius: var(--radius-card);
+            border: 1px solid rgba(120, 80, 30, 0.10);
+            box-shadow: 0 2px 6px rgba(120, 80, 30, 0.06);
+            padding: var(--space-4);
+            margin-bottom: var(--space-4);
+        }
+        .chart-container {
+            width: 100%;
+            height: 380px;
+        }
+        /* 图表卡内标题紧贴卡片顶部，上边距由卡片内边距承担 */
+        .chart-card > .section-title {
+            margin: 0 0 9px;
+        }
+        .badge-total {
+            background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+        }
+        /* v-cloak：Vue 挂载前隐藏模板，防止模板语法闪现 */
+        [v-cloak] { display: none !important; }
+    </style>
+</head>
+<body>
+        <noscript>
+        <div style="padding:40px;text-align:center;background:#fff3cd;color:#856404;">
+            <h2>⚠️ JavaScript 未启用</h2>
+            <p>本平台需要启用 JavaScript 才能正常运行。</p>
+            <p>如果您使用360浏览器，请切换到「极速模式」（点击地址栏右侧闪电图标）。</p>
+            <p>如果使用IE浏览器，请改用Chrome、Edge、Firefox等现代浏览器。</p>
+        </div>
+    </noscript>
+    <div id="app" v-cloak>
+{% raw %}
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="/">🏮 非遗保护平台</a>
+                <div class="ms-auto">
+                    <a href="/" class="btn btn-outline-light me-2">首页</a>
+                    <a href="/admin" class="btn btn-outline-light me-2">后台管理</a>
+                    <span class="text-white me-3" v-if="user">{{ user.username }}</span>
+                    <button class="btn btn-outline-light" @click="logout">退出</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container mt-4">
+            <h2 class="page-title mb-4">
+                多维数据分析
+                <button class="btn btn-sm btn-outline-primary ms-3" @click="refreshETL" :disabled="etlLoading">
+                    {{ etlLoading ? 'ETL执行中...' : '🔄 刷新数据(ETL)' }}
+                </button>
+                <span v-if="etlResult" class="ms-2 small"
+                      :class="etlResult.success ? 'text-success' : 'text-danger'">
+                    {{ etlResult.message }}
+                </span>
+            </h2>
+            <p class="text-muted small">
+                💡 数据来自数据仓库（维度表+事实表），如果图表为空，请先点击「刷新数据(ETL)」将业务库数据同步到数仓。
+            </p>
+
+            <!-- 未登录 / 非管理员 -->
+            <div v-if="!isAdmin" class="text-center py-5">
+                <h4>请以管理员身份登录</h4>
+                <p class="text-muted">数据分析功能仅管理员可访问</p>
+                <a href="/login" class="btn btn-primary mt-2">管理员登录</a>
+            </div>
+
+            <div v-else>
+                <!-- 加载中 -->
+                <div v-if="loading" class="text-center py-5">
+                    <div class="spinner-border text-primary"></div>
+                    <p class="mt-2">加载数据中...</p>
+                </div>
+
+                <template v-else>
+                    <!-- 概览卡片 -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <div class="card bg-primary text-white">
+                                <div class="card-body text-center">
+                                    <h3>{{ projectCount }}</h3>
+                                    <p class="mb-0">上架项目数</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-info text-white">
+                                <div class="card-body text-center">
+                                    <h3>{{ totalViews }}</h3>
+                                    <p class="mb-0">总浏览量</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-brand-dark text-white">
+                                <div class="card-body text-center">
+                                    <h3>{{ totalFavorites }}</h3>
+                                    <p class="mb-0">总收藏数</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card badge-total text-white">
+                                <div class="card-body text-center">
+                                    <h3>{{ overallConversion }}%</h3>
+                                    <p class="mb-0">整体转化率</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 第一行：两个柱状图 -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="chart-card">
+                                <h5 class="section-title">收藏热度排行 TOP 10</h5>
+                                <div id="hotChart" class="chart-container"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="chart-card">
+                                <h5 class="section-title">浏览热度排行 TOP 10</h5>
+                                <div id="viewChart" class="chart-container"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 第二行：转化率双轴图 -->
+                    <div class="chart-card">
+                        <h5 class="section-title">浏览→收藏转化率分析（亮点指标）</h5>
+                        <p class="text-muted small">展示各非遗项目的浏览量、收藏量以及收藏转化率，反映用户兴趣转化效果</p>
+                        <div id="conversionChart" class="chart-container"></div>
+                    </div>
+
+                    <!-- 第三行：CUBE 多维交叉分析（交互式） -->
+                    <div class="chart-card">
+                        <h5 class="section-title">收藏 CUBE 多维交叉分析（交互式）</h5>
+                        <p class="text-muted small mb-3">
+                            数据来自数仓 CUBE 聚合（年份 × 地区 × 分类，共 {{ cubeData.length }} 条明细）。
+                            试试切换下方筛选器，体验<strong class="text-primary">切片</strong>、<strong class="text-success">上卷</strong>、<strong class="text-warning">下钻</strong>操作。
+                        </p>
+
+                        <!-- 维度筛选器 -->
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold">📅 年份维度</label>
+                                <select class="form-select form-select-sm" v-model="filterYear" @change="onFilterChange">
+                                    <option value="__all__">全部年份（上卷）</option>
+                                    <option v-for="y in yearOptions" :key="y" :value="y">{{ y }} 年</option>
+                                </select>
+                                <div class="form-text">
+                                    选具体年份 = <span class="text-primary">切片</span>；选全部 = <span class="text-success">上卷</span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold">📍 地区维度</label>
+                                <select class="form-select form-select-sm" v-model="filterRegion" @change="onFilterChange">
+                                    <option value="__all__">全部地区（上卷）</option>
+                                    <option v-for="r in regionOptions" :key="r" :value="r">{{ r }}</option>
+                                </select>
+                                <div class="form-text">
+                                    选具体地区 = <span class="text-primary">切片</span>；选全部 = <span class="text-success">上卷</span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold">🎨 分类维度</label>
+                                <select class="form-select form-select-sm" v-model="filterCategory" @change="onFilterChange">
+                                    <option value="__all__">全部分类（上卷）</option>
+                                    <option v-for="c in categoryOptions" :key="c" :value="c">{{ c }}</option>
+                                </select>
+                                <div class="form-text">
+                                    选具体分类 = <span class="text-primary">切片</span>；选全部 = <span class="text-success">上卷</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 筛选结果摘要 -->
+                        <div class="alert alert-info py-2 px-3 mb-3 small">
+                            <strong>当前视图：</strong>
+                            <span v-if="filterYear === '__all__'">【全部年份】</span><span v-else>{{ filterYear }}年</span>
+                            ×
+                            <span v-if="filterRegion === '__all__'">【全部地区】</span><span v-else>{{ filterRegion }}</span>
+                            ×
+                            <span v-if="filterCategory === '__all__'">【全部分类】</span><span v-else>{{ filterCategory }}</span>
+                            &nbsp;|&nbsp;
+                            共 <strong>{{ filteredCubeData.length }}</strong> 条记录，
+                            收藏总计 <strong>{{ filteredCubeTotal }}</strong> 次
+                            &nbsp;|&nbsp;
+                            操作类型：<span class="badge" :class="currentOpType.badge">{{ currentOpType.text }}</span>
+                        </div>
+
+                        <!-- CUBE 表格 -->
+                        <div class="table-responsive" style="max-height: 360px; overflow-y: auto;">
+                            <table class="table table-striped table-hover table-sm align-middle">
+                                <thead class="table-dark sticky-top">
+                                    <tr>
+                                        <th>年份</th>
+                                        <th>地区</th>
+                                        <th>分类</th>
+                                        <th class="text-end">收藏总数</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="(row, idx) in filteredCubeData" :key="idx"
+                                        :class="{'table-info fw-bold': isTotalRow(row)}">
+                                        <td>
+                                            <span v-if="row.年份">{{ row.年份 }}</span>
+                                            <span v-else class="text-danger">【全部年份】</span>
+                                        </td>
+                                        <td>
+                                            <span v-if="row.地区">{{ row.地区 }}</span>
+                                            <span v-else class="text-danger">【全部地区】</span>
+                                        </td>
+                                        <td>
+                                            <span v-if="row.分类">{{ row.分类 }}</span>
+                                            <span v-else class="text-danger">【全部分类】</span>
+                                        </td>
+                                        <td class="text-end"><strong>{{ row.收藏总数 }}</strong></td>
+                                    </tr>
+                                    <tr v-if="filteredCubeData.length === 0">
+                                        <td colspan="4" class="text-center text-muted py-4">暂无匹配数据</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="mt-3 small text-muted">
+                            <strong>💡 操作说明：</strong>
+                            <ul class="mb-1 mt-1">
+                                <li><strong class="text-primary">切片（Slice）</strong>：在某个维度上选定一个值（如选"哈尔滨市"），只看该维度的数据切片。</li>
+                                <li><strong class="text-success">上卷（Roll-up）</strong>：从细粒度汇总到粗粒度（如从"哈尔滨市"切换到"全部地区"，数据自动汇总）。</li>
+                                <li><strong class="text-warning">下钻（Drill-down）</strong>：从粗粒度展开到细粒度（如从"全部地区"切换到具体地区，查看明细）。</li>
+                                <li><strong>总计行（蓝色高亮）</strong>：显示「全部年份 / 全部地区 / 全部分类」的行，表示该维度上的上卷汇总。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <footer class="bg-dark text-white text-center py-4 mt-5">
+            <p class="mb-0">© 2026 非遗保护平台 · 数据仓库与多维分析</p>
+        </footer>
+{% endraw %}
+    </div>
+
+    <script src="/static/js/vue.global.prod.js"></script>
+    <script src="/static/js/echarts.min.js"></script>
+    <script>
+        const API_BASE = '/api';
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    isAdmin: false,
+                    user: null,
+                    loading: true,
+                    hotData: [],
+                    viewData: [],
+                    conversionData: [],
+                    cubeData: [],
+                    summary: null,
+                    etlLoading: false,
+                    etlResult: null,
+                    // CUBE 筛选器
+                    filterYear: '__all__',
+                    filterRegion: '__all__',
+                    filterCategory: '__all__',
+                    prevFilter: { year: '__all__', region: '__all__', category: '__all__' }
+                }
+            },
+            computed: {
+                // 全量口径：概览卡不取榜单 TOP N 的合计
+                projectCount() {
+                    return this.summary ? this.summary.projects_online : 0;
+                },
+                totalFavorites() {
+                    return this.summary ? this.summary.favorites_total : 0;
+                },
+                totalViews() {
+                    return this.summary ? this.summary.views_total : 0;
+                },
+                overallConversion() {
+                    if (!this.summary || !this.summary.views_total) return '0.00';
+                    return (this.summary.favorites_total * 100 / this.summary.views_total).toFixed(2);
+                },
+                // 年份可选值（从CUBE数据提取，排除“全部年份”汇总值）
+                yearOptions() {
+                    const years = [...new Set(this.cubeData.map(r => r.年份)
+                        .filter(y => y && y !== '全部年份'))];
+                    return years.sort();
+                },
+                // 地区可选值（排除“全部地区”汇总值）
+                regionOptions() {
+                    return [...new Set(this.cubeData.map(r => r.地区)
+                        .filter(r => r && r !== '全部地区'))].sort();
+                },
+                // 分类可选值（排除“全部分类”汇总值）
+                categoryOptions() {
+                    return [...new Set(this.cubeData.map(r => r.分类)
+                        .filter(c => c && c !== '全部分类'))].sort();
+                },
+                // 根据筛选器过滤后的CUBE数据
+                filteredCubeData() {
+                    return this.cubeData.filter(row => {
+                        if (this.filterYear !== '__all__' && row.年份 != this.filterYear) return false;
+                        if (this.filterRegion !== '__all__' && row.地区 != this.filterRegion) return false;
+                        if (this.filterCategory !== '__all__' && row.分类 != this.filterCategory) return false;
+                        return true;
+                    });
+                },
+                // 过滤后的收藏总数：直接取当前筛选组合对应的 CUBE 汇总行
+                filteredCubeTotal() {
+                    const yearKey = this.filterYear === '__all__' ? '全部年份' : this.filterYear;
+                    const regionKey = this.filterRegion === '__all__' ? '全部地区' : this.filterRegion;
+                    const categoryKey = this.filterCategory === '__all__' ? '全部分类' : this.filterCategory;
+                    const totalRow = this.cubeData.find(r =>
+                        r.年份 === yearKey && r.地区 === regionKey && r.分类 === categoryKey);
+                    // CUBE 已给出该组合的汇总值，不再把明细行相加，避免重复计数
+                    return totalRow ? totalRow.收藏总数 : 0;
+                },
+                // 当前操作类型判断
+                currentOpType() {
+                    const allCount = [this.filterYear, this.filterRegion, this.filterCategory]
+                        .filter(v => v === '__all__').length;
+                    const prevAllCount = [this.prevFilter.year, this.prevFilter.region, this.prevFilter.category]
+                        .filter(v => v === '__all__').length;
+                    if (allCount > prevAllCount) {
+                        return { text: '上卷 Roll-up', badge: 'bg-success' };
+                    } else if (allCount < prevAllCount) {
+                        return { text: '下钻 Drill-down', badge: 'bg-warning text-dark' };
+                    } else if (allCount < 3) {
+                        return { text: '切片 Slice', badge: 'bg-primary' };
+                    } else {
+                        return { text: '全景 CUBE', badge: 'bg-secondary' };
+                    }
+                }
+            },
+            mounted() {
+                this.checkLogin();
+                if (!this.isAdmin) {
+                    alert('请以管理员身份登录后查看多维分析');
+                    window.location.href = '/login';
+                    return;
+                }
+                this.loadAllData();
+                window.addEventListener('resize', this.resizeCharts);
+            },
+            beforeUnmount() {
+                window.removeEventListener('resize', this.resizeCharts);
+                if (this._hotChart) { this._hotChart.dispose(); this._hotChart = null; }
+                if (this._viewChart) { this._viewChart.dispose(); this._viewChart = null; }
+                if (this._convChart) { this._convChart.dispose(); this._convChart = null; }
+            },
+            watch: {
+                // 数据加载完成后自动渲染图表（比 $nextTick 更可靠）
+                hotData: {
+                    handler() {
+                        this.$nextTick(() => {
+                            if (this.hotData.length > 0 && !this._hotChart) {
+                                this.drawHotChart();
+                            }
+                        });
+                    },
+                    deep: false
+                },
+                viewData: {
+                    handler() {
+                        this.$nextTick(() => {
+                            if (this.viewData.length > 0 && !this._viewChart) {
+                                this.drawViewChart();
+                            }
+                        });
+                    },
+                    deep: false
+                },
+                conversionData: {
+                    handler() {
+                        this.$nextTick(() => {
+                            if (this.conversionData.length > 0 && !this._convChart) {
+                                this.drawConversionChart();
+                            }
+                        });
+                    },
+                    deep: false
+                }
+            },
+            methods: {
+                checkLogin() {
+                    const token = localStorage.getItem('token');
+                    const userStr = localStorage.getItem('user');
+                    if (!token || !userStr) {
+                        this.isAdmin = false;
+                        return;
+                    }
+                    try {
+                        const user = JSON.parse(userStr);
+                        this.user = user;
+                        this.isAdmin = user.role === 'admin';
+                    } catch(e) {
+                        this.isAdmin = false;
+                    }
+                },
+                getToken() {
+                    return localStorage.getItem('token') || '';
+                },
+                logout() {
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('user');
+                    window.location.href = '/login';
+                },
+                // CUBE 筛选器变化时，记录上一次状态用于判断操作类型
+                onFilterChange() {
+                    // 更新 prevFilter 延迟到下一个 tick，让 currentOpType 能对比
+                    setTimeout(() => {
+                        this.prevFilter = {
+                            year: this.filterYear,
+                            region: this.filterRegion,
+                            category: this.filterCategory
+                        };
+                    }, 500);
+                },
+                isTotalRow(row) {
+                    // 任一季度显示为「全部年份 / 全部地区 / 全部分类」即为上卷汇总行
+                    return ['年份', '地区', '分类'].some(
+                        k => String(row[k] || '').startsWith('全部'));
+                },
+                async loadAllData() {
+                    this.loading = true;
+                    try {
+                        const headers = { 'Authorization': 'Bearer ' + this.getToken() };
+                        const [hotRes, viewRes, convRes, cubeRes, summaryRes] = await Promise.all([
+                            fetch(API_BASE + '/analysis/hot?top=10', { headers }).then(r => r.json()),
+                            fetch(API_BASE + '/analysis/view-hot?top=10', { headers }).then(r => r.json()),
+                            fetch(API_BASE + '/analysis/conversion?top=10', { headers }).then(r => r.json()),
+                            fetch(API_BASE + '/analysis/cube', { headers }).then(r => r.json()),
+                            fetch(API_BASE + '/analysis/summary', { headers }).then(r => r.json())
+                        ]);
+
+                        if (hotRes.success) this.hotData = hotRes.data;
+                        if (viewRes.success) this.viewData = viewRes.data;
+                        if (convRes.success) this.conversionData = convRes.data;
+                        if (cubeRes.success) this.cubeData = cubeRes.data;
+                        if (summaryRes.success) this.summary = summaryRes.data;
+
+                        this.$nextTick(() => {
+                            this.drawHotChart();
+                            this.drawViewChart();
+                            this.drawConversionChart();
+                        });
+                    } catch (e) {
+                        console.error('加载分析数据失败:', e);
+                    } finally {
+                        this.loading = false;
+                    }
+                },
+                drawHotChart() {
+                    const chart = echarts.init(document.getElementById('hotChart'));
+                    chart.setOption({
+                        tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+                        grid: { left: '3%', right: '4%', bottom: '15%', containLabel: true },
+                        xAxis: {
+                            type: 'category',
+                            data: this.hotData.map(d => d.项目名称),
+                            axisLabel: { rotate: 30, fontSize: 11, interval: 0 }
+                        },
+                        yAxis: { type: 'value', name: '收藏数' },
+                        series: [{
+                            name: '收藏总数',
+                            type: 'bar',
+                            data: this.hotData.map(d => d.收藏总数),
+                            itemStyle: {
+                                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                    { offset: 0, color: '#e74c3c' },
+                                    { offset: 1, color: '#c0392b' }
+                                ]),
+                                borderRadius: [4, 4, 0, 0]
+                            }
+                        }]
+                    });
+                    this._hotChart = chart;
+                },
+                drawViewChart() {
+                    const chart = echarts.init(document.getElementById('viewChart'));
+                    chart.setOption({
+                        tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+                        grid: { left: '3%', right: '4%', bottom: '15%', containLabel: true },
+                        xAxis: {
+                            type: 'category',
+                            data: this.viewData.map(d => d.项目名称),
+                            axisLabel: { rotate: 30, fontSize: 11, interval: 0 }
+                        },
+                        yAxis: { type: 'value', name: '浏览量' },
+                        series: [{
+                            name: '浏览总数',
+                            type: 'bar',
+                            data: this.viewData.map(d => d.浏览总数),
+                            itemStyle: {
+                                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                    { offset: 0, color: '#3498db' },
+                                    { offset: 1, color: '#2980b9' }
+                                ]),
+                                borderRadius: [4, 4, 0, 0]
+                            }
+                        }]
+                    });
+                    this._viewChart = chart;
+                },
+                drawConversionChart() {
+                    const chart = echarts.init(document.getElementById('conversionChart'));
+                    chart.setOption({
+                        tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+                        legend: { data: ['浏览量', '收藏量', '转化率'], top: 0 },
+                        grid: { left: '3%', right: '4%', bottom: '15%', top: '15%', containLabel: true },
+                        xAxis: {
+                            type: 'category',
+                            data: this.conversionData.map(d => d.项目名称),
+                            axisLabel: { rotate: 30, fontSize: 11, interval: 0 }
+                        },
+                        yAxis: [
+                            { type: 'value', name: '数量', position: 'left' },
+                            { type: 'value', name: '转化率(%)', position: 'right', axisLabel: { formatter: '{value}%' } }
+                        ],
+                        series: [
+                            {
+                                name: '浏览量',
+                                type: 'bar',
+                                data: this.conversionData.map(d => d.浏览总数),
+                                itemStyle: { color: '#3498db', borderRadius: [3, 3, 0, 0] }
+                            },
+                            {
+                                name: '收藏量',
+                                type: 'bar',
+                                data: this.conversionData.map(d => d.收藏总数),
+                                itemStyle: { color: '#e74c3c', borderRadius: [3, 3, 0, 0] }
+                            },
+                            {
+                                name: '转化率',
+                                type: 'line',
+                                yAxisIndex: 1,
+                                data: this.conversionData.map(d => parseFloat(d['转化率_Percent'])),
+                                itemStyle: { color: '#27ae60' },
+                                lineStyle: { width: 3 },
+                                symbol: 'circle',
+                                symbolSize: 8,
+                                smooth: true
+                            }
+                        ]
+                    });
+                    this._convChart = chart;
+                },
+                resizeCharts() {
+                    if (this._hotChart) this._hotChart.resize();
+                    if (this._viewChart) this._viewChart.resize();
+                    if (this._convChart) this._convChart.resize();
+                },
+                // 手动触发 ETL 并刷新图表
+                async refreshETL() {
+                    this.etlLoading = true;
+                    this.etlResult = null;
+                    try {
+                        const res = await fetch(API_BASE + '/admin/etl', {
+                            method: 'POST',
+                            headers: { 'Authorization': 'Bearer ' + this.getToken() }
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            this.etlResult = { success: true, message: data.message };
+                            // ETL 成功后重新加载所有图表数据
+                            await this.loadAllData();
+                        } else {
+                            this.etlResult = { success: false, message: data.error || 'ETL执行失败' };
+                        }
+                    } catch (e) {
+                        this.etlResult = { success: false, message: '网络错误：' + e.message };
+                    } finally {
+                        this.etlLoading = false;
+                    }
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

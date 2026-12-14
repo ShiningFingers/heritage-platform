@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="renderer" content="webkit">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>黑龙江非遗数据总览 · 大屏静态稿</title>
+<style>
+    /* ============================================================
+       黑龙江非遗数据大屏 · v1 静态稿
+       基准 1440×900，适配 1280×720 / 800×600 / 375 竖屏
+       所有动效只使用 transform / opacity / 颜色，不用 JS 逐帧动画
+       ============================================================ */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+        --bg-deep: #040d0b;
+        --bg-mid: #071914;
+        --panel: rgba(8, 26, 23, 0.74);
+        --panel-deep: rgba(5, 17, 15, 0.86);
+        --line: rgba(214, 178, 106, 0.20);
+        --line-strong: rgba(214, 178, 106, 0.46);
+        --gold: #d9b26a;
+        --gold-2: #f3dda6;
+        --gold-dim: #8d7a4c;
+        --cinnabar: #c8553d;
+        --cinnabar-2: #e2684c;
+        --ink: #e9e2d0;
+        --muted: #8fa39a;
+        --muted-2: #637a72;
+        --serif: "STKaiti", "KaiTi", "Songti SC", "SimSun", serif;
+        --sans: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    }
+    html, body { height: 100%; }
+    body {
+        background:
+            radial-gradient(1200px 720px at 50% -12%, #0e2c25 0%, #071a15 44%, var(--bg-deep) 100%);
+        color: var(--ink);
+        font-family: var(--sans);
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+    }
+    /* 宣纸 / 云纹：纯 CSS 叠层，极淡，不抢内容 */
+    .screen::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.5;
+        background:
+            repeating-radial-gradient(ellipse 220px 90px at 18% 12%, rgba(214, 178, 106, 0.05) 0 1px, transparent 2px 26px),
+            repeating-radial-gradient(ellipse 180px 74px at 82% 34%, rgba(214, 178, 106, 0.04) 0 1px, transparent 2px 22px),
+            repeating-linear-gradient(102deg, rgba(255, 255, 255, 0.016) 0 1px, transparent 1px 9px);
+        mix-blend-mode: screen;
+    }
+    /* 四周暗角 + 极细扫描线 */
+    .screen::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+            radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
+            repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 3px);
+    }
+    .screen {
+        position: relative;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        padding: 6px 0 0;
+        isolation: isolate;
+    }
+    /* 金色边框 + 四角回纹 */
+    .frame {
+        position: absolute;
+        inset: 6px;
+        border: 1px solid var(--line);
+        pointer-events: none;
+        z-index: 5;
+    }
+    .frame::before {
+        content: "";
+        position: absolute;
+        left: -1px; top: -1px;
+        width: 22px; height: 22px;
+        border-left: 2px solid var(--line-strong);
+        border-top: 2px solid var(--line-strong);
+    }
+    .frame::after {
+        content: "";
+        position: absolute;
+        right: -1px; bottom: -1px;
+        width: 22px; height: 22px;
+        border-right: 2px solid var(--line-strong);
+        border-bottom: 2px solid var(--line-strong);
+    }
+
+    /* ==================== 顶部标题条 ==================== */
+    .topbar {
+        position: relative;
+        z-index: 6;
+        height: clamp(54px, 7.4vh, 76px);
+        flex: 0 0 auto;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        padding: 0 clamp(12px, 1.6vw, 26px);
+        background:
+            linear-gradient(180deg, rgba(115, 92, 48, 0.16), transparent 78%),
+            linear-gradient(90deg, transparent, rgba(214, 178, 106, 0.08) 22%, rgba(214, 178, 106, 0.08) 78%, transparent);
+        border-bottom: 1px solid rgba(214, 178, 106, 0.16);
+    }
+    .topbar::after {
+        content: "";
+        position: absolute;
+        left: 52%; bottom: -1px;
+        width: 34%;
+        height: 1px;
+        transform: translateX(-50%);
+        background: linear-gradient(90deg, transparent, rgba(243, 221, 166, 0.75), transparent);
+    }
+    .brand { display: flex; align-items: center; gap: clamp(8px, 0.9vw, 14px); min-width: 0; }
+    .seal {
+        flex: 0 0 auto;
+        width: clamp(30px, 2.5vw, 38px);
+        height: clamp(30px, 2.5vw, 38px);
+        display: grid;
+        place-items: center;
+        border: 1.5px solid var(--cinnabar);
+        border-radius: 3px;
+        color: var(--cinnabar-2);
+        font-family: var(--serif);
+        font-size: clamp(16px, 1.4vw, 21px);
+        line-height: 1;
+        transform: rotate(-4deg);
+        background: rgba(200, 85, 61, 0.08);
+        box-shadow: 0 0 12px rgba(200, 85, 61, 0.18);
+    }
+    .brand-text { min-width: 0; }
+    .brand-text h1 {
+        font-family: var(--serif);
+        font-size: clamp(16px, 1.55vw, 26px);
+        font-weight: 700;
+        letter-spacing: clamp(1px, 0.28vw, 4px);
+        white-space: nowrap;
+        background: linear-gradient(180deg, #fff6dd 8%, var(--gold-2) 45%, #b9914c 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: 0 0 18px rgba(217, 178, 106, 0.16);
+    }
+    .brand-text p {
+        margin-top: 2px;
+        font-size: clamp(7px, 0.55vw, 9px);
+        letter-spacing: clamp(1.2px, 0.24vw, 3px);
+        color: rgba(143, 163, 154, 0.72);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .clock { text-align: center; padding: 0 clamp(8px, 1.4vw, 24px); }
+    .clock-time {
+        font-family: "Consolas", "SFMono-Regular", monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: clamp(17px, 1.6vw, 26px);
+        letter-spacing: 2px;
+        color: var(--gold-2);
+        text-shadow: 0 0 14px rgba(217, 178, 106, 0.28);
+        line-height: 1.1;
+    }
+    .clock-date {
+        margin-top: 2px;
+        font-size: clamp(8px, 0.62vw, 10px);
+        letter-spacing: 1.2px;
+        color: var(--muted-2);
+    }
+    .views { justify-self: end; display: flex; align-items: center; gap: clamp(6px, 0.8vw, 12px); }
+    .view-tabs { position: relative; display: flex; gap: 2px; padding-bottom: 6px; }
+    .view-tab {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-family: var(--serif);
+        font-size: clamp(11px, 0.92vw, 14px);
+        letter-spacing: 1.5px;
+        padding: 4px clamp(7px, 0.9vw, 14px);
+        cursor: pointer;
+        transition: color 0.2s ease, text-shadow 0.2s ease;
+    }
+    .view-tab { position: relative; }
+    .view-tab:hover { color: var(--gold-2); }
+    .view-tab.is-active {
+        color: var(--gold-2);
+        text-shadow: 0 0 10px rgba(217, 178, 106, 0.42);
+    }
+    .view-tab.is-active::after {
+        content: "";
+        position: absolute;
+        left: 6%;
+        right: 6%;
+        bottom: -1px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold-2), transparent);
+    }
+    .view-progress {
+        position: absolute;
+        left: 4%; right: 4%; bottom: 0;
+        height: 2px;
+        background: rgba(214, 178, 106, 0.14);
+        overflow: hidden;
+    }
+    .view-progress i {
+        display: block;
+        height: 100%;
+        width: 100%;
+        transform-origin: left center;
+        transform: scaleX(0);
+        background: linear-gradient(90deg, var(--cinnabar), var(--gold-2));
+        box-shadow: 0 0 8px rgba(226, 104, 76, 0.6);
+    }
+    @keyframes progressFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .pause-btn {
+        appearance: none;
+        width: 24px; height: 24px;
+        border: 1px solid var(--line-strong);
+        border-radius: 50%;
+        background: rgba(214, 178, 106, 0.06);
+        color: var(--gold-2);
+        font-size: 10px;
+        line-height: 1;
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .pause-btn:hover { background: rgba(214, 178, 106, 0.18); border-color: var(--gold-2); }
+    .view-name {
+        font-size: clamp(9px, 0.7vw, 11px);
+        color: var(--muted);
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+        min-width: 88px;
+        text-align: right;
+    }
+    .view-name b { color: var(--gold-2); font-weight: 400; }
+
+    /* ==================== 主体栅格 ==================== */
+    .grid {
+        position: relative;
+        z-index: 4;
+        flex: 1 1 auto;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: clamp(204px, 21vw, 300px) minmax(0, 1fr) clamp(248px, 24.5vw, 344px);
+        grid-template-rows: minmax(0, 1fr) clamp(150px, 24vh, 205px);
+        grid-template-areas:
+            "left center right"
+            "cross cross cross";
+        gap: clamp(6px, 0.7vw, 11px);
+        padding: clamp(6px, 0.7vw, 11px) clamp(9px, 1.1vw, 17px) clamp(8px, 0.9vw, 14px);
+    }
+    .col-left { grid-area: left; display: flex; flex-direction: column; gap: clamp(6px, 0.7vw, 11px); min-height: 0; }
+    .col-center { grid-area: center; min-width: 0; min-height: 0; }
+    .col-right { grid-area: right; display: flex; flex-direction: column; gap: clamp(6px, 0.7vw, 11px); min-height: 0; }
+
+    /* 面板通用：深墨绿玻璃 + 金色细线 + 顶端流光 */
+    .panel {
+        position: relative;
+        min-height: 0;
+        background:
+            linear-gradient(180deg, rgba(13, 38, 32, 0.82), rgba(5, 17, 15, 0.88));
+        border: 1px solid var(--line);
+        border-radius: 2px;
+        box-shadow:
+            0 0 0 1px rgba(0, 0, 0, 0.32),
+            inset 0 0 34px rgba(0, 0, 0, 0.38);
+        overflow: hidden;
+    }
+    .panel::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 7%; right: 7%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(243, 221, 166, 0.55), transparent);
+        z-index: 2;
+    }
+    /* 流光：一条极淡的金色光带沿面板顶边扫过，只做 transform */
+    .panel::after {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 34%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 246, 221, 0.9), transparent);
+        transform: translateX(-120%);
+        animation: sheen 7s linear infinite;
+        opacity: 0.55;
+        z-index: 3;
+        pointer-events: none;
+    }
+    @keyframes sheen {
+        0% { transform: translateX(-120%); }
+        55%, 100% { transform: translateX(420%); }
+    }
+    .panel-head {
+        position: relative;
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: clamp(5px, 0.6vw, 8px) clamp(8px, 0.8vw, 12px);
+        border-bottom: 1px solid rgba(214, 178, 106, 0.12);
+        background: linear-gradient(90deg, rgba(214, 178, 106, 0.07), transparent 70%);
+    }
+    .panel-title {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-family: var(--serif);
+        font-size: clamp(11px, 0.9vw, 14px);
+        letter-spacing: 1.2px;
+        color: var(--gold-2);
+        white-space: nowrap;
+    }
+    .panel-title::before {
+        content: "";
+        width: 3px; height: 12px;
+        background: linear-gradient(180deg, var(--cinnabar-2), var(--cinnabar));
+        box-shadow: 0 0 7px rgba(200, 85, 61, 0.5);
+        flex: 0 0 auto;
+    }
+    .panel-sub {
+        font-size: clamp(8px, 0.6vw, 10px);
+        color: var(--muted-2);
+        letter-spacing: 0.4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .panel-head .spacer { flex: 1 1 auto; }
+
+    /* ==================== 左列：指标卡 ==================== */
+    .kpis {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(5px, 0.55vw, 9px);
+        flex: 0 0 auto;
+    }
+    .kpi {
+        position: relative;
+        padding: clamp(6px, 0.7vw, 10px) clamp(7px, 0.75vw, 12px);
+        min-height: clamp(62px, 9vh, 86px);
+        background: linear-gradient(145deg, rgba(19, 48, 41, 0.9), rgba(6, 19, 16, 0.92));
+        border: 1px solid rgba(214, 178, 106, 0.18);
+        border-radius: 2px;
+        overflow: hidden;
+        animation: fadeUp 0.62s cubic-bezier(0.22, 0.8, 0.35, 1) both;
+    }
+    .kpi:nth-child(1) { animation-delay: 0.05s; }
+    .kpi:nth-child(2) { animation-delay: 0.13s; }
+    .kpi:nth-child(3) { animation-delay: 0.21s; }
+    .kpi:nth-child(4) { animation-delay: 0.29s; }
+    .kpi::before {
+        content: "";
+        position: absolute;
+        left: 0; top: 0; bottom: 0;
+        width: 2px;
+        background: linear-gradient(180deg, var(--gold-2), rgba(200, 85, 61, 0.7));
+        opacity: 0.75;
+    }
+    .kpi::after {
+        content: "";
+        position: absolute;
+        right: -18px; top: -22px;
+        width: 64px; height: 64px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(214, 178, 106, 0.16), transparent 68%);
+    }
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .kpi-label {
+        display: block;
+        font-size: clamp(8px, 0.62vw, 10px);
+        letter-spacing: 0.8px;
+        color: var(--muted);
+    }
+    .kpi-num {
+        display: inline-block;
+        margin-top: 2px;
+        font-family: var(--serif);
+        font-size: clamp(21px, 2vw, 32px);
+        line-height: 1.05;
+        color: var(--gold-2);
+        text-shadow: 0 0 16px rgba(217, 178, 106, 0.26);
+        font-variant-numeric: tabular-nums;
+    }
+    .kpi-unit {
+        margin-left: 3px;
+        font-size: clamp(8px, 0.62vw, 10px);
+        color: var(--gold-dim);
+    }
+    .kpi-sub {
+        display: block;
+        margin-top: 1px;
+        font-size: clamp(7px, 0.54vw, 9px);
+        color: var(--muted-2);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .kpi.is-hot .kpi-num { color: var(--cinnabar-2); text-shadow: 0 0 16px rgba(226, 104, 76, 0.32); }
+
+    /* ==================== 左列：分类环形图 ==================== */
+    .donut-panel {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+    }
+    .donut-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 2px 4px 4px;
+    }
+    #donutChart { flex: 1 1 auto; min-height: 90px; width: 100%; }
+    .donut-tip {
+        flex: 0 0 auto;
+        padding: 0 8px 6px;
+        font-size: clamp(7px, 0.54vw, 9px);
+        color: var(--muted-2);
+        text-align: center;
+        letter-spacing: 0.3px;
+    }
+    .chip {
+        appearance: none;
+        border: 1px solid var(--line-strong);
+        background: rgba(200, 85, 61, 0.1);
+        color: var(--gold-2);
+        font-size: clamp(8px, 0.6vw, 10px);
+        padding: 1px 7px;
+        border-radius: 10px;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+    .chip:hover { background: rgba(200, 85, 61, 0.22); }
+
+    /* ==================== 中区：地图 ==================== */
+    .map-panel { height: 100%; display: flex; flex-direction: column; }
+    .map-body { position: relative; flex: 1 1 auto; min-height: 0; }
+    #mapChart { position: absolute; inset: 0; }
+    .map-caption {
+        position: absolute;
+        left: clamp(10px, 1vw, 16px);
+        top: clamp(8px, 0.8vw, 12px);
+        z-index: 3;
+        pointer-events: none;
+        font-size: clamp(8px, 0.62vw, 10px);
+        color: var(--muted);
+        letter-spacing: 0.6px;
+        line-height: 1.6;
+    }
+    .map-caption b { color: var(--gold-2); font-weight: 400; }
+    .map-caption .dot {
+        display: inline-block;
+        width: 6px; height: 6px;
+        margin-right: 4px;
+        border-radius: 50%;
+        background: var(--cinnabar-2);
+        box-shadow: 0 0 8px var(--cinnabar-2);
+        animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+        0%, 100% { opacity: 0.45; transform: scale(0.8); }
+        50% { opacity: 1; transform: scale(1.25); }
+    }
+    .map-hint {
+        position: absolute;
+        right: clamp(8px, 0.8vw, 12px);
+        top: clamp(8px, 0.8vw, 12px);
+        z-index: 3;
+        font-size: clamp(7px, 0.55vw, 9px);
+        color: var(--muted-2);
+        letter-spacing: 0.4px;
+        pointer-events: none;
+    }
+    .back-province {
+        position: absolute;
+        right: clamp(8px, 0.8vw, 12px);
+        bottom: clamp(8px, 0.9vw, 14px);
+        z-index: 4;
+        display: none;
+    }
+    .back-province.is-on { display: block; }
+
+    /* ==================== 右列：榜单 ==================== */
+    .rank-panel { flex: 1.25 1 0; display: flex; flex-direction: column; }
+    .rank-list {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+        padding: 3px 8px 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+    }
+    .rank-row {
+        flex: 0 0 auto;
+        height: clamp(17px, 2.72vh, 26px);
+        display: grid;
+        grid-template-columns: 17px minmax(0, 1fr) 44%;
+        align-items: center;
+        gap: 5px;
+        min-height: 0;
+        padding: 0 2px;
+        border-radius: 2px;
+        cursor: pointer;
+        transition: background 0.18s ease;
+    }
+    .rank-row:hover { background: rgba(214, 178, 106, 0.08); }
+    .rank-badge {
+        width: 15px; height: 15px;
+        display: grid;
+        place-items: center;
+        font-family: var(--serif);
+        font-size: clamp(8px, 0.62vw, 10px);
+        color: var(--muted);
+        border: 1px solid rgba(214, 178, 106, 0.24);
+        border-radius: 2px;
+    }
+    .rank-row.is-top .rank-badge {
+        color: #1a1206;
+        background: linear-gradient(145deg, #ffe9ad, var(--gold));
+        border-color: var(--gold-2);
+        box-shadow: 0 0 10px rgba(217, 178, 106, 0.45);
+    }
+    .rank-name {
+        min-width: 0;
+        font-size: clamp(9px, 0.72vw, 11.5px);
+        color: var(--ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .rank-row.is-top .rank-name { color: var(--gold-2); }
+    .rank-meta {
+        display: block;
+        font-size: clamp(7px, 0.52vw, 8.5px);
+        color: var(--muted-2);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .rank-bar-wrap {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        min-width: 0;
+    }
+    .rank-bar {
+        flex: 1 1 auto;
+        height: clamp(4px, 0.42vw, 6px);
+        background: rgba(214, 178, 106, 0.10);
+        border-radius: 1px;
+        overflow: hidden;
+    }
+    .rank-bar i {
+        display: block;
+        height: 100%;
+        width: 0;
+        transform-origin: left center;
+        background: linear-gradient(90deg, rgba(217, 178, 106, 0.55), var(--gold));
+        transition: width 0.9s cubic-bezier(0.2, 0.8, 0.3, 1);
+    }
+    .rank-row.is-top .rank-bar i {
+        background: linear-gradient(90deg, var(--cinnabar), var(--gold-2));
+        box-shadow: 0 0 8px rgba(226, 104, 76, 0.5);
+    }
+    .rank-val {
+        flex: 0 0 auto;
+        min-width: 22px;
+        text-align: right;
+        font-family: var(--serif);
+        font-size: clamp(9px, 0.7vw, 11px);
+        color: var(--gold-2);
+        font-variant-numeric: tabular-nums;
+    }
+    .empty-tip {
+        flex: 1 1 auto;
+        display: grid;
+        place-items: center;
+        font-size: clamp(9px, 0.7vw, 11px);
+        color: var(--muted-2);
+        letter-spacing: 1px;
+    }
+
+    /* 右列次面板：随视图切换 */
+    .sub-panel { flex: 1 1 0; display: flex; flex-direction: column; }
+    .sub-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 4px 9px 7px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        overflow: hidden;
+    }
+    .sub-row {
+        flex: 0 0 auto;
+        height: clamp(13px, 1.98vh, 20px);
+        display: grid;
+        grid-template-columns: 52px minmax(0, 1fr) 38px;
+        align-items: center;
+        gap: 5px;
+        min-height: 0;
+        cursor: pointer;
+    }
+    .sub-row:hover .sub-label { color: var(--gold-2); }
+    .sub-label {
+        font-size: clamp(8px, 0.6vw, 10px);
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: color 0.18s ease;
+    }
+    .sub-bar {
+        height: clamp(4px, 0.42vw, 6px);
+        background: rgba(214, 178, 106, 0.10);
+        border-radius: 1px;
+        overflow: hidden;
+    }
+    .sub-bar i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, rgba(143, 163, 154, 0.6), var(--gold));
+        transition: width 0.9s cubic-bezier(0.2, 0.8, 0.3, 1);
+    }
+    .sub-row.is-picked .sub-bar i {
+        background: linear-gradient(90deg, var(--cinnabar), var(--cinnabar-2));
+    }
+    .sub-val {
+        text-align: right;
+        font-family: var(--serif);
+        font-size: clamp(8px, 0.62vw, 10px);
+        color: var(--gold-2);
+        font-variant-numeric: tabular-nums;
+    }
+    .sub-note {
+        flex: 0 0 auto;
+        padding-top: 2px;
+        font-size: clamp(7px, 0.52vw, 8.5px);
+        color: var(--muted-2);
+        letter-spacing: 0.2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* ==================== 底部：交叉视图 ==================== */
+    .cross-panel {
+        grid-area: cross;
+        display: flex;
+        flex-direction: column;
+    }
+    .cross-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+        padding: 0 8px 6px;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(214, 178, 106, 0.3) transparent;
+    }
+    .cross-body::-webkit-scrollbar { width: 5px; height: 5px; }
+    .cross-body::-webkit-scrollbar-thumb { background: rgba(214, 178, 106, 0.3); border-radius: 3px; }
+    table.cross {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        font-size: clamp(8px, 0.62vw, 10px);
+    }
+    table.cross th, table.cross td {
+        padding: clamp(1px, 0.3vh, 4px) 3px;
+        text-align: right;
+        border-bottom: 1px solid rgba(214, 178, 106, 0.08);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-variant-numeric: tabular-nums;
+    }
+    table.cross th:first-child, table.cross td:first-child {
+        text-align: left;
+        width: 24%;
+    }
+    table.cross thead th {
+        color: var(--muted);
+        font-weight: 400;
+        letter-spacing: 0.3px;
+        border-bottom-color: rgba(214, 178, 106, 0.26);
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #0a201b;
+    }
+    table.cross thead th.is-peek { color: var(--cinnabar-2); }
+    table.cross tbody tr { cursor: pointer; transition: background 0.16s ease; }
+    table.cross tbody tr:hover { background: rgba(214, 178, 106, 0.07); }
+    table.cross tbody tr.is-picked { background: rgba(200, 85, 61, 0.16); }
+    table.cross tbody tr.is-picked td:first-child { color: var(--cinnabar-2); }
+    table.cross td.heat { color: var(--gold-2); }
+    table.cross td.is-zero { color: rgba(143, 163, 154, 0.28); }
+    table.cross td.is-picked-col { outline: 1px solid rgba(200, 85, 61, 0.35); outline-offset: -1px; }
+    table.cross tfoot td {
+        color: var(--gold-2);
+        border-top: 1px solid rgba(214, 178, 106, 0.28);
+        border-bottom: 0;
+        font-family: var(--serif);
+    }
+
+    /* ==================== 响应式 ==================== */
+    /* 1280×720：压缩留白与字号，保留全部区块 */
+    @media (max-width: 1320px) {
+        .grid { grid-template-columns: 196px minmax(0, 1fr) 246px; }
+    }
+    /* 800×600 等投影尺寸：隐藏右列与环形图，KPI 横排，地图与交叉表保留 */
+    @media (max-width: 980px) {
+        .grid {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: auto minmax(0, 1fr) clamp(130px, 25vh, 170px);
+            grid-template-areas: "kpis" "center" "cross";
+            gap: 5px;
+            padding: 5px 8px 7px;
+        }
+        .col-left { grid-area: kpis; display: block; min-height: 0; }
+        .kpis { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+        .kpi { min-height: 0; padding: 4px 6px; }
+        .kpi-num { font-size: clamp(15px, 2.6vw, 22px); }
+        .kpi-sub { display: none; }
+        .donut-panel { display: none; }
+        .col-right { display: none; }
+        .topbar { height: 48px; grid-template-columns: 1fr auto auto; gap: 7px; }
+        .clock { display: block; padding: 0 2px; }
+        .clock-time { font-size: 13px; letter-spacing: 1px; }
+        .clock-date { display: none; }
+        .brand-text p { display: none; }
+        .brand-text h1 { font-size: 15px; letter-spacing: 2px; }
+        .view-name { display: block; font-size: 8px; min-width: 0; }
+        .map-caption { font-size: 8px; }
+        .map-hint { font-size: 7px; }
+        .cross-body { padding: 0 6px 4px; }
+        table.cross { font-size: 8.5px; }
+        table.cross th, table.cross td { padding: 1px 3px; }
+        table.cross th:first-child, table.cross td:first-child { width: 22%; }
+    }
+    /* 375 竖屏：单列堆叠，允许纵向滚动，内部表格横向滚动 */
+    @media (max-width: 640px) {
+        body { overflow: auto; }
+        .screen { height: auto; min-height: 100vh; padding-bottom: 8px; }
+        .frame { display: none; }
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            height: auto;
+            grid-template-columns: 1fr;
+            gap: 6px;
+            padding: 8px 10px;
+            backdrop-filter: blur(6px);
+        }
+        .views { justify-self: stretch; justify-content: space-between; width: 100%; }
+        .view-tabs { flex: 1 1 auto; }
+        .view-tab { flex: 1 1 auto; padding: 4px 6px; }
+        .brand-text h1 { font-size: 16px; letter-spacing: 1.5px; }
+        .clock { display: none; }
+        .view-name { display: none; }
+        .grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 8px 8px 0;
+        }
+        .col-left { order: 1; }
+        .kpis { grid-template-columns: 1fr 1fr; }
+        .kpi { min-height: 58px; padding: 7px 9px; }
+        .kpi-num { font-size: 24px; }
+        .kpi-sub { display: block; }
+        .col-center { order: 2; height: 330px; flex: 0 0 auto; }
+        .col-right { order: 3; display: flex; }
+        .rank-panel { flex: 0 0 auto; }
+        .rank-list { flex: 0 0 auto; }
+        .rank-row { min-height: 27px; }
+        .sub-panel { flex: 0 0 auto; }
+        .sub-body { min-height: 0; }
+        .cross-panel { order: 4; height: 220px; flex: 0 0 auto; }
+        .cross-body { overflow-x: auto; }
+        table.cross { min-width: 330px; }
+        .donut-panel { display: flex; flex: 0 0 auto; height: 230px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+</style>
+</head>
+<body>
+<div class="screen">
+    <div class="frame"></div>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="seal">遗</div>
+            <div class="brand-text">
+                <h1>黑龙江非遗数据总览</h1>
+                <p>HEILONGJIANG INTANGIBLE CULTURAL HERITAGE · DATA DASHBOARD</p>
+            </div>
+        </div>
+        <div class="clock">
+            <div class="clock-time" id="clockTime">--:--:--</div>
+            <div class="clock-date" id="clockDate">----年--月--日 星期-</div>
+        </div>
+        <div class="views">
+            <div class="view-tabs" id="viewTabs">
+                <button class="view-tab is-active" data-view="0">总览</button>
+                <button class="view-tab" data-view="1">分类</button>
+                <button class="view-tab" data-view="2">地区</button>
+                <span class="view-progress"><i id="viewProgress"></i></span>
+            </div>
+            <button class="pause-btn" id="pauseBtn" title="暂停 / 继续自动轮播">Ⅱ</button>
+            <div class="view-name" id="viewName">当前视图 <b>总览</b></div>
+        </div>
+    </header>
+
+    <main class="grid">
+        <!-- 左列：指标卡 + 分类环形图 -->
+        <section class="col-left">
+            <div class="kpis">
+                <div class="kpi">
+                    <span class="kpi-label">项目总数</span>
+                    <b class="kpi-num" data-kpi="projects">0</b><span class="kpi-unit">项</span>
+                    <span class="kpi-sub">上架非遗项目</span>
+                </div>
+                <div class="kpi">
+                    <span class="kpi-label">总浏览量</span>
+                    <b class="kpi-num" data-kpi="views">0</b><span class="kpi-unit">次</span>
+                    <span class="kpi-sub">全站累计浏览</span>
+                </div>
+                <div class="kpi">
+                    <span class="kpi-label">总收藏量</span>
+                    <b class="kpi-num" data-kpi="favs">0</b><span class="kpi-unit">次</span>
+                    <span class="kpi-sub">全站累计收藏</span>
+                </div>
+                <div class="kpi is-hot">
+                    <span class="kpi-label">浏览→收藏转化率</span>
+                    <b class="kpi-num" data-kpi="conv">0</b><span class="kpi-unit">%</span>
+                    <span class="kpi-sub">收藏 / 浏览</span>
+                </div>
+            </div>
+            <div class="panel donut-panel">
+                <div class="panel-head">
+                    <div class="panel-title">分类收藏构成</div>
+                    <div class="spacer"></div>
+                    <button class="chip" id="clearCategory" style="display:none">取消分类</button>
+                </div>
+                <div class="donut-body">
+                    <div id="donutChart"></div>
+                    <div class="donut-tip">点击扇区筛选分类 · 再点一次取消</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 中区：黑龙江地图 -->
+        <section class="col-center">
+            <div class="panel map-panel">
+                <div class="panel-head">
+                    <div class="panel-title">黑龙江省 · 非遗热度分布</div>
+                    <div class="panel-sub" id="mapMetric">按浏览量着色</div>
+                    <div class="spacer"></div>
+                    <button class="chip" id="resetRegion" style="display:none">返回全省</button>
+                </div>
+                <div class="map-body">
+                    <div class="map-caption"><span class="dot"></span>发光点为有数据地市 · 点击切换明细</div>
+                    <div class="map-hint" id="mapHint">13 地市 / 5 有数据</div>
+                    <div id="mapChart"></div>
+                    <button class="chip back-province" id="backProvince">全省</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 右列：热度榜 + 次面板 -->
+        <section class="col-right">
+            <div class="panel rank-panel">
+                <div class="panel-head">
+                    <div class="panel-title" id="rankTitle">收藏热度 TOP10</div>
+                    <div class="spacer"></div>
+                    <div class="panel-sub" id="rankScope">全省</div>
+                </div>
+                <div class="rank-list" id="rankList"></div>
+            </div>
+            <div class="panel sub-panel">
+                <div class="panel-head">
+                    <div class="panel-title" id="subTitle">浏览→收藏转化率</div>
+                    <div class="spacer"></div>
+                    <div class="panel-sub" id="subHint">按转化率降序</div>
+                </div>
+                <div class="sub-body" id="subBody"></div>
+            </div>
+        </section>
+
+        <!-- 底部：交叉视图 -->
+        <section class="panel cross-panel">
+            <div class="panel-head">
+                <div class="panel-title">地区 × 分类 交叉视图</div>
+                <div class="panel-sub" id="crossHint">单位：收藏次数（全部年份）</div>
+                <div class="spacer"></div>
+                <div class="panel-sub">点击单元格 = 同时筛选地区与分类</div>
+            </div>
+            <div class="cross-body">
+                <table class="cross" id="crossTable"></table>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="/static/js/echarts.min.js"></script>
+<script>
+(function () {
+    'use strict';
+
+    /* ============================================================
+       数据快照（2026-11-18 从 HeritageDB 实取，全部年份）
+       - 项目：非遗项目 表，上架 10 条
+       - 浏览：浏览事实 SUM(浏览次数) = 3624
+       - 收藏：收藏事实 SUM(收藏次数) = 206
+       - 地区 × 分类：sp_ViewCubeAnalysis / sp_FactCubeAnalysis 的「全部年份」行
+       - 项目榜：sp_HotRanking / sp_ViewHotRanking / sp_ViewToFavoriteConversion
+       ============================================================ */
+    const CATS = ['传统技艺', '传统美术', '传统戏剧', '曲艺', '民俗'];
+    const REGIONS = ['哈尔滨市', '绥化市', '佳木斯市', '黑河市', '齐齐哈尔市', '黑龙江省'];
+    const REGION_LABEL = { '黑龙江省': '省级（未落市）' };
+
+    /* p = 项目数，v = 浏览量，f = 收藏量；数组顺序与 CATS 对齐 */
+    const MATRIX = {
+        '哈尔滨市': { p: [1, 1, 0, 0, 0], v: [300, 420, 0, 0, 0], f: [20, 25, 0, 0, 0] },
+        '绥化市':   { p: [1, 1, 1, 0, 0], v: [850, 900, 380, 0, 0], f: [44, 48, 23, 0, 0] },
+        '佳木斯市': { p: [1, 0, 0, 1, 0], v: [90, 0, 0, 85, 0], f: [5, 0, 0, 4, 0] },
+        '黑河市':   { p: [1, 0, 0, 0, 1], v: [260, 0, 0, 0, 115], f: [18, 0, 0, 0, 3] },
+        '齐齐哈尔市': { p: [0, 0, 0, 0, 0], v: [0, 0, 0, 0, 0], f: [0, 0, 0, 0, 0] },
+        '黑龙江省': { p: [0, 0, 0, 1, 0], v: [0, 4, 0, 220, 0], f: [0, 0, 0, 16, 0] }
+    };
+
+    const PROJECTS = [
+        { n: '海伦剪纸', c: '传统美术', r: '绥化市', lv: '国家级', v: 900, f: 48 },
+        { n: '绥棱黑陶制作技艺', c: '传统技艺', r: '绥化市', lv: '省级', v: 850, f: 44 },
+        { n: '方正剪纸', c: '传统美术', r: '哈尔滨市', lv: '省级', v: 420, f: 25 },
+        { n: '望奎皮影戏', c: '传统戏剧', r: '绥化市', lv: '国家级', v: 380, f: 23 },
+        { n: '秋林大列巴制作技艺', c: '传统技艺', r: '哈尔滨市', lv: '省级', v: 300, f: 20 },
+        { n: '桦树皮制作技艺（鄂伦春族桦树皮船制作）', c: '传统技艺', r: '黑河市', lv: '国家级', v: 260, f: 18 },
+        { n: '东北二人转', c: '曲艺', r: '黑龙江省', lv: '国家级', v: 220, f: 16 },
+        { n: '赫哲族鱼皮制作技艺', c: '传统技艺', r: '佳木斯市', lv: '国家级', v: 90, f: 5 },
+        { n: '赫哲族伊玛堪', c: '曲艺', r: '佳木斯市', lv: '国家级', v: 85, f: 4 },
+        { n: '鄂伦春族古伦木沓节', c: '民俗', r: '黑河市', lv: '国家级', v: 115, f: 3 }
+    ];
+
+    const CITY_CENTER = {
+        '哈尔滨市': [126.642464, 45.756967],
+        '绥化市': [126.99293, 46.637393],
+        '佳木斯市': [130.361634, 46.809606],
+        '黑河市': [127.499023, 50.249585],
+        '齐齐哈尔市': [123.95792, 47.342081]
+    };
+
+    const CAT_COLOR = ['#d9b26a', '#c8553d', '#6f9c86', '#7f93a8', '#b6a37a'];
+    /* 地市标签避让：哈尔滨在绥化西南，默认向下的长标签会互相压住 */
+    const LABEL_POS = {
+        '哈尔滨市': 'left',
+        '绥化市': 'top',
+        '佳木斯市': 'right',
+        '黑河市': 'top'
+    };
+    const VIEW_NAMES = ['总览', '分类', '地区'];
+    const VIEW_METRIC = ['按浏览量着色', '按收藏量着色', '按转化率着色'];
+    const DURATION = 9000;
+
+    const state = { region: null, category: null, view: 0 };
+
+    /* ---------------- 工具 ---------------- */
+    const $ = function (id) { return document.getElementById(id); };
+    const sum = function (arr) { return arr.reduce(function (a, b) { return a + b; }, 0); };
+    const fmt = function (n) { return Number(n).toLocaleString('en-US'); };
+    const pct = function (a, b) { return b > 0 ? (a / b * 100) : 0; };
+
+    function regionAgg(r) {
+        const row = MATRIX[r];
+        const p = sum(row.p), v = sum(row.v), f = sum(row.f);
+        return { p: p, v: v, f: f, conv: pct(f, v) };
+    }
+    /* 地图取值：选了分类时按“地区 × 分类”单元格取，保持与卡片同口径 */
+    function regionScopeAgg(r) {
+        if (!state.category) return regionAgg(r);
+        const ci = CATS.indexOf(state.category);
+        const p = MATRIX[r].p[ci], v = MATRIX[r].v[ci], f = MATRIX[r].f[ci];
+        return { p: p, v: v, f: f, conv: pct(f, v) };
+    }
+    function categoryAgg(ci) {
+        let p = 0, v = 0, f = 0;
+        REGIONS.forEach(function (r) {
+            p += MATRIX[r].p[ci]; v += MATRIX[r].v[ci]; f += MATRIX[r].f[ci];
+        });
+        return { p: p, v: v, f: f, conv: pct(f, v) };
+    }
+    function currentAgg() {
+        if (state.region && state.category) {
+            const ri = REGIONS.indexOf(state.region), ci = CATS.indexOf(state.category);
+            const p = MATRIX[state.region].p[ci], v = MATRIX[state.region].v[ci], f = MATRIX[state.region].f[ci];
+            return { p: p, v: v, f: f, conv: pct(f, v) };
+        }
+        if (state.region) return regionAgg(state.region);
+        if (state.category) return categoryAgg(CATS.indexOf(state.category));
+        return { p: 10, v: 3624, f: 206, conv: pct(206, 3624) };
+    }
+    function filteredProjects() {
+        return PROJECTS.filter(function (p) {
+            return (!state.region || p.r === state.region) && (!state.category || p.c === state.category);
+        });
+    }
+    function scopeText() {
+        const parts = [];
+        parts.push(state.region ? (REGION_LABEL[state.region] || state.region) : '全省');
+        if (state.category) parts.push(state.category);
+        return parts.join(' · ');
+    }
+    function regionLabel(r) { return REGION_LABEL[r] || r; }
+
+    /* ---------------- 指标卡数字滚动 ---------------- */
+    const kpiEls = {
+        projects: document.querySelector('[data-kpi="projects"]'),
+        views: document.querySelector('[data-kpi="views"]'),
+        favs: document.querySelector('[data-kpi="favs"]'),
+        conv: document.querySelector('[data-kpi="conv"]')
+    };
+    const kpiLast = { projects: 0, views: 0, favs: 0, conv: 0 };
+
+    function setKpi(key, target, digits) {
+        const el = kpiEls[key];
+        if (!el) return;
+        const from = kpiLast[key];
+        kpiLast[key] = target;
+        if (el._raf) cancelAnimationFrame(el._raf);
+        const t0 = performance.now();
+        const dur = 720;
+        function tick(t) {
+            const k = Math.min(1, (t - t0) / dur);
+            const e = 1 - Math.pow(1 - k, 3);
+            const val = from + (target - from) * e;
+            el.textContent = digits ? val.toFixed(digits) : fmt(Math.round(val));
+            if (k < 1) el._raf = requestAnimationFrame(tick);
+        }
+        el._raf = requestAnimationFrame(tick);
+    }
+    function renderKpis() {
+        const a = currentAgg();
+        setKpi('projects', a.p, 0);
+        setKpi('views', a.v, 0);
+        setKpi('favs', a.f, 0);
+        setKpi('conv', a.conv, 2);
+    }
+
+    /* ---------------- 左列：分类环形图 ---------------- */
+    let donut = null;
+    function ensureDonut() {
+        const box = $('donutChart');
+        if (!box || box.offsetWidth === 0) return false;
+        if (!donut) donut = echarts.init(box);
+        return true;
+    }
+    function renderDonut() {
+        if (!ensureDonut()) return;
+        const vals = CATS.map(function (c, i) {
+            if (state.region) return MATRIX[state.region].f[i];
+            return sum(REGIONS.map(function (r) { return MATRIX[r].f[i]; }));
+        });
+        const total = sum(vals);
+        donut.setOption({
+            animationDuration: 600,
+            title: {
+                text: fmt(total),
+                subtext: '收藏总量',
+                left: '28%',
+                top: '39%',
+                textAlign: 'center',
+                textStyle: { color: '#f3dda6', fontFamily: 'STKaiti, KaiTi, serif', fontSize: 20, fontWeight: 400 },
+                subtextStyle: { color: '#637a72', fontSize: 9 }
+            },
+            tooltip: {
+                trigger: 'item',
+                backgroundColor: 'rgba(5,17,15,.94)',
+                borderColor: 'rgba(214,178,106,.4)',
+                textStyle: { color: '#e9e2d0', fontSize: 11 },
+                formatter: function (p) {
+                    return p.name + '<br/>收藏 ' + p.value + ' 次（' + p.percent + '%）';
+                }
+            },
+            legend: {
+                orient: 'vertical',
+                right: 2,
+                top: 'middle',
+                itemWidth: 6,
+                itemHeight: 6,
+                itemGap: 5,
+                textStyle: { color: '#8fa39a', fontSize: 8 },
+                formatter: function (name) {
+                    return name.length > 4 ? name.slice(0, 4) : name;
+                }
+            },
+            series: [{
+                type: 'pie',
+                radius: ['42%', '60%'],
+                center: ['30%', '50%'],
+                avoidLabelOverlap: true,
+                itemStyle: { borderColor: '#071914', borderWidth: 1 },
+                label: { show: false },
+                emphasis: {
+                    scale: true,
+                    scaleSize: 5,
+                    label: { show: false },
+                    itemStyle: { shadowBlur: 16, shadowColor: 'rgba(226,104,76,.5)' }
+                },
+                data: vals.map(function (v, i) {
+                    const dim = state.category && state.category !== CATS[i];
+                    return {
+                        name: CATS[i],
+                        value: v,
+                        itemStyle: { color: CAT_COLOR[i], opacity: dim ? 0.28 : 1 }
+                    };
+                })
+            }]
+        }, true);
+    }
+    if (donut) donut.on('click', function () {});
+    function bindDonut() {
+        if (!donut) return;
+        donut.off('click');
+        donut.on('click', function (p) { toggleCategory(p.name); });
+    }
+
+    /* ---------------- 中区：地图 ---------------- */
+    let mapChart = null;
+    let mapReady = false;
+
+    function metricOf(reg) {
+        if (state.view === 0) return reg.v;
+        if (state.view === 1) return reg.f;
+        return reg.conv;
+    }
+    function initMap(geo) {
+        echarts.registerMap('heilongjiang', geo);
+        const box = $('mapChart');
+        mapChart = echarts.init(box);
+        mapReady = true;
+        mapChart.on('click', function (p) {
+            if (p.name && MATRIX[p.name] !== undefined) selectRegion(p.name);
+        });
+        renderMap();
+    }
+    function renderMap() {
+        if (!mapReady) return;
+        const cities = REGIONS.filter(function (r) { return r !== '黑龙江省'; });
+        const maxV = Math.max(1, Math.max.apply(null, cities.map(function (r) {
+            return metricOf(regionScopeAgg(r));
+        })));
+        const data = cities.map(function (r) {
+            const a = regionScopeAgg(r);
+            const val = metricOf(a);
+            const picked = state.region === r;
+            return {
+                name: r,
+                value: val,
+                raw: a,
+                itemStyle: picked
+                    ? { areaColor: 'rgba(200,85,61,.62)', borderColor: '#f3dda6', borderWidth: 1.4 }
+                    : undefined
+            };
+        });
+        const unit = state.view === 2 ? '%' : (state.view === 1 ? '次收藏' : '次浏览');
+        const compactMap = window.innerWidth <= 980;
+        const glow = cities.filter(function (r) {
+            const a = regionScopeAgg(r);
+            return a.p > 0 || a.v > 0;
+        }).map(function (r) {
+            const a = regionScopeAgg(r);
+            return {
+                name: r,
+                value: CITY_CENTER[r].concat(metricOf(a)),
+                raw: a,
+                symbolSize: state.view === 2 ? 5 + a.conv * 0.9 : 5 + Math.sqrt(metricOf(a)) * 0.28,
+                label: {
+                    show: true,
+                    position: LABEL_POS[r] || 'bottom',
+                    distance: compactMap ? 4 : 3,
+                    color: '#ffe9b8',
+                    fontSize: compactMap ? 10 : 9,
+                    fontWeight: compactMap ? 'bold' : 'normal',
+                    textBorderColor: 'rgba(0,0,0,.85)',
+                    textBorderWidth: compactMap ? 2 : 1.5,
+                    fontFamily: 'STKaiti, KaiTi, serif',
+                    formatter: function (p) {
+                        const short = p.name.replace('市', '');
+                        return compactMap ? short : short + ' ' + fmt(metricOf(p.data.raw)) + unit;
+                    }
+                }
+            };
+        });
+
+        mapChart.setOption({
+            animationDuration: 500,
+            backgroundColor: 'transparent',
+            tooltip: {
+                trigger: 'item',
+                backgroundColor: 'rgba(5,17,15,.94)',
+                borderColor: 'rgba(214,178,106,.4)',
+                textStyle: { color: '#e9e2d0', fontSize: 11 },
+                formatter: function (p) {
+                    const a = p.data && p.data.raw;
+                    if (!a) return p.name + '<br/>暂无数据';
+                    return '<b style="color:#f3dda6">' + p.name
+                        + (state.category ? ' · ' + state.category : '') + '</b><br/>'
+                        + '项目 ' + a.p + ' 项<br/>'
+                        + '浏览 ' + fmt(a.v) + ' 次<br/>'
+                        + '收藏 ' + fmt(a.f) + ' 次<br/>'
+                        + '转化率 ' + a.conv.toFixed(2) + '%';
+                }
+            },
+            geo: {
+                map: 'heilongjiang',
+                roam: false,
+                layoutCenter: ['50%', '52%'],
+                layoutSize: '104%',
+                itemStyle: {
+                    areaColor: '#0a211c',
+                    borderColor: 'rgba(214,178,106,.32)',
+                    borderWidth: 0.8,
+                    shadowColor: 'rgba(0,0,0,.55)',
+                    shadowBlur: 14,
+                    shadowOffsetY: 4
+                },
+                emphasis: {
+                    itemStyle: { areaColor: 'rgba(111,156,134,.32)' },
+                    label: { show: true, color: '#fff6dd', fontSize: 11 }
+                },
+                select: { disabled: true },
+                label: { show: false },
+                z: 1
+            },
+            visualMap: {
+                show: true,
+                type: 'continuous',
+                min: 0,
+                max: maxV,
+                left: 8,
+                bottom: 14,
+                itemWidth: 8,
+                itemHeight: 76,
+                calculable: false,
+                text: ['高', '低'],
+                textStyle: { color: '#637a72', fontSize: 9 },
+                inRange: { color: ['#0b211c', '#174034', '#5c5733', '#b48c4d', '#e2684c'] }
+            },
+            series: [
+                {
+                    name: '非遗热度',
+                    type: 'map',
+                    map: 'heilongjiang',
+                    geoIndex: 0,
+                    selectedMode: false,
+                    data: data,
+                    label: {
+                        show: true,
+                        color: 'rgba(233,226,208,.78)',
+                        fontSize: 9,
+                        fontFamily: 'STKaiti, KaiTi, serif',
+                        formatter: function (p) {
+                            const a = p.data && p.data.raw;
+                            return a && (a.p > 0) ? p.name.replace('市', '') : '';
+                        }
+                    },
+                    emphasis: {
+                        label: { show: true, color: '#fff6dd', fontSize: 10 }
+                    },
+                    z: 2
+                },
+                {
+                    name: '数据点',
+                    type: 'effectScatter',
+                    coordinateSystem: 'geo',
+                    data: glow,
+                    symbolSize: function (val) { return Math.max(4, Math.min(13, val[2] * 0.1 + 4)); },
+                    showEffectOn: 'render',
+                    rippleEffect: { brushType: 'stroke', scale: 3.4, period: 3.6 },
+                    itemStyle: {
+                        color: '#e2684c',
+                        shadowBlur: 12,
+                        shadowColor: 'rgba(226,104,76,.9)'
+                    },
+                    label: {
+                        show: true,
+                        distance: 3,
+                        color: '#f3dda6',
+                        fontSize: compactMap ? 8 : 9,
+                        fontFamily: 'STKaiti, KaiTi, serif',
+                        formatter: function (p) {
+                            var short = p.name.replace('市', '');
+                            return compactMap ? short : short + ' ' + fmt(metricOf(p.data.raw)) + unit;
+                        }
+                    },
+                    z: 3
+                }
+            ]
+        }, true);
+
+        $('mapMetric').textContent = VIEW_METRIC[state.view];
+        const active = cities.filter(function (r) { return regionScopeAgg(r).p > 0; }).length;
+        $('mapHint').textContent = '13 地市 / ' + active + ' 有数据';
+    }
+
+    /* ---------------- 右列：TOP10 ---------------- */
+    function renderRank() {
+        const list = filteredProjects().slice().sort(function (a, b) { return b.f - a.f; });
+        const wrap = $('rankList');
+        $('rankScope').textContent = scopeText();
+        if (!list.length) {
+            wrap.innerHTML = '<div class="empty-tip">当前筛选暂无项目</div>';
+            return;
+        }
+        const max = Math.max.apply(null, list.map(function (p) { return p.f; })) || 1;
+        let html = '';
+        list.forEach(function (p, i) {
+            html += '<div class="rank-row' + (i === 0 ? ' is-top' : '') + '" data-region="' + p.r + '" title="' + p.n + ' · 浏览 ' + p.v + ' / 收藏 ' + p.f + '">'
+                + '<span class="rank-badge">' + (i + 1) + '</span>'
+                + '<span class="rank-name">' + p.n
+                + '<span class="rank-meta">' + p.c + ' · ' + regionLabel(p.r) + ' · ' + p.lv + '</span></span>'
+                + '<span class="rank-bar-wrap"><span class="rank-bar"><i data-w="' + (p.f / max * 100).toFixed(1) + '"></i></span>'
+                + '<span class="rank-val">' + p.f + '</span></span>'
+                + '</div>';
+        });
+        wrap.innerHTML = html;
+        requestAnimationFrame(function () {
+            wrap.querySelectorAll('.rank-bar i').forEach(function (bar) {
+                bar.style.width = bar.getAttribute('data-w') + '%';
+            });
+        });
+    }
+
+    /* ---------------- 右列：随视图切换的次面板 ---------------- */
+    function renderSub() {
+        const body = $('subBody');
+        const title = $('subTitle');
+        const hint = $('subHint');
+        const list = filteredProjects();
+        let html = '';
+
+        if (state.view === 0) {
+            title.textContent = '浏览→收藏转化率';
+            hint.textContent = '按转化率降序';
+            const rows = list.slice().sort(function (a, b) { return pct(b.f, b.v) - pct(a.f, a.v); });
+            const max = Math.max.apply(null, rows.map(function (p) { return pct(p.f, p.v); }).concat([1]));
+            if (!rows.length) { body.innerHTML = '<div class="empty-tip">当前筛选暂无项目</div>'; return; }
+            rows.forEach(function (p) {
+                const c = pct(p.f, p.v);
+                html += '<div class="sub-row" data-region="' + p.r + '">'
+                    + '<span class="sub-label" title="' + p.n + '">' + p.n + '</span>'
+                    + '<span class="sub-bar"><i data-w="' + (c / max * 100).toFixed(1) + '"></i></span>'
+                    + '<span class="sub-val">' + c.toFixed(2) + '%</span></div>';
+            });
+            body.innerHTML = html;
+        } else if (state.view === 1) {
+            title.textContent = '分类构成';
+            hint.textContent = '横条=浏览量 · 数字=收藏量';
+            const vals = CATS.map(function (c, i) {
+                const a = state.region
+                    ? { v: MATRIX[state.region].v[i], f: MATRIX[state.region].f[i], p: MATRIX[state.region].p[i] }
+                    : { v: sum(REGIONS.map(function (r) { return MATRIX[r].v[i]; })),
+                        f: sum(REGIONS.map(function (r) { return MATRIX[r].f[i]; })),
+                        p: sum(REGIONS.map(function (r) { return MATRIX[r].p[i]; })) };
+                return { name: c, v: a.v, f: a.f, p: a.p };
+            });
+            const max = Math.max.apply(null, vals.map(function (x) { return x.v; }).concat([1]));
+            vals.forEach(function (x) {
+                html += '<div class="sub-row' + (state.category === x.name ? ' is-picked' : '') + '" data-cat="' + x.name + '">'
+                    + '<span class="sub-label">' + x.name + '</span>'
+                    + '<span class="sub-bar"><i data-w="' + (x.v / max * 100).toFixed(1) + '"></i></span>'
+                    + '<span class="sub-val">' + x.f + '</span></div>';
+            });
+            html += '<div class="sub-note">共 ' + vals.reduce(function (s, x) { return s + x.p; }, 0) + ' 个项目 · 点击分类可筛选</div>';
+            body.innerHTML = html;
+        } else {
+            title.textContent = '地区热度排行';
+            hint.textContent = '横条=浏览量 · 数字=收藏量';
+            const vals = REGIONS.map(function (r) {
+                const a = regionAgg(r);
+                return { name: r, v: a.v, f: a.f, p: a.p };
+            }).sort(function (a, b) { return b.v - a.v; });
+            const max = Math.max.apply(null, vals.map(function (x) { return x.v; }).concat([1]));
+            vals.forEach(function (x) {
+                html += '<div class="sub-row' + (state.region === x.name ? ' is-picked' : '') + '" data-region="' + x.name + '">'
+                    + '<span class="sub-label">' + regionLabel(x.name) + '</span>'
+                    + '<span class="sub-bar"><i data-w="' + (x.v / max * 100).toFixed(1) + '"></i></span>'
+                    + '<span class="sub-val">' + x.f + '</span></div>';
+            });
+            body.innerHTML = html;
+        }
+        requestAnimationFrame(function () {
+            body.querySelectorAll('.sub-bar i').forEach(function (bar) {
+                bar.style.width = bar.getAttribute('data-w') + '%';
+            });
+        });
+    }
+
+    /* ---------------- 底部：交叉表 ---------------- */
+    function renderCross() {
+        const table = $('crossTable');
+        let html = '<thead><tr><th>地区</th>';
+        CATS.forEach(function (c) {
+            html += '<th data-cat="' + c + '" class="' + (state.category === c ? 'is-peek' : '') + '">' + c + '</th>';
+        });
+        html += '<th>合计</th></tr></thead><tbody>';
+
+        const colMax = CATS.map(function (c, i) {
+            return Math.max.apply(null, REGIONS.map(function (r) { return MATRIX[r].f[i]; }).concat([1]));
+        });
+
+        REGIONS.forEach(function (r) {
+            const row = MATRIX[r];
+            html += '<tr data-region="' + r + '" class="' + (state.region === r ? 'is-picked' : '') + '">'
+                + '<td title="' + r + '">' + regionLabel(r) + '</td>';
+            row.f.forEach(function (v, i) {
+                const alpha = v === 0 ? 0 : Math.min(0.22, 0.05 + v / colMax[i] * 0.2);
+                html += '<td data-region="' + r + '" data-cat="' + CATS[i] + '"'
+                    + ' class="' + (v === 0 ? 'is-zero' : 'heat') + (state.category === CATS[i] ? ' is-picked-col' : '') + '"'
+                    + ' style="background:rgba(217,178,106,' + alpha.toFixed(3) + ')">' + v + '</td>';
+            });
+            html += '<td>' + sum(row.f) + '</td></tr>';
+        });
+        html += '</tbody><tfoot><tr><td>合计</td>';
+        CATS.forEach(function (c, i) {
+            html += '<td>' + sum(REGIONS.map(function (r) { return MATRIX[r].f[i]; })) + '</td>';
+        });
+        html += '<td>206</td></tr></tfoot>';
+        table.innerHTML = html;
+    }
+
+    /* ---------------- 交互 ---------------- */
+    let mapSelectTimer = null;
+
+    function selectRegion(name) {
+        state.region = (state.region === name) ? null : name;
+        renderAll();
+    }
+    function toggleCategory(name) {
+        state.category = (state.category === name) ? null : name;
+        renderAll();
+    }
+    function resetRegion() {
+        state.region = null;
+        renderAll();
+    }
+    function resetCategory() {
+        state.category = null;
+        renderAll();
+    }
+    function renderScopeChips() {
+        $('resetRegion').style.display = state.region ? 'block' : 'none';
+        $('clearCategory').style.display = state.category ? 'block' : 'none';
+        $('backProvince').classList.toggle('is-on', !!state.region);
+    }
+
+    function renderAll() {
+        renderKpis();
+        renderDonut();
+        bindDonut();
+        renderMap();
+        renderRank();
+        renderSub();
+        renderCross();
+        renderScopeChips();
+    }
+
+    /* ---------------- 视图轮播 ---------------- */
+    let running = true;
+    let userPaused = false;
+    let hovering = false;
+    let remain = DURATION;
+    let startedAt = 0;
+    let timer = null;
+    const progressEl = $('viewProgress');
+
+    function arm(ms) {
+        clearTimeout(timer);
+        progressEl.style.animation = 'none';
+        void progressEl.offsetWidth;
+        progressEl.style.animation = 'progressFill ' + ms + 'ms linear forwards';
+        startedAt = performance.now();
+        remain = ms;
+        const shouldPause = userPaused || hovering;
+        running = !shouldPause;
+        progressEl.style.animationPlayState = shouldPause ? 'paused' : 'running';
+        if (!shouldPause) {
+            timer = setTimeout(function () { setView((state.view + 1) % 3, true); }, ms);
+        }
+    }
+    function doPause() {
+        if (!running) return;
+        running = false;
+        clearTimeout(timer);
+        remain -= performance.now() - startedAt;
+        if (remain < 500) remain = 500;
+        progressEl.style.animationPlayState = 'paused';
+    }
+    function doResume() {
+        if (running) return;
+        running = true;
+        progressEl.style.animationPlayState = 'running';
+        startedAt = performance.now();
+        timer = setTimeout(function () { setView((state.view + 1) % 3, true); }, remain);
+    }
+    function syncPause() {
+        if (userPaused || hovering) doPause();
+        else doResume();
+    }
+    function setView(i, restart) {
+        state.view = ((i % 3) + 3) % 3;
+        document.querySelectorAll('.view-tab').forEach(function (btn) {
+            btn.classList.toggle('is-active', Number(btn.dataset.view) === state.view);
+        });
+        $('viewName').innerHTML = '当前视图 <b>' + VIEW_NAMES[state.view] + '</b>';
+        renderMap();
+        renderSub();
+        if (restart !== false) arm(DURATION);
+    }
+
+    /* ---------------- 时钟 ---------------- */
+    const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
+    function tickClock() {
+        const d = new Date();
+        const pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+        $('clockTime').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+        $('clockDate').textContent = d.getFullYear() + '年' + pad(d.getMonth() + 1) + '月' + pad(d.getDate())
+            + '日 星期' + WEEK[d.getDay()];
+    }
+
+    /* ---------------- 事件绑定 ---------------- */
+    document.querySelectorAll('.view-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            setView(Number(btn.dataset.view), true);
+        });
+    });
+    $('pauseBtn').addEventListener('click', function () {
+        userPaused = !userPaused;
+        $('pauseBtn').textContent = userPaused ? '▶' : 'Ⅱ';
+        $('pauseBtn').title = userPaused ? '继续自动轮播' : '暂停自动轮播';
+        syncPause();
+    });
+    $('viewTabs').addEventListener('mouseenter', function () { hovering = true; syncPause(); });
+    $('viewTabs').addEventListener('mouseleave', function () { hovering = false; syncPause(); });
+
+    $('resetRegion').addEventListener('click', resetRegion);
+    $('clearCategory').addEventListener('click', resetCategory);
+    $('backProvince').addEventListener('click', resetRegion);
+
+    $('rankList').addEventListener('click', function (e) {
+        const row = e.target.closest('.rank-row');
+        if (row) selectRegion(row.dataset.region);
+    });
+    $('subBody').addEventListener('click', function (e) {
+        const row = e.target.closest('.sub-row');
+        if (!row) return;
+        if (row.dataset.cat) toggleCategory(row.dataset.cat);
+        else if (row.dataset.region) selectRegion(row.dataset.region);
+    });
+    $('crossTable').addEventListener('click', function (e) {
+        const cell = e.target.closest('td, th');
+        if (!cell) return;
+        const tr = cell.closest('tr');
+        const region = cell.dataset.region || (tr && tr.dataset.region);
+        const cat = cell.dataset.cat;
+        if (cat && region) {
+            if (state.region === region && state.category === cat) {
+                state.region = null; state.category = null;
+            } else {
+                state.region = region; state.category = cat;
+            }
+            renderAll();
+        } else if (cat) {
+            toggleCategory(cat);
+        } else if (region) {
+            selectRegion(region);
+        }
+    });
+
+    let rzTimer = null;
+    window.addEventListener('resize', function () {
+        if (!donut) { renderDonut(); bindDonut(); }
+        if (mapChart) mapChart.resize();
+        if (donut) donut.resize();
+        clearTimeout(rzTimer);
+        rzTimer = setTimeout(function () { if (mapReady) renderMap(); }, 160);
+    });
+
+    /* ---------------- 启动 ---------------- */
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    renderKpis();
+    renderRank();
+    renderSub();
+    renderCross();
+    renderScopeChips();
+    renderDonut();
+    bindDonut();
+
+    // 唯一的一次本地静态请求：地图边界 GeoJSON（页面内图表数据全部写死）
+    fetch('/static/js/map/heilongjiang.json')
+        .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+        })
+        .then(function (geo) {
+            initMap(geo);
+            renderMap();
+        })
+        .catch(function (err) {
+            $('mapHint').textContent = '地图资源加载失败：' + err.message;
+            $('mapChart').innerHTML = '<div class="empty-tip" style="height:100%">地图边界加载失败</div>';
+        });
+
+    setTimeout(function () {
+        if (donut) donut.resize();
+        if (mapChart) mapChart.resize();
+    }, 120);
+
+    setView(0, true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<mxfile host="Electron">
+  <diagram name="第 1 页" id="Lm1tcH_jE8LjqXnx-Ecj">
+    <mxGraphModel dx="1320" dy="629" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-10" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-11" connectable="0" parent="KcUU-JgpF8ARu3pcXXAP-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="浏览请求&lt;div&gt;收藏/取消收藏操作&lt;/div&gt;&lt;div&gt;登录/注册信息&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0844" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-14" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-15" connectable="0" parent="KcUU-JgpF8ARu3pcXXAP-14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="搜索/筛选条件" vertex="1">
+          <mxGeometry relative="1" x="-0.0178" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-1" parent="1" style="html=1;dashed=0;whiteSpace=wrap;" value="普通用户" vertex="1">
+          <mxGeometry height="50" width="100" x="80" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="7wOnaf1eCeOFImU0fWQS-3" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7wOnaf1eCeOFImU0fWQS-4" connectable="0" parent="7wOnaf1eCeOFImU0fWQS-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="管理操作请求&lt;div&gt;（增删改查非遗/分类/&lt;/div&gt;&lt;div&gt;地区/传承人/用户）&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.3747" as="geometry">
+            <mxPoint y="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hxX77zOvx96MljaFitA9-11" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="hxX77zOvx96MljaFitA9-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hxX77zOvx96MljaFitA9-12" connectable="0" parent="hxX77zOvx96MljaFitA9-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="查看分析结果请求" vertex="1">
+          <mxGeometry relative="1" x="-0.1809" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NOwS0MY6to9B7nCic4zu-1" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="460" />
+              <mxPoint x="350" y="460" />
+              <mxPoint x="350" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NOwS0MY6to9B7nCic4zu-2" connectable="0" parent="NOwS0MY6to9B7nCic4zu-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="登录信息" vertex="1">
+          <mxGeometry relative="1" x="-0.3923" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-2" parent="1" style="html=1;dashed=0;whiteSpace=wrap;" value="管理员" vertex="1">
+          <mxGeometry height="50" width="100" x="520" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-12" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="255" y="280" />
+              <mxPoint x="155" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-13" connectable="0" parent="KcUU-JgpF8ARu3pcXXAP-12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="非遗列表/详情&lt;div&gt;收藏结果&lt;/div&gt;&lt;div&gt;登录/注册结果&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.1838" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-18" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;" target="KcUU-JgpF8ARu3pcXXAP-3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="207.5" />
+              <mxPoint x="360" y="150" />
+              <mxPoint x="255" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-19" connectable="0" parent="KcUU-JgpF8ARu3pcXXAP-18" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="非遗项目数据" vertex="1">
+          <mxGeometry relative="1" x="-0.5811" as="geometry">
+            <mxPoint x="20" y="-31" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-20" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=1;entryY=1;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="280" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-21" connectable="0" parent="KcUU-JgpF8ARu3pcXXAP-20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="分类数据" vertex="1">
+          <mxGeometry relative="1" x="-0.3547" y="-1" as="geometry">
+            <mxPoint x="-37" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-22" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="340" y="257.5" />
+              <mxPoint x="340" y="215" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-23" connectable="0" parent="KcUU-JgpF8ARu3pcXXAP-22" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="地区数据" vertex="1">
+          <mxGeometry relative="1" x="-0.0219" y="-1" as="geometry">
+            <mxPoint y="-24" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hxX77zOvx96MljaFitA9-4" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="hxX77zOvx96MljaFitA9-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="296.83" y="107.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hxX77zOvx96MljaFitA9-5" connectable="0" parent="hxX77zOvx96MljaFitA9-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="登录结果" vertex="1">
+          <mxGeometry relative="1" x="0.1144" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NOwS0MY6to9B7nCic4zu-3" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="215" />
+              <mxPoint x="360" y="480" />
+              <mxPoint x="470" y="480" />
+              <mxPoint x="470" y="547.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NOwS0MY6to9B7nCic4zu-4" connectable="0" parent="NOwS0MY6to9B7nCic4zu-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="登录结果" vertex="1">
+          <mxGeometry relative="1" x="0.3882" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-3" parent="1" style="shape=ellipse;html=1;dashed=0;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="1.0&lt;div&gt;&lt;div&gt;非遗项目浏览与收藏&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="90" x="220" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-16" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="KcUU-JgpF8ARu3pcXXAP-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-17" connectable="0" parent="KcUU-JgpF8ARu3pcXXAP-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="搜索结果" vertex="1">
+          <mxGeometry relative="1" x="0.4125" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-24" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="215.03" />
+              <mxPoint x="370" y="393.17" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-25" connectable="0" parent="KcUU-JgpF8ARu3pcXXAP-24" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="非遗项目数据" vertex="1">
+          <mxGeometry relative="1" x="-0.8187" y="2" as="geometry">
+            <mxPoint x="6" y="23" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-26" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="315" />
+              <mxPoint x="380" y="425" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-27" connectable="0" parent="KcUU-JgpF8ARu3pcXXAP-26" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="分类数据" vertex="1">
+          <mxGeometry relative="1" x="-0.6261" y="3" as="geometry">
+            <mxPoint x="7" y="78" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-29" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=1;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="340" y="265" />
+              <mxPoint x="340" y="456.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-30" connectable="0" parent="KcUU-JgpF8ARu3pcXXAP-29" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="地区数据" vertex="1">
+          <mxGeometry relative="1" x="-0.744" y="1" as="geometry">
+            <mxPoint x="15" y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hxX77zOvx96MljaFitA9-8" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;" target="hxX77zOvx96MljaFitA9-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="314" y="456.83" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hxX77zOvx96MljaFitA9-9" connectable="0" parent="hxX77zOvx96MljaFitA9-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="申报结果&lt;div&gt;本人项目列表&lt;/div&gt;&lt;div&gt;审核状态通知&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.2228" y="2" as="geometry">
+            <mxPoint x="2" y="13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-4" parent="1" style="shape=ellipse;html=1;dashed=0;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="2.0&lt;div&gt;搜索与筛选&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="90" x="220" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-33" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="400" />
+              <mxPoint x="480" y="535" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-34" connectable="0" parent="KcUU-JgpF8ARu3pcXXAP-33" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="管理结果" vertex="1">
+          <mxGeometry relative="1" x="-0.1852" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-37" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="350" />
+              <mxPoint x="538.21" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-38" connectable="0" parent="KcUU-JgpF8ARu3pcXXAP-37" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="分类数据" vertex="1">
+          <mxGeometry relative="1" x="0.3552" y="-2" as="geometry">
+            <mxPoint x="-32" y="-2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-39" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="KcUU-JgpF8ARu3pcXXAP-5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="290" />
+              <mxPoint x="530" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-40" connectable="0" parent="KcUU-JgpF8ARu3pcXXAP-39" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="地区数据" vertex="1">
+          <mxGeometry relative="1" x="0.1383" y="-3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-41" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="637.5" y="395" />
+              <mxPoint x="637.5" y="485" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-42" connectable="0" parent="KcUU-JgpF8ARu3pcXXAP-41" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="管理员账号更新" vertex="1">
+          <mxGeometry relative="1" x="-0.2007" y="1" as="geometry">
+            <mxPoint x="22" y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7wOnaf1eCeOFImU0fWQS-7" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=1;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="363.17" />
+              <mxPoint x="600" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7wOnaf1eCeOFImU0fWQS-8" connectable="0" parent="7wOnaf1eCeOFImU0fWQS-7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="非遗项目更新" vertex="1">
+          <mxGeometry relative="1" x="0.269" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7wOnaf1eCeOFImU0fWQS-9" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="390" y="395.03" />
+              <mxPoint x="390" y="290" />
+              <mxPoint x="425.03" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7wOnaf1eCeOFImU0fWQS-10" connectable="0" parent="7wOnaf1eCeOFImU0fWQS-9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="地区更新" vertex="1">
+          <mxGeometry relative="1" x="-0.2708" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7wOnaf1eCeOFImU0fWQS-11" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="425.03" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7wOnaf1eCeOFImU0fWQS-12" connectable="0" parent="7wOnaf1eCeOFImU0fWQS-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="分类更新" vertex="1">
+          <mxGeometry relative="1" x="0.5729" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-5" parent="1" style="shape=ellipse;html=1;dashed=0;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="4.0&lt;div&gt;后台管理&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="90" x="525" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-6" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="非遗项目数据" vertex="1">
+          <mxGeometry height="30" width="100" x="400" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-7" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="分类信息" vertex="1">
+          <mxGeometry height="30" width="100" x="400" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-8" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="地区信息" vertex="1">
+          <mxGeometry height="30" width="100" x="400" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="7wOnaf1eCeOFImU0fWQS-13" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0.986;entryY=0.346;entryDx=0;entryDy=0;entryPerimeter=0;" target="KcUU-JgpF8ARu3pcXXAP-5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="477.52" />
+              <mxPoint x="650" y="381.17" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7wOnaf1eCeOFImU0fWQS-14" connectable="0" parent="7wOnaf1eCeOFImU0fWQS-13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="管理员账号数据" vertex="1">
+          <mxGeometry relative="1" x="0.4711" as="geometry">
+            <mxPoint x="20" y="-3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-9" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="管理员信息" vertex="1">
+          <mxGeometry height="30" width="100" x="660" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-35" edge="1" parent="1" source="KcUU-JgpF8ARu3pcXXAP-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="240" />
+              <mxPoint x="570" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KcUU-JgpF8ARu3pcXXAP-36" connectable="0" parent="KcUU-JgpF8ARu3pcXXAP-35" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="非遗项目数据" vertex="1">
+          <mxGeometry relative="1" x="0.1572" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hxX77zOvx96MljaFitA9-2" edge="1" parent="1" source="hxX77zOvx96MljaFitA9-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hxX77zOvx96MljaFitA9-3" connectable="0" parent="hxX77zOvx96MljaFitA9-2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="登录信息" vertex="1">
+          <mxGeometry relative="1" x="-0.3208" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hxX77zOvx96MljaFitA9-6" edge="1" parent="1" source="hxX77zOvx96MljaFitA9-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.164;exitY=0.989;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitPerimeter=0;" target="KcUU-JgpF8ARu3pcXXAP-4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="332.17" y="119.5" />
+              <mxPoint x="330" y="120" />
+              <mxPoint x="330" y="490" />
+              <mxPoint x="265" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hxX77zOvx96MljaFitA9-7" connectable="0" parent="hxX77zOvx96MljaFitA9-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="申报请求（申报非遗项目）&lt;div&gt;管理本人信息&lt;/div&gt;&lt;div&gt;查看审核状态&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.762" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hxX77zOvx96MljaFitA9-1" parent="1" style="html=1;dashed=0;whiteSpace=wrap;" value="传承人" vertex="1">
+          <mxGeometry height="50" width="100" x="314" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="hxX77zOvx96MljaFitA9-13" edge="1" parent="1" source="hxX77zOvx96MljaFitA9-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="KcUU-JgpF8ARu3pcXXAP-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hxX77zOvx96MljaFitA9-14" connectable="0" parent="hxX77zOvx96MljaFitA9-13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="分析报表/图表" vertex="1">
+          <mxGeometry relative="1" x="-0.0632" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hxX77zOvx96MljaFitA9-10" parent="1" style="shape=ellipse;html=1;dashed=0;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="3.0&lt;div&gt;数据仓库多维分析&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="90" x="369" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="NOwS0MY6to9B7nCic4zu-5" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="用户数据" vertex="1">
+          <mxGeometry height="30" width="100" x="460" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="NOwS0MY6to9B7nCic4zu-6" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="传承人信息" vertex="1">
+          <mxGeometry height="30" width="100" x="460" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="NOwS0MY6to9B7nCic4zu-7" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="收藏数据" vertex="1">
+          <mxGeometry height="30" width="100" x="590" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="NOwS0MY6to9B7nCic4zu-8" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="事实表" vertex="1">
+          <mxGeometry height="30" width="100" x="590" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="NOwS0MY6to9B7nCic4zu-9" parent="1" style="html=1;dashed=0;whiteSpace=wrap;shape=partialRectangle;right=0;" value="维度表" vertex="1">
+          <mxGeometry height="30" width="100" x="660" y="200" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

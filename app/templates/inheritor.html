@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>传承人工作台 - 非遗保护平台</title>
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/theme.css" rel="stylesheet">
+    <style>
+        body { background: #faf6ee; }
+        .sidebar {
+            background: var(--ink);
+            min-height: calc(100vh - 56px);
+            padding: 0;
+        }
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.85);
+            padding: 14px 20px;
+            border-radius: 0;
+            cursor: pointer;
+            border-left: 4px solid transparent;
+            transition: all 0.2s;
+        }
+        .sidebar .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        .sidebar .nav-link.active {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border-left-color: #ffd700;
+        }
+        .main-content { padding: 20px; }
+        .card-dashboard {
+            border-radius: var(--radius-card);
+            border: 1px solid rgba(120, 80, 30, 0.10);
+            box-shadow: 0 2px 6px rgba(120, 80, 30, 0.06);
+        }
+        .icon-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .modal-content { border-radius: 10px; }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        /* v-cloak：Vue 挂载前隐藏模板，防止模板语法闪现 */
+        [v-cloak] { display: none !important; }
+    </style>
+</head>
+<body>
+        <noscript>
+        <div style="padding:40px;text-align:center;background:#fff3cd;color:#856404;">
+            <h2>⚠️ JavaScript 未启用</h2>
+            <p>本平台需要启用 JavaScript 才能正常运行。</p>
+            <p>如果您使用360浏览器，请切换到「极速模式」（点击地址栏右侧闪电图标）。</p>
+            <p>如果使用IE浏览器，请改用Chrome、Edge、Firefox等现代浏览器。</p>
+        </div>
+    </noscript>
+    <div id="app" v-cloak>
+{% raw %}
+        <!-- 顶部导航 -->
+        <nav class="navbar navbar-dark" style="background: linear-gradient(90deg, var(--brand), var(--brand-dark));">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/">🏮 非遗保护平台 · 传承人工作台</a>
+                <div class="ms-auto">
+                    <a href="/" class="btn btn-outline-light me-2">返回前台</a>
+                    <span class="text-white me-3">👤 {{ user ? user.username : '' }}（传承人）</span>
+                    <button class="btn btn-outline-light" @click="logout">退出</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container-fluid">
+            <div class="row">
+                <!-- 侧边栏 -->
+                <div class="col-md-2 sidebar">
+                    <nav class="nav flex-column">
+                        <a class="nav-link" :class="{active: currentTab==='dashboard'}"
+                           @click="switchTab('dashboard')">
+                            🏠 工作台
+                        </a>
+                        <a class="nav-link" :class="{active: currentTab==='projects'}"
+                           @click="switchTab('projects')">
+                            📝 我的项目
+                        </a>
+                        <a class="nav-link" :class="{active: currentTab==='drafts'}"
+                           @click="switchTab('drafts')">
+                            📋 草稿申报
+                        </a>
+                        <a class="nav-link" :class="{active: currentTab==='profile'}"
+                           @click="switchTab('profile')">
+                            👤 个人资料
+                        </a>
+                        <a class="nav-link" href="/dashboard" target="_blank" rel="noopener">
+                            📊 数据大屏
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- 主内容区 -->
+                <div class="col-md-10 main-content">
+
+                    <!-- ====== 工作台 ====== -->
+                    <div v-if="currentTab==='dashboard'">
+                        <h4 class="page-title mb-4">传承人工作台</h4>
+
+                        <!-- 统计卡片 -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-3">
+                                <div class="card card-dashboard p-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-circle bg-primary bg-opacity-10 text-primary">📝</div>
+                                        <div class="ms-3">
+                                            <div class="text-muted small">负责项目</div>
+                                            <div class="fs-3 fw-bold">{{ stats.project_count || 0 }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card card-dashboard p-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-circle bg-warning bg-opacity-10 text-warning">⏳</div>
+                                        <div class="ms-3">
+                                            <div class="text-muted small">待审核草稿</div>
+                                            <div class="fs-3 fw-bold">{{ stats.draft_pending || 0 }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card card-dashboard p-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-circle bg-success bg-opacity-10 text-success">✅</div>
+                                        <div class="ms-3">
+                                            <div class="text-muted small">已通过</div>
+                                            <div class="fs-3 fw-bold">{{ stats.draft_approved || 0 }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card card-dashboard p-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-circle bg-danger bg-opacity-10 text-danger">❤️</div>
+                                        <div class="ms-3">
+                                            <div class="text-muted small">总收藏量</div>
+                                            <div class="fs-3 fw-bold">{{ stats.favorite_count || 0 }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 快捷操作 -->
+                        <div class="card card-dashboard p-4">
+                            <h5 class="card-title mb-3">快捷操作</h5>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="d-grid">
+                                        <button class="btn btn-primary btn-lg" @click="openDraftModal()">
+                                            📝 提交新申报
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="d-grid">
+                                        <button class="btn btn-outline-secondary btn-lg" @click="switchTab('projects')">
+                                            📂 查看我的项目
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="d-grid">
+                                        <button class="btn btn-outline-secondary btn-lg" @click="switchTab('drafts')">
+                                            📋 草稿管理
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ====== 我的项目 ====== -->
+                    <div v-if="currentTab==='projects'">
+                        <h4 class="page-title mb-4">我的非遗项目</h4>
+
+                        <div class="card card-dashboard">
+                            <div class="card-body">
+                                <div v-if="projectList.length === 0" class="empty-state">
+                                    <div style="font-size: 48px;">📭</div>
+                                    <p class="mt-2">暂无负责的项目</p>
+                                </div>
+                                <div v-else class="table-responsive">
+                                    <table class="table table-hover align-middle">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>编号</th>
+                                                <th>项目名称</th>
+                                                <th>分类</th>
+                                                <th>地区</th>
+                                                <th>级别</th>
+                                                <th>状态</th>
+                                                <th>收藏数</th>
+                                                <th>浏览量</th>
+                                                <th>创建时间</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr v-for="p in projectList" :key="p.非遗编号">
+                                                <td>#{{ p.非遗编号 }}</td>
+                                                <td>
+                                                    <a :href="'/detail?id=' + p.非遗编号" target="_blank" class="text-decoration-none">
+                                                        <strong>{{ p.非遗名称 }}</strong>
+                                                    </a>
+                                                </td>
+                                                <td>{{ p.分类名称 }}</td>
+                                                <td>{{ p.地区名称 }}</td>
+                                                <td>
+                                                    <span class="badge badge-level">{{ p.非遗级别 }}</span>
+                                                </td>
+                                                <td>
+                                                    <span class="status-badge"
+                                                          :class="p.项目状态==='上架' ? 'bg-success text-white' : 'bg-secondary text-white'">
+                                                        {{ p.项目状态 }}
+                                                    </span>
+                                                </td>
+                                                <td>{{ p.收藏数 }}</td>
+                                                <td>{{ p.浏览量 }}</td>
+                                                <td class="text-muted small">{{ p.创建时间 }}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- 分页 -->
+                                <div v-if="projectTotal > projectPageSize" class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="text-muted small">共 {{ projectTotal }} 条记录</span>
+                                    <nav>
+                                        <ul class="pagination pagination-sm mb-0">
+                                            <li class="page-item" :class="{disabled: projectPage === 1}">
+                                                <a class="page-link" href="#" @click.prevent="loadProjects(projectPage - 1)">上一页</a>
+                                            </li>
+                                            <li class="page-item" v-for="p in projectTotalPages" :key="p" :class="{active: p === projectPage}">
+                                                <a class="page-link" href="#" @click.prevent="loadProjects(p)">{{ p }}</a>
+                                            </li>
+                                            <li class="page-item" :class="{disabled: projectPage >= projectTotalPages}">
+                                                <a class="page-link" href="#" @click.prevent="loadProjects(projectPage + 1)">下一页</a>
+                                            </li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ====== 草稿申报 ====== -->
+                    <div v-if="currentTab==='drafts'">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="page-title mb-0">申报草稿管理</h4>
+                            <button class="btn btn-primary" @click="openDraftModal()">
+                                ➕ 提交新申报
+                            </button>
+                        </div>
+
+                        <!-- 状态筛选 -->
+                        <div class="card card-dashboard mb-3">
+                            <div class="card-body py-2">
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm" :class="draftStatus==='all' ? 'btn-primary' : 'btn-outline-secondary'"
+                                            @click="draftStatus='all'; loadDrafts(1)">全部</button>
+                                    <button class="btn btn-sm" :class="draftStatus==='待审核' ? 'btn-warning text-white' : 'btn-outline-secondary'"
+                                            @click="draftStatus='待审核'; loadDrafts(1)">⏳ 待审核</button>
+                                    <button class="btn btn-sm" :class="draftStatus==='通过' ? 'btn-success' : 'btn-outline-secondary'"
+                                            @click="draftStatus='通过'; loadDrafts(1)">✅ 已通过</button>
+                                    <button class="btn btn-sm" :class="draftStatus==='驳回' ? 'btn-danger' : 'btn-outline-secondary'"
+                                            @click="draftStatus='驳回'; loadDrafts(1)">❌ 已驳回</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card-dashboard">
+                            <div class="card-body">
+                                <div v-if="draftList.length === 0" class="empty-state">
+                                    <div style="font-size: 48px;">📭</div>
+                                    <p class="mt-2">暂无草稿记录</p>
+                                </div>
+                                <div v-else class="table-responsive">
+                                    <table class="table table-hover align-middle">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>草稿ID</th>
+                                                <th>项目名称</th>
+                                                <th>分类</th>
+                                                <th>地区</th>
+                                                <th>状态</th>
+                                                <th>驳回原因</th>
+                                                <th>提交时间</th>
+                                                <th>操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr v-for="d in draftList" :key="d.草稿ID">
+                                                <td>#{{ d.草稿ID }}</td>
+                                                <td><strong>{{ d.非遗名称 }}</strong></td>
+                                                <td>{{ d.分类名称 }}</td>
+                                                <td>{{ d.地区名称 }}</td>
+                                                <td>
+                                                    <span class="status-badge"
+                                                          :class="{
+                                                              'bg-warning text-white': d.审核状态==='待审核',
+                                                              'bg-success text-white': d.审核状态==='通过',
+                                                              'bg-danger text-white': d.审核状态==='驳回'
+                                                          }">
+                                                        {{ d.审核状态 }}
+                                                    </span>
+                                                </td>
+                                                <td class="text-danger small" style="max-width: 200px;">
+                                                    {{ d.驳回原因 || '-' }}
+                                                </td>
+                                                <td class="text-muted small">{{ d.提交时间 }}</td>
+                                                <td>
+                                                    <button v-if="d.审核状态==='待审核' || d.审核状态==='驳回'"
+                                                            class="btn btn-sm btn-outline-primary" @click="editDraft(d)">
+                                                        编辑/重提
+                                                    </button>
+                                                    <button v-else class="btn btn-sm btn-outline-secondary" disabled>
+                                                        不可操作
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- 分页 -->
+                                <div v-if="draftTotal > draftPageSize" class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="text-muted small">共 {{ draftTotal }} 条记录</span>
+                                    <nav>
+                                        <ul class="pagination pagination-sm mb-0">
+                                            <li class="page-item" :class="{disabled: draftPage === 1}">
+                                                <a class="page-link" href="#" @click.prevent="loadDrafts(draftPage - 1)">上一页</a>
+                                            </li>
+                                            <li class="page-item" v-for="p in draftTotalPages" :key="p" :class="{active: p === draftPage}">
+                                                <a class="page-link" href="#" @click.prevent="loadDrafts(p)">{{ p }}</a>
+                                            </li>
+                                            <li class="page-item" :class="{disabled: draftPage >= draftTotalPages}">
+                                                <a class="page-link" href="#" @click.prevent="loadDrafts(draftPage + 1)">下一页</a>
+                                            </li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ====== 个人资料 ====== -->
+                    <div v-if="currentTab==='profile'">
+                        <h4 class="page-title mb-4">个人资料</h4>
+                        <div v-if="profile" class="card card-dashboard">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-3 text-center">
+                                        <img :src="profile.头像 || ''"
+                                             class="profile-avatar mx-auto mb-3"
+                                             :alt="profile.姓名"
+                                             onerror="this.src='/static/images/placeholder.svg'">
+                                        <h5>{{ profile.姓名 }}</h5>
+                                        <span class="badge bg-success">{{ profile.认证状态 }}</span>
+                                    </div>
+                                    <div class="col-md-9">
+                                        <table class="table table-borderless">
+                                            <tr>
+                                                <td class="text-muted" style="width: 120px;">传承人ID</td>
+                                                <td>#{{ profile.传承人账号ID }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted">认证级别</td>
+                                                <td>
+                                                    <span class="badge badge-level">{{ profile.认证级别 || '-' }}</span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted">认证单位</td>
+                                                <td>{{ profile.认证单位 || '-' }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted">联系方式</td>
+                                                <td>{{ profile.联系方式 || '-' }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted">个人简介</td>
+                                                <td>{{ profile.个人简介 || '暂无简介' }}</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="text-end mt-3">
+                                    <button class="btn btn-primary btn-sm" @click="openProfileEdit">✏️ 编辑资料</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== 草稿提交/编辑弹窗 ====== -->
+        <div class="modal fade" id="draftModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">{{ editingDraftId ? '编辑申报草稿' : '提交新申报' }}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">非遗名称 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" v-model="draftForm.name" placeholder="请输入非遗项目名称">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">分类 <span class="text-danger">*</span></label>
+                                <select class="form-select" v-model="draftForm.category_id">
+                                    <option value="">请选择分类</option>
+                                    <option v-for="c in categories" :key="c.分类编号" :value="c.分类编号">
+                                        {{ c.分类名称 }}
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">地区 <span class="text-danger">*</span></label>
+                                <select class="form-select" v-model="draftForm.region_id">
+                                    <option value="">请选择地区</option>
+                                    <option v-for="r in regions" :key="r.地区编号" :value="r.地区编号">
+                                        {{ r.地区名称 }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">项目描述</label>
+                            <textarea class="form-control" rows="5" v-model="draftForm.desc"
+                                      placeholder="请详细描述非遗项目的历史、特点、传承价值等"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">项目图片</label>
+                            <div class="d-flex align-items-center gap-3">
+                                <div v-if="draftForm.image" style="width:80px;height:80px;border-radius:8px;overflow:hidden;background:#f5f5f5;flex-shrink:0;">
+                                    <img :src="draftForm.image" style="width:100%;height:100%;object-fit:cover;" @error="draftForm.image=''">
+                                </div>
+                                <div v-else style="width:80px;height:80px;border-radius:8px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;color:#999;font-size:12px;flex-shrink:0;">
+                                    暂无图片
+                                </div>
+                                <div>
+                                    <input type="file" ref="draftImgInput" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;" @change="uploadDraftImage">
+                                    <button type="button" class="btn btn-outline-primary btn-sm" @click="$refs.draftImgInput.click()" :disabled="imgUploading">
+                                        {{ imgUploading ? '上传中...' : '📷 上传图片' }}
+                                    </button>
+                                    <small class="text-muted d-block mt-1">支持 jpg/png/webp/gif，≤2MB</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div v-if="draftError" class="alert alert-danger py-2">
+                            {{ draftError }}
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-primary" @click="submitDraft" :disabled="draftLoading">
+                            {{ draftLoading ? '提交中...' : (editingDraftId ? '重新提交审核' : '提交审核') }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== 编辑资料弹窗 ====== -->
+        <div class="modal fade" id="profileEditModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">编辑个人资料</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3 text-center">
+                            <div style="width:100px;height:100px;border-radius:50%;overflow:hidden;background:#f0f0f0;margin:0 auto 10px;">
+                                <img :src="profileForm.avatar || '/static/images/placeholder.svg'" style="width:100%;height:100%;object-fit:cover;" @error="profileForm.avatar=''">
+                            </div>
+                            <input type="file" ref="avatarInput" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;" @change="uploadAvatar">
+                            <button type="button" class="btn btn-outline-primary btn-sm" @click="$refs.avatarInput.click()" :disabled="avatarUploading">
+                                {{ avatarUploading ? '上传中...' : '📷 更换头像' }}
+                            </button>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">姓名</label>
+                            <input type="text" class="form-control" v-model="profileForm.name">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">认证单位</label>
+                            <input type="text" class="form-control" v-model="profileForm.cert_unit">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">认证级别</label>
+                            <select class="form-select" v-model="profileForm.cert_level">
+                                <option value="">请选择</option>
+                                <option>国家级</option>
+                                <option>省级</option>
+                                <option>市级</option>
+                                <option>县级</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">联系方式</label>
+                            <input type="text" class="form-control" v-model="profileForm.contact">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">个人简介</label>
+                            <textarea class="form-control" rows="3" v-model="profileForm.intro"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-primary" @click="saveProfile" :disabled="profileSaving">
+                            {{ profileSaving ? '保存中...' : '保存' }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+{% endraw %}
+    </div>
+
+    <script src="/static/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/vue.global.prod.js"></script>
+    <script>
+        const API_BASE = '/api';
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    user: null,
+                    currentTab: 'dashboard',
+                    // 统计
+                    stats: {},
+                    // 项目列表
+                    projectList: [],
+                    projectPage: 1,
+                    projectPageSize: 10,
+                    projectTotal: 0,
+                    projectTotalPages: 1,
+                    // 草稿列表
+                    draftList: [],
+                    draftPage: 1,
+                    draftPageSize: 10,
+                    draftTotal: 0,
+                    draftTotalPages: 1,
+                    draftStatus: 'all',
+                    // 草稿表单
+                    draftForm: { name: '', desc: '', category_id: '', region_id: '', image: '' },
+                    editingDraftId: null,
+                    draftLoading: false,
+                    draftError: '',
+                    imgUploading: false,
+                    // 资料编辑
+                    profileForm: { name: '', cert_unit: '', cert_level: '', intro: '', contact: '', avatar: '' },
+                    avatarUploading: false,
+                    profileSaving: false,
+                    // 字典
+                    categories: [],
+                    regions: [],
+                    // 个人资料
+                    profile: null
+                }
+            },
+            mounted() {
+                this.checkLogin();
+                this.loadDicts();
+            },
+            methods: {
+                checkLogin() {
+                    const userStr = localStorage.getItem('user');
+                    if (!userStr) {
+                        alert('请先登录');
+                        window.location.href = '/login';
+                        return;
+                    }
+                    this.user = JSON.parse(userStr);
+                    if (this.user.role !== 'inheritor') {
+                        alert('请以传承人身份登录后进入工作台');
+                        window.location.href = '/login';
+                        return;
+                    }
+                    // 加载数据
+                    this.loadStats();
+                },
+                logout() {
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('user');
+                    window.location.href = '/login';
+                },
+                getAuthHeaders() {
+                    return {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + (localStorage.getItem('token') || '')
+                    };
+                },
+                switchTab(tab) {
+                    this.currentTab = tab;
+                    if (tab === 'dashboard') this.loadStats();
+                    if (tab === 'projects') this.loadProjects(1);
+                    if (tab === 'drafts') this.loadDrafts(1);
+                    if (tab === 'profile') this.loadProfile();
+                },
+                async loadDicts() {
+                    try {
+                        const [cRes, rRes] = await Promise.all([
+                            fetch(API_BASE + '/categories').then(r => r.json()),
+                            fetch(API_BASE + '/regions').then(r => r.json())
+                        ]);
+                        if (cRes.success) this.categories = cRes.data;
+                        if (rRes.success) this.regions = rRes.data;
+                    } catch (e) {
+                        console.error(e);
+                    }
+                },
+                async loadStats() {
+                    try {
+                        const res = await fetch(API_BASE + '/inheritor/stats', {
+                            headers: this.getAuthHeaders()
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            this.stats = data.data;
+                        } else if (res.status === 401) {
+                            this.logout();
+                        }
+                    } catch (e) {
+                        console.error(e);
+                    }
+                },
+                async loadProjects(page) {
+                    this.projectPage = page;
+                    try {
+                        const res = await fetch(
+                            API_BASE + `/inheritor/projects?page=${page}&page_size=${this.projectPageSize}`,
+                            { headers: this.getAuthHeaders() }
+                        );
+                        const data = await res.json();
+                        if (data.success) {
+                            this.projectList = data.data.list;
+                            this.projectTotal = data.data.total;
+                            this.projectTotalPages = data.data.total_pages;
+                        }
+                    } catch (e) {
+                        console.error(e);
+                    }
+                },
+                async loadDrafts(page) {
+                    this.draftPage = page;
+                    let url = API_BASE + `/inheritor/drafts?page=${page}&page_size=${this.draftPageSize}`;
+                    if (this.draftStatus !== 'all') {
+                        url += '&status=' + encodeURIComponent(this.draftStatus);
+                    }
+                    try {
+                        const res = await fetch(url, { headers: this.getAuthHeaders() });
+                        const data = await res.json();
+                        if (data.success) {
+                            this.draftList = data.data.list;
+                            this.draftTotal = data.data.total;
+                            this.draftTotalPages = data.data.total_pages;
+                        }
+                    } catch (e) {
+                        console.error(e);
+                    }
+                },
+                async loadProfile() {
+                    if (this.profile) return;
+                    try {
+                        const res = await fetch(API_BASE + '/inheritor/profile', {
+                            headers: this.getAuthHeaders()
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            this.profile = data.data;
+                        }
+                    } catch (e) {
+                        console.error(e);
+                    }
+                },
+                openDraftModal(draft) {
+                    this.draftError = '';
+                    if (draft) {
+                        // 编辑模式
+                        this.editingDraftId = draft.草稿ID;
+                        this.draftForm = {
+                            name: draft.非遗名称,
+                            desc: draft.描述 || '',
+                            category_id: draft.分类编号 || '',
+                            region_id: draft.地区编号 || '',
+                            image: draft.图片 || ''
+                        };
+                        // 如果只有名称没有分类/地区ID，去详情接口查
+                        if (!draft.分类编号) {
+                            this.loadDraftDetail(draft.草稿ID);
+                        }
+                    } else {
+                        // 新增模式
+                        this.editingDraftId = null;
+                        this.draftForm = { name: '', desc: '', category_id: '', region_id: '', image: '' };
+                    }
+                    const modal = new bootstrap.Modal(document.getElementById('draftModal'));
+                    modal.show();
+                },
+                async loadDraftDetail(id) {
+                    try {
+                        const res = await fetch(API_BASE + '/inheritor/drafts/' + id, {
+                            headers: this.getAuthHeaders()
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            this.draftForm.category_id = data.data.分类编号;
+                            this.draftForm.region_id = data.data.地区编号;
+                            this.draftForm.desc = data.data.描述 || '';
+                            this.draftForm.image = data.data.图片 || '';
+                        }
+                    } catch (e) {
+                        console.error(e);
+                    }
+                },
+                editDraft(draft) {
+                    this.openDraftModal(draft);
+                },
+                validateImage(file) {
+                    const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+                    if (!allowed.includes(file.type)) {
+                        alert('不支持的图片格式，仅允许 jpg/png/webp/gif');
+                        return false;
+                    }
+                    if (file.size > 2 * 1024 * 1024) {
+                        alert('图片大小不能超过2MB');
+                        return false;
+                    }
+                    return true;
+                },
+                async uploadDraftImage(e) {
+                    const file = e.target.files[0];
+                    if (!file || !this.validateImage(file)) { e.target.value = ''; return; }
+                    this.imgUploading = true;
+                    try {
+                        const fd = new FormData();
+                        fd.append('image', file);
+                        const res = await fetch(API_BASE + '/inheritor/draft/upload', {
+                            method: 'POST',
+                            headers: { 'Authorization': 'Bearer ' + this.getToken() },
+                            body: fd
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            this.draftForm.image = data.data.url;
+                        } else {
+                            alert(data.error || '上传失败');
+                        }
+                    } catch (err) {
+                        alert('上传失败：' + err.message);
+                    } finally {
+                        this.imgUploading = false;
+                        e.target.value = '';
+                    }
+                },
+                async submitDraft() {
+                    this.draftError = '';
+                    if (!this.draftForm.name || !this.draftForm.category_id || !this.draftForm.region_id) {
+                        this.draftError = '项目名称、分类、地区不能为空';
+                        return;
+                    }
+                    this.draftLoading = true;
+                    try {
+                        let url = API_BASE + '/inheritor/drafts';
+                        let method = 'POST';
+                        if (this.editingDraftId) {
+                            url = API_BASE + '/inheritor/drafts/' + this.editingDraftId;
+                            method = 'PUT';
+                        }
+                        const res = await fetch(url, {
+                            method: method,
+                            headers: this.getAuthHeaders(),
+                            body: JSON.stringify(this.draftForm)
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            alert(data.message);
+                            bootstrap.Modal.getInstance(document.getElementById('draftModal')).hide();
+                            this.loadStats();
+                            if (this.currentTab === 'drafts') this.loadDrafts(this.draftPage);
+                        } else {
+                            this.draftError = data.error || '提交失败';
+                        }
+                    } catch (e) {
+                        this.draftError = '网络错误';
+                    } finally {
+                        this.draftLoading = false;
+                    }
+                },
+                openProfileEdit() {
+                    if (!this.profile) return;
+                    this.profileForm = {
+                        name: this.profile.姓名 || '',
+                        cert_unit: this.profile.认证单位 || '',
+                        cert_level: this.profile.认证级别 || '',
+                        intro: this.profile.个人简介 || '',
+                        contact: this.profile.联系方式 || '',
+                        avatar: this.profile.头像 || ''
+                    };
+                    const modal = new bootstrap.Modal(document.getElementById('profileEditModal'));
+                    modal.show();
+                },
+                async uploadAvatar(e) {
+                    const file = e.target.files[0];
+                    if (!file || !this.validateImage(file)) { e.target.value = ''; return; }
+                    this.avatarUploading = true;
+                    try {
+                        const fd = new FormData();
+                        fd.append('image', file);
+                        const res = await fetch(API_BASE + '/inheritor/avatar/upload', {
+                            method: 'POST',
+                            headers: { 'Authorization': 'Bearer ' + this.getToken() },
+                            body: fd
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            this.profileForm.avatar = data.data.url;
+                        } else {
+                            alert(data.error || '上传失败');
+                        }
+                    } catch (err) {
+                        alert('上传失败：' + err.message);
+                    } finally {
+                        this.avatarUploading = false;
+                        e.target.value = '';
+                    }
+                },
+                async saveProfile() {
+                    if (!this.profileForm.name) { alert('姓名不能为空'); return; }
+                    this.profileSaving = true;
+                    try {
+                        const res = await fetch(API_BASE + '/inheritor/profile', {
+                            method: 'PUT',
+                            headers: {
+                                'Authorization': 'Bearer ' + this.getToken(),
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                name: this.profileForm.name,
+                                cert_unit: this.profileForm.cert_unit,
+                                cert_level: this.profileForm.cert_level,
+                                intro: this.profileForm.intro,
+                                contact: this.profileForm.contact,
+                                avatar: this.profileForm.avatar
+                            })
+                        });
+                        const data = await res.json();
+                        if (data.success) {
+                            alert('资料更新成功');
+                            bootstrap.Modal.getInstance(document.getElementById('profileEditModal')).hide();
+                            this.loadProfile();
+                        } else {
+                            alert(data.error || '保存失败');
+                        }
+                    } catch (e) {
+                        alert('网络错误');
+                    } finally {
+                        this.profileSaving = false;
+                    }
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

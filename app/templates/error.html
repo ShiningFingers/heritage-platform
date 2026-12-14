@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - 非遗保护平台</title>
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/theme.css" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                repeating-linear-gradient(0deg, rgba(120, 80, 30, 0.035) 0 1px, transparent 1px 22px),
+                linear-gradient(135deg, #fffaf0 0%, #fdf1d8 100%);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+            color: #4a3a26;
+        }
+        .error-card {
+            width: min(460px, calc(100% - 32px));
+            background: #fff;
+            border: 1px solid #e8d5b5;
+            border-radius: 8px;
+            padding: 36px 30px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(120, 80, 30, 0.12);
+        }
+        .error-code {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
+            color: #b22222;
+        }
+        .error-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 14px 0 8px;
+        }
+        .error-message {
+            font-size: 0.92rem;
+            color: #8a6f4d;
+            margin-bottom: 24px;
+        }
+        .error-actions .btn {
+            border-radius: 8px;
+            padding: 8px 22px;
+        }
+        .btn-home {
+            background: #b22222;
+            border-color: #b22222;
+            color: #fff;
+        }
+        .btn-home:hover {
+            background: #981c1c;
+            border-color: #981c1c;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-card">
+        <div class="error-code">{{ code }}</div>
+        <div class="error-title">{{ title }}</div>
+        <div class="error-message">{{ message }}</div>
+        <div class="error-actions">
+            <a href="/" class="btn btn-home">返回首页</a>
+        </div>
+    </div>
+</body>
+</html>
